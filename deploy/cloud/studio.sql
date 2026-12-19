@@ -44,28 +44,32 @@ create index history_work on public.studio_history(work_id);
 create table studio_private.audit(
  id bigint generated always as identity primary key, actor uuid, work_id text not null,
  old_state text, new_state text, reason text, changed_at timestamptz default now());
-create or replace function public.studio_is_admin() returns boolean
+-- Keep privileged helpers outside the Data API. Expose only the public invoker functions.
+create schema if not exists studio_rpc;
+revoke all on schema studio_rpc from public,anon,authenticated;
+grant usage on schema studio_rpc to authenticated;
+create or replace function studio_rpc.studio_is_admin() returns boolean
 language sql stable security definer set search_path='' as $$
- select exists(select 1 from auth.identities i join studio_private.owners o
+ select auth.uid() is not null and exists(select 1 from auth.identities i join studio_private.owners o
  on i.provider_id=o.github_id where i.user_id=auth.uid() and i.provider='github')
 $$;
-create or replace function public.studio_review(item text,decision text,note text) returns void
+create or replace function studio_rpc.studio_review(item text,decision text,note text) returns void
 language plpgsql security definer set search_path='' as $$
 declare old text;
 begin
- if not public.studio_is_admin() then raise exception 'Forbidden' using errcode='42501';end if;
+ if not studio_rpc.studio_is_admin() then raise exception 'Forbidden' using errcode='42501';end if;
  if length(trim(coalesce(note,''))) not between 2 and 400 then raise exception 'Review note required';end if;
  select state into strict old from public.studio_publications where work_id=item for update;
  update public.studio_publications set state=decision,updated_at=now() where work_id=item;
  insert into studio_private.audit(actor,work_id,old_state,new_state,reason) values(auth.uid(),item,old,decision,note);
 end $$;
-create or replace function public.studio_reviews() returns jsonb
+create or replace function studio_rpc.studio_reviews() returns jsonb
 language plpgsql security definer set search_path='' as $$
 begin
- if not public.studio_is_admin() then raise exception 'Forbidden' using errcode='42501';end if;
+ if not studio_rpc.studio_is_admin() then raise exception 'Forbidden' using errcode='42501';end if;
  return (select coalesce(jsonb_agg(r),'[]'::jsonb) from (select work_id,old_state,new_state,reason,changed_at from studio_private.audit order by id desc limit 80) r);
 end $$;
-create or replace function public.studio_download(item text) returns jsonb
+create or replace function studio_rpc.studio_download(item text) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare result jsonb;
 begin
@@ -77,6 +81,17 @@ begin
  on conflict(user_id,work_id,kind) do update set last_at=now();
  return result;
 end $$;
+revoke all on all functions in schema studio_rpc from public,anon,authenticated;
+grant execute on function studio_rpc.studio_is_admin(), studio_rpc.studio_review(text,text,text),studio_rpc.studio_reviews(),studio_rpc.studio_download(text) to authenticated;
+
+create or replace function public.studio_is_admin() returns boolean
+language sql stable security invoker set search_path='' as $$ select studio_rpc.studio_is_admin() $$;
+create or replace function public.studio_review(item text,decision text,note text) returns void
+language sql security invoker set search_path='' as $$ select studio_rpc.studio_review($1,$2,$3) $$;
+create or replace function public.studio_reviews() returns jsonb
+language sql security invoker set search_path='' as $$ select studio_rpc.studio_reviews() $$;
+create or replace function public.studio_download(item text) returns jsonb
+language sql security invoker set search_path='' as $$ select studio_rpc.studio_download($1) $$;
 revoke execute on function public.studio_is_admin(), public.studio_review(text,text,text),public.studio_reviews(),public.studio_download(text) from public,anon;
 grant execute on function public.studio_is_admin(), public.studio_review(text,text,text),public.studio_reviews(),public.studio_download(text) to authenticated;
 notify pgrst,'reload schema';
