@@ -6,7 +6,8 @@ export default defineConfig(({mode})=>({
     name:'browser-notices',
     generateBundle(){
       const names=['react','react-dom','scheduler','lucide-react','three','@fontsource-variable/inter']
-      if(mode!=='pages') names.push('@paper-design/shaders','@paper-design/shaders-react')
+      names.push('fflate','iceberg-js',...fs.readdirSync('node_modules/@supabase').filter(x=>fs.existsSync('node_modules/@supabase/'+x+'/LICENSE')).map(x=>'@supabase/'+x))
+      names.push('@paper-design/shaders','@paper-design/shaders-react')
       const read=f=>fs.readFileSync('node_modules/'+f,'utf8')
       const notices=names.map(name=>{
         const notice=name+'/NOTICE'

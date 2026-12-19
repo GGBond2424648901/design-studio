@@ -14,9 +14,13 @@ await build({mode:"pages",base:"./",build:{outDir:out,emptyOutDir:true,sourcemap
 }]})
 const fix=(file,transform)=>{let f=out+"/"+file;fs.writeFileSync(f,transform(fs.readFileSync(f,"utf8")))}
 fix("index.html",html=>html.replace(/(["'])\/lab\//g,"$1./lab/"))
-fix("lab/index.html",html=>html.replace("<html ","<html data-open-demo "))
+const rights=JSON.parse(fs.readFileSync("data/rights.json"))
+const starter=JSON.parse(fs.readFileSync("data/works.json")).map(({id,title,category,kind,author,license})=>({id,title,category,kind,author:author||"Design Studio",origin:"Design Studio",license,site:rights[id].site,ref:rights[id].reference,proof:rights[id].licenseURL,level:"live",play:"studio",cover:"gallery/"+id+".webp",clip:"reels/"+id+".mp4",source:false}))
+fs.writeFileSync(out+"/catalog.json",JSON.stringify(starter))
+fs.copyFileSync("NOTICE.md",out+"/CREDITS.txt")
+fix("lab/index.html",html=>html.replace("<head>",'<head><script>if(window===parent)location.replace("../#lab")</script>'))
 fs.writeFileSync(out+"/.nojekyll","")
 for(const name of fs.readdirSync(out)){
- if(![".nojekyll","index.html","license.txt","third-party.txt","lab","art","reels","gallery","assets"].includes(name))throw Error("Unexpected entry "+name)
+ if(![".nojekyll","index.html","license.txt","third-party.txt","lab","art","reels","gallery","assets","catalog.json","privacy.html","CREDITS.txt"].includes(name))throw Error("Unexpected entry "+name)
 }
 console.log("Static demo ready in pages-dist/")

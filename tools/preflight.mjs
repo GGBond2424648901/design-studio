@@ -3,7 +3,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n","\n");
 const json = (p) => JSON.parse(read("data/" + p + ".json"));
-assert(json("portable").version === "7.0", "Run only on the public starter");
+assert(json("portable").version === "8.0", "Run only on the public starter");
 const expected = [
   "works",
   "portable",

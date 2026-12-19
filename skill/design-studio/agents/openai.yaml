@@ -1,4 +1,4 @@
 interface:
-  display_name: "Design Studio 7.0 全领域设计师"
+  display_name: "Design Studio 8.0 全领域设计师"
   short_description: "设计官网与系统，检索社区原作、核对许可，使用 API 和 MCP"
   default_prompt: "使用 $design-studio 从本地作品库为我的项目选取参考，完成原创设计、实现与验证。"

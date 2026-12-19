@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import './demos.css'
 const Helix = React.lazy(() => import('./Helix'))
-const Shader = import.meta.env.MODE === 'pages' ? null : React.lazy(() => import('./Shader'))
+const Shader = React.lazy(() => import('./Shader'))
 const art = (name) => 'url(/art/' + name + '.webp)'
 function Forma() {
   const [space, set] = state(0)

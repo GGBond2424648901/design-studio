@@ -12,3 +12,7 @@
 [八项设计资源](src/guides.json)逐项记录作者、上游原文、站点、许可说明与版本。项目提供原创练习与链接，未打包外部作品集、付费内容或上游 Skill 的实现。主题开关与帘幕动画为独立实现，交互参考 [Alfie Jones · Theme Toggles](https://github.com/AlfieJones/theme-toggles) 和 [baiwumm · Theme Switch Animation](https://github.com/baiwumm/theme-switch-animation)，两者仓库均标注 MIT。
 
 构建输出 third-party.txt 包含浏览器端依赖的适用声明，包括 Inter 字体的 SIL OFL 许可。分发时请一并保留该文件及 lab/lucide-LICENSE.txt。
+
+## Hosted collection
+
+The hosted collection is licensed separately from this application. See the author, original, reference and evidence links on each item, [notices](https://ggbond2424648901.github.io/design-studio/CREDITS.txt) and [runtime notices](https://ggbond2424648901.github.io/design-studio/live/DEPENDENCIES.txt). Some layouts replace media or disable scripts. The download label covers the supplied files only. No license to third-party trademarks is implied.

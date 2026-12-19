@@ -1,74 +1,121 @@
-import React,{useState,useEffect,useRef} from "react"
-import {ArrowUpRight,Bookmark,Code2,X,RotateCw,ArrowLeft,ArrowRight,Download} from "lucide-react"
+import React,{useState,useEffect,useMemo,useRef} from "react"
+import {ArrowUpRight,Bookmark,Search,X,ChevronDown,UserRound,ShieldCheck,SlidersHorizontal,ArrowRight,ArrowUp,Play,Pause} from "lucide-react"
 import Theme from "./Theme"
 import Hero,{Btn} from "./Hero"
-import {usePageHidden,useReduced} from "./Motion"
+import {useReduced,usePageHidden,useVisible} from "./Motion"
+import {useEnglish,Language,tx} from "./locale"
+import {db,repo,readPublications,useCloud,mainUrl,persist,stored} from "./cloud8"
+import {Admin,Member,SignIn} from "./Account8"
+import {Viewer,Art,label,titleFor} from "./Viewer8"
+import Skills from "./Skills8"
 import "./studio.css"
 import "./movement.css"
 import "./six.css"
 import "./day.css"
 import "./seven.css"
 import "./pages.css"
+import "./studio8.css"
 const Workshop=React.lazy(()=>import("./Workshop"))
-const repo="https://github.com/GGBond2424648901/design-studio"
-const works=[
- ["forma","Forma.","建筑设计","官网设计"],
- ["quantix","Quantix","金融分析","产品系统"],
- ["helix","Helix Form","流动金属","3D 交互"],
- ["sonic","Sonic","音响设备","电商零售"],
- ["lumen","Lumen AI","灵感生成","AI 产品"]
-].map(([id,title,note,category])=>({id,title,note,category,previewReady:true}))
-const index=Object.fromEntries(works.map(w=>[w.id,w]))
-const navigation={home:"发现",lab:"动效实验室",workshop:"设计工坊",saved:"收藏",skills:"Skill"}
-const current=()=>location.hash.slice(1)||"home"
-function Item({w,ctx}){
- const [active,set]=useState(false),reduced=useReduced()
- return <article className="pageCard">
+const navigation={home:"发现",collection:"作品库",lab:"动效实验室",workshop:"设计工坊",skills:"Skill"}
+const current=()=>location.hash.slice(1)||'home'
+const promote="forma p2-satnaing--shadcn-admin paper-gemsmoke p2-html5up--forty seven-email-draft sonic p2-html5up--landed v-board-data-grid paper-meshgradient v-bencho-huddle quantix motion-0 helix v-motion-animatepresence-notifications-list-pop p2-html5up--alpha lumen ds4-hyper-ctas-5".split(' ')
+function curate(rows){
+ const map=new Map(rows.map(w=>[w.id,w]))
+ const first=promote.map(k=>map.get(k)).filter(w=>w&&w.level!=='reference')
+ const groups=[...rows.reduce((map,w)=>{if(w.level!=='reference'&&!first.includes(w)){if(!map.has(w.origin))map.set(w.origin,[]);map.get(w.origin).push(w)}return map},new Map()).values()]
+ while(groups.some(g=>g.length))for(const g of groups)if(g.length)first.push(g.shift())
+ return first.concat(rows.filter(w=>w.level==='reference'))
+}
+function Item({w,ctx,i}){
+ const [hover,set]=useState(false),low=useReduced(),r=useRef(null),visible=useVisible(r)
+ const saved=ctx.likes.includes(w.id),go=visible&&!ctx.paused&&!low&&(hover||i<8)
+ const ref=w.level==='reference'
+ const scroll=w.clip?.endsWith('webp')
+ return <article className="pageCard" ref={r}>
  <button onClick={()=>ctx.view(w)} onPointerEnter={()=>set(true)} onPointerLeave={()=>set(false)} onFocus={()=>set(true)} onBlur={()=>set(false)}>
- <div><img width="640" height="360" src={"./gallery/"+w.id+".webp"} alt=""/>
- {active&&!reduced&&!ctx.paused&&<video src={"./reels/"+w.id+".mp4"} autoPlay loop playsInline muted/>}</div>
- <b>{w.title} <ArrowUpRight size={17}/></b><span>{w.category}　/　{w.note}</span></button>
- <Btn name={ctx.likes.includes(w.id)?"取消收藏":"加入收藏"} active={ctx.likes.includes(w.id)} icon={Bookmark} onClick={()=>ctx.like(w)}/>
+ <div className={'image8 '+(scroll&&go?'scrolling8':'')}>
+ {w.params?<Art w={w} small paused={!go}/>:w.cover&&!ref?<><img src={'./'+(go&&scroll?w.clip:w.cover)} loading={i>7?"lazy":"eager"} alt=""/>
+ {go&&w.clip&&!scroll&&<video autoPlay loop playsInline muted src={'./'+w.clip}/>}</>:<span className="ref8">{w.origin||w.author}<small>{new URL(w.site).hostname.replace(/^www\./,'')}</small></span>}
+ <small className="pill8">{label(w,ctx.l)}</small></div>
+ <b>{titleFor(w,ctx.en)} <ArrowUpRight size={15}/></b><span>{tx(w.category)}　/　{w.origin||w.author}</span></button>
+ <Btn name={tx(saved?"取消收藏":"收藏")} active={saved} icon={Bookmark} onClick={()=>ctx.cloud.toggle(w.id)}/>
  </article>
 }
-function Viewer({w,close,view}){
- const box=useRef(null),[count,reload]=useState(0)
- useEffect(()=>{const el=box.current;el.showModal();const esc=e=>{if(e.key==="Escape")close()};window.addEventListener("keydown",esc);return()=>{el.close();window.removeEventListener("keydown",esc)}},[])
- const move=d=>view(works[(works.indexOf(w)+works.length+d)%works.length])
- return <dialog className="pageViewer" aria-label={w.title} ref={box} onCancel={e=>{e.preventDefault();close()}}>
- <div><b>{w.title}</b><Btn icon={ArrowLeft} name="上一件" onClick={()=>move(-1)}/><Btn icon={ArrowRight} name="下一件" onClick={()=>move(1)}/><Btn icon={RotateCw} name="重新载入" onClick={()=>reload(count+1)}/>
- <a href={repo+"/blob/main/src/"+(w.id==="helix"?"Helix":"Demos")+".jsx"} target="_blank" rel="noreferrer">源码 ↗</a>
- <Btn icon={X} name="关闭作品" onClick={close}/></div>
- <iframe key={w.id+count} title={w.title} src={"./?demo="+w.id} onLoad={e=>e.currentTarget.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}/>
- <footer>Design Studio　<a href="./" target="_blank">源站 ↗</a>　<a href={"./?demo="+w.id} target="_blank">参考链接 ↗</a>　<a href={repo+"/blob/main/NOTICE.md"} target="_blank">代码 MIT · 媒体单列 ↗</a></footer></dialog>
-}
-function Skills(){
- return <><h1>设计师 Skill</h1><div className="pageGrid sevenSkills">
- {[["design-studio","全领域设计师","7.0","从产品简报、设计规范到界面实现，查阅来源并逐页复核。"],["ui-motion-designer","UI 动效设计师","3.0","调试过渡与弹簧曲线，检查动态反馈。内含独立动效实验室。"]].map(([slug,name,v,desc])=><article key={slug}>
- <small>SKILL　/　{v}</small><h2>{name}</h2><p>{desc}</p><code>${slug}</code><div>
- <a href={repo+"/raw/main/skill/"+slug+".zip"}><Download size={16}/>下载 ZIP</a><a href={repo+"/tree/main/skill/"+slug}><Code2 size={16}/>查看源码</a></div>
- </article>)}</div><p>解压到 Codex 的 skills 目录，开启新会话后输入对应的 $ 名称和任务。参考资料仅包含出处和方法。</p></>
-}
 export default function Pages(){
- const [page,go]=useState(current),[shown,view]=useState(null)
- const [likes,save]=useState(()=>{try{const ids=JSON.parse(localStorage.getItem("ds-demo-saved")||"[]");return works.filter(w=>ids.includes(w.id)).map(w=>w.id)}catch{return []}})
- const hidden=usePageHidden()
- const home=!Object.hasOwn(navigation,page)||page==="home",saved=page==="saved"
- const ctx={index,likes,view,paused:hidden||!!shown,like(w){const n=likes.includes(w.id)?likes.filter(k=>k!==w.id):[...likes,w.id];save(n);try{localStorage.setItem("ds-demo-saved",JSON.stringify(n))}catch{}}}
- useEffect(()=>{const change=()=>{go(current());view(null);scrollTo(0,0)};addEventListener("hashchange",change);return()=>removeEventListener("hashchange",change)},[])
+ const en=useEnglish(),l=(zh,eng)=>en?eng:zh,hidden=usePageHidden()
+ const [route,go]=useState(current),[loading,L]=useState(true),[list,set]=useState([]),[rules,R]=useState([]),[guest,signin]=useState(false),[message,tell]=useState(''),timer=useRef()
+ function notify(text){tell(text);clearTimeout(timer.current);timer.current=setTimeout(()=>tell(''),3100)}
+ const cloud=useCloud(notify,en)
+ const [keyword,Q]=useState(""),[limit,N]=useState(28),[level,F]=useState(""),[cat,C]=useState(""),[board,B]=useState(""),[extra,E]=useState(false),[paused,P]=useState(()=>stored("ds-stop",false)),[filter,A]=useState(""),[origin,O]=useState("")
+ const [scope,S]=useState('home'),[error,err]=useState(''),search=useRef()
+ const id=route.startsWith("work/")?route.slice(5):"",page=id?scope:route
+ const gate=async()=>{if(cloud.user)return true;signin(true);return false}
+ const refresh=async()=>{const rows=await readPublications();R(rows);return rows}
+ useEffect(()=>{
+  let alive=true
+  fetch('./catalog.json').then(r=>{if(!r.ok)throw Error("Catalog "+r.status);return r.json()}).then(entries=>{if(alive)set(entries)}).catch(e=>err(e.message)).finally(()=>L(false))
+  refresh().catch(()=>{notify(l('云服务暂时不可用','Cloud service temporarily unavailable'))})
+  const handle=()=>{go(current());if(!current().startsWith('work/')){if(!location.hash&&location.search.includes('code='))return;if(!history.state?.dsBack)scrollTo(0,0)}}
+  const onKey=e=>{if(!document.querySelector('dialog[open]')&&((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)))){e.preventDefault();location.hash='collection';setTimeout(()=>search.current?.focus(),60)}}
+  const onLab=async e=>{if(e.origin!==location.origin||e.source!==document.querySelector("iframe.lab")?.contentWindow||e.data?.type!=="lab-auth")return
+    e.source.postMessage({type:"lab-access",ok:await gate()},location.origin)}
+  const checkTab=()=>{if(!document.hidden)refresh().catch(()=>{})}
+  document.addEventListener("visibilitychange",checkTab);addEventListener("hashchange",handle);addEventListener('keydown',onKey);addEventListener('message',onLab)
+  return()=>{alive=false;removeEventListener('hashchange',handle);removeEventListener("message",onLab);removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',checkTab)}
+ },[cloud.user?.id])
+ useEffect(()=>{if(!id)S(route)},[route])
+ useEffect(()=>{if(cloud.user){signin(false);const back=sessionStorage.getItem("ds-return");sessionStorage.removeItem("ds-return");if(back&&/^#(work\/[\w-]+|home|saved|skills|collection|lab|workshop)$/.test(back)&&route!=='reset')location.hash=back}},[cloud.user?.id])
+ useEffect(()=>{if(route==='reset')signin(true)},[route])
+ useEffect(()=>{N(28)},[keyword,cat,level,filter,origin,board,page])
+ useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 8.0'},[page,en])
+ const all=useMemo(()=>{const m=new Map(rules.map(x=>[x.work_id,x]));return list.map(w=>({...w,state:m.get(w.id)?.state||'published'}))},[list,rules])
+ const collection=useMemo(()=>curate(all.filter(w=>w.state!=='hidden').map(w=>w.state==='reference'?{...w,level:'reference',play:null,clip:null,cover:null,params:null,source:false}:w)),[all])
+ const index=useMemo(()=>Object.fromEntries(collection.map(w=>[w.id,{...w,previewReady:w.level==="live"}])),[collection])
+ const home=page==='home',saved=page==='saved',saves=new Set(cloud.saved.filter(x=>x.board===board).map(x=>x.work_id))
+ const matches=collection.filter(w=>(!saved||saves.has(w.id))&&(!cat||cat===w.category)&&(!origin||origin===w.origin)&&(!filter||w.license.startsWith(filter)||filter==='code'&&w.source)&&(!level||w.level===level))
+ const terms=keyword.trim().toLowerCase().split(/\s+/)
+ const results=keyword?matches.filter(w=>{let hay=[w.id,w.title,w.author,w.origin,w.category,tx(w.category),w.kind,w.license].join(" ").toLowerCase();return terms.every(t=>hay.includes(t))}):matches
+ const reset=()=>{Q('');F('');C('');A('');O('');B('')}
+ function view(w,replace=false){
+  if(!id)history.replaceState({...history.state,dsBack:true},'')
+  const next='#work/'+w.id
+  if(replace){history.replaceState({...history.state,dsViewer:true},'',next);go(current())}
+  else{history.pushState({dsViewer:true},'',next);go(current())}
+ }
+ function close(){if(history.state?.dsViewer)history.back();else{history.replaceState({},'','#'+scope);go(scope)}}
+ const shown=index[id]
+ const ctx={l,en,message,cloud,notify,all,collection,refresh,results,index,view,close,login:()=>signin(true),likes:cloud.likes,like:w=>cloud.toggle(w.id),paused:paused||hidden||guest||!!id}
+ const linkSelect=(event)=>{reset();if(current()===event.currentTarget.hash.slice(1))scrollTo(0,0)}
  return <>
  <header className="pagesHead">
- <a className="wordmark" href="#home" onClick={()=>scrollTo(0,0)}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">7.0</b></a>
- <nav>{Object.entries(navigation).map(([id,t])=><a key={id} className={page===id?"current":""} href={"#"+id}>{t}{id==="saved"&&likes.length>0?" "+likes.length:""}</a>)}</nav>
- <div className="right"><Theme/><a href={repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a></div>
- </header>
- {home&&<Hero ctx={ctx} paused={ctx.paused}/>}
- {page==="lab"?<iframe className="lab" title="Motion Playground 3.0" src="./lab/index.html"/>:<main className="pagesMain">
- {page==="workshop"?<><h1>设计工坊</h1><React.Suspense fallback={<p>正在载入设计工具…</p>}><Workshop offline/></React.Suspense></>:page==="skills"?<Skills/>:<>
- <div className="pageTitle"><h2>{saved?'我的收藏':'精选作品'}</h2><a href="#workshop">探索设计工坊 <ArrowUpRight size={17}/></a></div>
- <div className="pageGrid">{works.filter(w=>!saved||likes.includes(w.id)).map(w=><Item key={w.id} {...{ctx,w}}/>)}</div>
- {saved&&!likes.length&&<p>点击作品旁的书签即可收藏，记录保存在当前浏览器。<a href="#home">浏览作品 ↗</a></p>}</>}
- <footer><span>Design Studio　/　交互展示版</span><a href={repo+"/blob/main/NOTICE.md"}>署名与许可 ↗</a><a href="./third-party.txt">依赖声明 ↗</a><a href={repo+"#readme"}>本地运行完整版 ↗</a></footer></main>}
- {shown&&<Viewer w={shown} view={view} close={()=>view(null)}/>}
+ <a className="wordmark" href="#home" onClick={linkSelect}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">8.0</b></a>
+ <nav>{Object.entries(navigation).map(([key,t])=><a key={key} className={page===key?"current":""} href={"#"+key} onClick={linkSelect}>{tx(t)}</a>)}</nav>
+ <div className="right"><button aria-label={tx('搜索作品')} onClick={()=>{location.hash='collection';setTimeout(()=>search.current?.focus(),100)}}><Search size={18}/></button>
+ <a href="#saved" className="save8" aria-label={tx("我的收藏")} onClick={linkSelect}><Bookmark size={18} fill={saved?'currentColor':'none'}/></a>
+ <Language/><Theme/>
+ {cloud.admin&&<a href="#admin" aria-label={l('发布管理','Publishing')}><ShieldCheck size={18}/></a>}
+ {cloud.user?<a className="join8" href="#account" aria-label={l('用户中心','Account')}><UserRound size={16}/>{(cloud.profile.display_name||cloud.user.email||'User').split('@')[0].slice(0,10)}</a>:<button className="join8" onClick={ctx.login}><UserRound size={16}/>{l('登录','Sign in')}</button>}</div></header>
+ {home&&collection.length>0&&<Hero ctx={ctx} paused={ctx.paused}/>}
+ {page==='lab'?<iframe className="lab" title="Motion Playground 3.0" src="./lab/index.html"/>:<main className="pagesMain">
+ {page==="workshop"?<><h1>{tx("设计工坊")}</h1><React.Suspense fallback={<p>Design Studio…</p>}><Workshop offline gate={gate}/></React.Suspense></>:page==="skills"?<Skills ctx={ctx}/>:page==='account'||page==='reset'?<Member ctx={ctx}/>:page==='admin'?<Admin ctx={ctx}/>:<>
+ <div className="pageTitle"><h2>{saved?tx("我的收藏"):home?tx("精选作品"):tx("作品库")} <small>{results.length.toLocaleString('en-US')}</small></h2>
+ <div className="actions8"><label className="query8"><Search size={16}/><input type="search" value={keyword} onChange={e=>Q(e.target.value)} ref={search} placeholder={l("搜索名称、作者或来源","Search work, creator or site")}/></label>
+ <button aria-label={paused?'Play':'Pause'} aria-pressed={paused} onClick={()=>{P(!paused);persist("ds-stop",!paused)}}>{paused?<Play size={17}/>:<Pause size={17}/>}</button>
+ <button aria-pressed={extra} onClick={()=>E(!extra)}><SlidersHorizontal size={16}/>{l("筛选","Filter")}</button></div></div>
+ {saved&&<div className="tabs8">{['',...new Set(cloud.saved.map(x=>x.board).filter(Boolean))].map(x=><button key={x} aria-pressed={board===x} onClick={()=>B(x)}>{x||tx('我的收藏')}</button>)}{!cloud.user&&<button onClick={ctx.login}>{l("登录同步收藏","Sign in to sync")}</button>}</div>}
+ <div className="tabs8 cats8">{['',...new Set(collection.map(w=>w.category))].map(x=><button key={x} aria-pressed={cat===x} onClick={()=>C(x)}>{tx(x||"全部")}</button>)}</div>
+ {extra&&<div className="tabs8 facets8">
+ <select aria-label="Format" value={level} onChange={e=>F(e.target.value)}><option value="">{l('全部形式','All formats')}</option>{['live','reel','scroll','reference'].map(x=><option key={x} value={x}>{label({level:x},l)} · {collection.filter(w=>w.level===x).length}</option>)}</select>
+ <select aria-label="Source" value={origin} onChange={e=>O(e.target.value)}><option value="">{l("全部来源","All sources")}</option>{[...new Set(collection.map(w=>w.origin))].sort().map(x=><option key={x}>{x}</option>)}</select>
+ <select aria-label="License" value={filter} onChange={e=>A(e.target.value)}><option value="">{l("全部许可","All licenses")}</option><option value="code">{l('提供源码','Code available')}</option>{['MIT','Apache','CC BY','BSD'].map(x=><option key={x}>{x}</option>)}</select>
+ <button onClick={reset}>{l('清空条件','Clear filters')}</button></div>}
+ <div className="pageGrid">{results.slice(0,limit).map((w,i)=><Item key={w.id} {...{w,ctx,i}}/>)}</div>
+ {!results.length&&<div className="empty8">{loading?l('载入作品…','Loading…'):error||l("没有符合条件的作品","No matching works")} <button onClick={reset}>{l("清空条件","Reset")}</button></div>}
+ {limit<results.length&&<button className="more8" onClick={()=>N(limit+32)}>{l("加载更多","Load more")} <ChevronDown size={16}/></button>}</>}
+ <footer><span>Design Studio　/　8.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
+ {shown&&<Viewer key={id+(cloud.user?.id||"")} w={shown} ctx={ctx}/>}
+ {id&&!loading&&!shown&&<div className="notice8"><button onClick={close}>{l('此作品暂不可用，返回','Unavailable. Go back')}</button></div>}
+ {guest&&<SignIn ctx={ctx} close={()=>{signin(false);if(route==='reset')location.hash='account'}}/>}
+ {message&&<div className="notice8" role="status">{message}</div>}
  </>
 }

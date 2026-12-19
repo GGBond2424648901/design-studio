@@ -3,7 +3,7 @@ import { Accounts } from "./Account";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter/index.css";
 const requested = new URLSearchParams(location.search).get("demo");
-const id = import.meta.env.MODE === "pages" && !["helix","forma","sonic","quantix","lumen"].includes(requested) ? null : requested;
+const id = import.meta.env.MODE === "pages" && !requested?.startsWith("paper-") && !["helix","forma","sonic","quantix","lumen"].includes(requested) ? null : requested;
 if (location.search.includes("mini=1"))
   document.documentElement.classList.add("mini");
 const Page = id ? React.lazy(() => import("./Demos"))

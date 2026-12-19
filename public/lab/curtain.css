@@ -2,13 +2,12 @@ html.changing-theme::view-transition-group(root){animation-duration:.64s}
 html.changing-theme::view-transition-image-pair(root){isolation:isolate}
 html.changing-theme::view-transition-old(root),html.changing-theme::view-transition-new(root){animation:none;mix-blend-mode:normal;backface-visibility:hidden}
 html.changing-theme::view-transition-old(root){z-index:1}
-html.changing-theme::view-transition-new(root){z-index:2;animation:open-curtain .64s cubic-bezier(.66,0,.16,1) both}
-@keyframes open-curtain{
-  from{clip-path:polygon(50% 0,50% 0,50% 52%,50% 100%,50% 100%,50% 52%)}
-  48%{clip-path:polygon(28% 0,72% 0,77% 52%,74% 100%,26% 100%,23% 52%)}
-  to{clip-path:polygon(-1% 0,101% 0,101% 52%,101% 100%,-1% 100%,-1% 52%)}
+html.changing-theme::view-transition-new(root){z-index:2;animation:studio-spread .58s cubic-bezier(.25,.7,.2,1) both}
+@keyframes studio-spread{
+ from{clip-path:circle(0px at var(--reveal-at))}
+ to{clip-path:circle(var(--reveal-edge) at var(--reveal-at))}
 }
-.changing-theme *, .changing-theme *::before,.changing-theme *::after{transition-duration:0s!important}
+.changing-theme *:not([data-mode-switch] *){transition-duration:0s!important}
 @media(prefers-reduced-motion:reduce){html.changing-theme::view-transition-new(root){animation:none}}
 [data-mode-switch]{display:inline-flex;align-items:center;justify-content:center;border:none;outline-offset:3px;color:inherit;background:transparent;cursor:pointer;border-radius:50%;width:36px;height:36px;flex-shrink:0;padding:0}
 [data-mode-switch][hidden]{display:none!important}

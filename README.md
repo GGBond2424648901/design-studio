@@ -1,10 +1,10 @@
-# Design Studio 7.0
+# Design Studio 8.0
 
 开源设计分享站。发现网站和产品界面，调试动效，按作者与许可筛选案例，分享自己的作品。
 
 [打开交互展示版](https://ggbond2424648901.github.io/design-studio/)　·　[动效实验室 3.0](https://ggbond2424648901.github.io/design-studio/#lab)　·　[设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)
 
-演示站支持五个自有作品、浏览器本地收藏、明暗主题、参数调试、设计评审与规范导出。登录、投稿、审核、服务端存储、API 和 MCP 需要下方完整服务。源码与两个 Skill 使用 MIT，示范媒体权利[单列说明](NOTICE.md)。外部作品库与个人数据不随包分发。
+线上版收录 2,090 项，其中 1,233 项可运行、149 项实录、83 项滚动布局、625 项仅列出处。1,183 项提供经复核的入口文件。使用 Google、GitHub 登录，同步收藏与灵感板。管理员可审核发布状态。本仓库自带五个自有示范，完整作品库与个人数据不在源码包中。程序与 Skill 使用 MIT，示范媒体权利[单列说明](NOTICE.md)。[部署与 Supabase 配置](DEPLOYMENT.md)。
 
 ## 本地运行
 

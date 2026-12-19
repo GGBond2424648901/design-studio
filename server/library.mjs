@@ -103,7 +103,7 @@ export function library(req, res, internal = false) {
       q = Object.fromEntries(u.searchParams);
     if (v !== "v1" || parts.length > 4) return send({ error: "未知接口" }, 404);
     if (route === "health")
-      return send({ ready: true, version: "7.0", api: base });
+      return send({ ready: true, version: "8.0", api: base });
     if (route === "search") return send(search(q));
     if (route === "references") return send(directory().map(row => canPreview(row.id) ? row :
       {...row, media: null, mobile: null, medium: null, embed: false, previewReady: false}));

@@ -1,5 +1,9 @@
 import React from "react";
-const en = localStorage.getItem("studio-lang") === "en";
+let en = (localStorage.getItem("studio-lang") || (navigator.language.startsWith("zh")?"zh":"en")) === "en";
+const listen=fn=>{window.addEventListener("studio-lang",fn);return()=>window.removeEventListener("studio-lang",fn)};
+export const useEnglish=()=>React.useSyncExternalStore(listen,()=>en);
+function changeLang(next){en=next;document.documentElement.lang=en?"en":"zh-CN";try{localStorage.setItem("studio-lang",en?"en":"zh")}catch{}window.dispatchEvent(new Event("studio-lang"));document.querySelectorAll("iframe.lab").forEach(f=>f.contentWindow.postMessage({type:"studio-lang",en},location.origin))}
+window.addEventListener("storage",e=>{if(e.key==="studio-lang"&&e.newValue)changeLang(e.newValue==="en")});
 if (en) document.documentElement.lang = "en";
 const dict = Object.fromEntries(
   `设计工坊|Workshop
@@ -15,6 +19,8 @@ const dict = Object.fromEntries(
 我的账户|My account
 退出登录|Sign out
 导出个人数据|Export my data
+用户中心|Account
+发布管理|Publishing
 我的收藏|Saved
 搜索作品|Search
 登录 Design Studio|Sign in to Design Studio
@@ -248,14 +254,12 @@ AI 检索 API|Search API
 export const tx = (s) =>
   en && typeof s === "string" && Object.hasOwn(dict, s) ? dict[s] : s;
 export function Language() {
+  useEnglish();
   return (
     <button
       type="button"
       className="language6"
-      onClick={() => {
-        localStorage.setItem("studio-lang", en ? "zh" : "en");
-        location.reload();
-      }}
+      onClick={()=>changeLang(!en)}
       aria-label={en ? "切换到中文" : "Switch to English"}
     >
       {en ? "中文" : "EN"}

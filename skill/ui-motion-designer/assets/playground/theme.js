@@ -19,14 +19,20 @@
  try{if(window!==parent&&parent.StudioTheme)initial=parent.document.documentElement.dataset.theme}catch{}
  sync(initial)
  let desired=initial
- function toggle(){
+ function toggle(evt){
+   const box=evt?.currentTarget?.getBoundingClientRect?.();
+   const x=evt?.detail?evt.clientX:box?box.x+box.width/2:innerWidth/2,
+         y=evt?.detail?evt.clientY:box?box.y+box.height/2:innerHeight/2;
+   const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2;
    const id=++epoch; desired=desired==="dark"?"light":"dark"
    active?.skipTransition?.()
    const apply=()=>{if(id!==epoch)return
      try{localStorage.setItem(storageKey,desired)}catch{}
      sync(desired)
    }
+   root.classList.remove("changing-theme");
    if(!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches){apply();return}
+   root.style.setProperty("--reveal-at",x+"px "+y+"px");root.style.setProperty("--reveal-edge",radius+"px");
    root.classList.add("changing-theme")
    try{
      const run=active=document.startViewTransition(apply)

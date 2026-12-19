@@ -1,4 +1,4 @@
-# 7.0 原作与工作台
+# 8.0 原作与工作台
 
 优先走已安装的 design-studio MCP。找指定网站时用 search_designs，collection 传 reference，q 传网站或品牌名。核对 title、source 与站内链接。传 ID 给 get_design、get_preview、get_license、get_project_files。按需调用 get_source_code，next 非空就从该字符位置继续。用 get_dependencies 和 get_design_tokens 查看依赖与风格，get_design_md 设置 includeCode 获取带代码的说明。export_project 的 format 可用 zip、md、download，返回本机下载地址。不要将回环地址当作可公开分享链接。
 

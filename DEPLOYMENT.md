@@ -1,5 +1,13 @@
 # 正式部署手册
 
+## Pages 与云账户
+
+在空 Supabase 项目的 SQL Editor 执行 deploy/cloud/studio.sql。将已核实的站主 GitHub 数字 ID 写入 studio_private.owners.github_id。为 Auth 配置站点 URL 和精确回调白名单，第三方应用的回调使用 Supabase Auth 提供的 HTTPS callback。客户端密钥仅交给身份服务。将 VITE_STUDIO_SUPABASE_URL 与 VITE_STUDIO_SUPABASE_PUBLISHABLE_KEY 设置为构建环境变量。不要向浏览器交付服务密钥。
+
+npm run pages 输出 pages-dist。默认带五个自有案例。要自建索引，按生成的 catalog.json 结构写入审核过的条目和对应的静态文件，同时通过受信的数据库管理工具写入 studio_publications，允许分发的源码文件与完整许可按文件名到 UTF-8 文本的 JSON 对象存入 studio_private.packages.payload，最后开启 downloadable。剔除第三方密钥、私人记录及未授权媒体。保留 CREDITS.txt、依赖声明和独立的媒体许可。#admin 提供上下架、降级及审计，静态内容彻底撤除需要重建发布分支。账户、RLS 和下载不经过本地 Node 服务。社区、投稿和 MCP 属于完整服务。
+
+新用户推荐 GitHub 或 Google 登录。需要开放邮件注册与密码恢复时，在 Supabase 配置发信服务、重定向和速率限制，测试可达性后再设 VITE_STUDIO_PUBLIC_EMAIL=true 构建。
+
 ## 本地验收
 
 先使用起步包在本地完成验证。仓库没有推送或购买操作。网站依赖 Node.js 服务和持久化数据库，仅部署 dist 会缺少登录、审核和源码接口。
