@@ -4,7 +4,7 @@ import Theme from "./Theme"
 import Hero,{Btn} from "./Hero"
 import {useReduced,usePageHidden,useVisible} from "./Motion"
 import {useEnglish,Language,tx} from "./locale"
-import {db,repo,readPublications,useCloud,mainUrl,persist,stored} from "./cloud8"
+import {db,repo,oauthReturn,consumeReturnRoute,readPublications,useCloud,mainUrl,persist,stored} from "./cloud8"
 import {Admin,Member,SignIn} from "./Account8"
 import {Viewer,Art,label,titleFor} from "./Viewer8"
 import Skills from "./Skills8"
@@ -46,6 +46,7 @@ export default function Pages(){
  const [route,go]=useState(current),[loading,L]=useState(true),[list,set]=useState([]),[rules,R]=useState([]),[guest,signin]=useState(false),[message,tell]=useState(''),timer=useRef()
  function notify(text){tell(text);clearTimeout(timer.current);timer.current=setTimeout(()=>tell(''),3100)}
  const cloud=useCloud(notify,en)
+ const handled=useRef(false),[authError,authMessage]=useState("")
  const [keyword,Q]=useState(""),[limit,N]=useState(28),[level,F]=useState(""),[cat,C]=useState(""),[board,B]=useState(""),[extra,E]=useState(false),[paused,P]=useState(()=>stored("ds-stop",false)),[filter,A]=useState(""),[origin,O]=useState("")
  const [scope,S]=useState('home'),[error,err]=useState(''),search=useRef()
  const id=route.startsWith("work/")?route.slice(5):"",page=id?scope:route
@@ -64,7 +65,23 @@ export default function Pages(){
   return()=>{alive=false;removeEventListener('hashchange',handle);removeEventListener("message",onLab);removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',checkTab)}
  },[cloud.user?.id])
  useEffect(()=>{if(!id)S(route)},[route])
- useEffect(()=>{if(cloud.user){signin(false);const back=sessionStorage.getItem("ds-return");sessionStorage.removeItem("ds-return");if(back&&/^#(work\/[\w-]+|home|saved|skills|collection|lab|workshop)$/.test(back)&&route!=='reset')location.hash=back}},[cloud.user?.id])
+ useEffect(()=>{
+  if(!cloud.ready)return
+  if(cloud.user)signin(false)
+  if(!oauthReturn||handled.current||route==='reset'||location.hash==='#reset')return
+  handled.current=true
+  const target=consumeReturnRoute()
+  const clean=new URL(location.href)
+  for(const field of ['code','error','error_code','error_description','error_uri','state'])clean.searchParams.delete(field)
+  clean.hash=target
+  history.replaceState({},'',clean)
+  go(current())
+  if(oauthReturn!=='code'||!cloud.user){
+   const msg=oauthReturn==='cancelled'?l('你已取消授权，可以重新登录。','Sign-in was cancelled. You can try again.'):l('登录未完成，链接可能已失效。请在此页面重新登录。','Sign-in did not finish. The link may have expired. Try again in this tab.')
+   if(cloud.user)notify(msg)
+   else{authMessage(msg);signin(true)}
+  }
+ },[cloud.ready,cloud.user?.id])
  useEffect(()=>{if(route==='reset')signin(true)},[route])
  useEffect(()=>{N(28)},[keyword,cat,level,filter,origin,board,page])
  useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 8.0'},[page,en])
@@ -84,7 +101,7 @@ export default function Pages(){
  }
  function close(){if(history.state?.dsViewer)history.back();else{history.replaceState({},'','#'+scope);go(scope)}}
  const shown=index[id]
- const ctx={l,en,message,cloud,notify,all,collection,refresh,results,index,view,close,login:()=>signin(true),likes:cloud.likes,like:w=>cloud.toggle(w.id),paused:paused||hidden||guest||!!id}
+ const ctx={l,en,message,authError,cloud,notify,all,collection,refresh,results,index,view,close,login:()=>signin(true),likes:cloud.likes,like:w=>cloud.toggle(w.id),paused:paused||hidden||guest||!!id}
  const linkSelect=(event)=>{reset();if(current()===event.currentTarget.hash.slice(1))scrollTo(0,0)}
  return <>
  <header className="pagesHead">
@@ -115,7 +132,7 @@ export default function Pages(){
  <footer><span>Design Studio　/　8.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
  {shown&&<Viewer key={id+(cloud.user?.id||"")} w={shown} ctx={ctx}/>}
  {id&&!loading&&!shown&&<div className="notice8"><button onClick={close}>{l('此作品暂不可用，返回','Unavailable. Go back')}</button></div>}
- {guest&&<SignIn ctx={ctx} close={()=>{signin(false);if(route==='reset')location.hash='account'}}/>}
+ {guest&&(!id||!loading)&&<SignIn ctx={ctx} close={()=>{authMessage('');signin(false);if(route==='reset')location.hash='account'}}/>}
  {message&&<div className="notice8" role="status">{message}</div>}
  </>
 }

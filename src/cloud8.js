@@ -2,6 +2,17 @@ import {createClient} from '@supabase/supabase-js'
 import {useState,useEffect,useRef} from 'react'
 const url=import.meta.env.VITE_STUDIO_SUPABASE_URL
 const key=import.meta.env.VITE_STUDIO_SUPABASE_PUBLISHABLE_KEY
+// Capture the return type before the SDK consumes the one-time code.
+const oauthQuery=new URLSearchParams(location.search)
+const oauthHash=new URLSearchParams(location.hash.slice(1))
+const param=name=>oauthQuery.get(name)||oauthHash.get(name)
+const providerError=param('error')||param('error_code')||param('error_description')
+export const oauthReturn=providerError?(providerError==='access_denied'?'cancelled':'error'):oauthQuery.has('code')?'code':null
+export function consumeReturnRoute(){
+ let route=''
+ try{route=sessionStorage.getItem('ds-return')||'';sessionStorage.removeItem('ds-return')}catch{}
+ return /^#(work\/[\w-]+|home|saved|skills|collection|lab|workshop|account|admin)$/.test(route)?route:'#home'
+}
 export const db=url&&key?createClient(url,key,{auth:{flowType:"pkce",storageKey:'ds8-auth',detectSessionInUrl:true}}):null
 export const mainUrl=new URL('./',location.href).href
 export const repo="https://github.com/GGBond2424648901/design-studio"

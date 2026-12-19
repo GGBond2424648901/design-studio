@@ -8,7 +8,7 @@ export function Pop({children,title,close,cls=''}) {
  <div><div className="popTitle"><b>{title}</b><button aria-label="Close" onClick={close}><X size={18}/></button></div>{children}</div></dialog>
 }
 export function SignIn({ctx,close}){
- const {l}=ctx,[mode,change]=useState(location.hash==='#reset'?'reset':'login'),[email,E]=useState(''),[password,P]=useState(''),[error,F]=useState(''),[busy,set]=useState(false)
+ const {l}=ctx,[mode,change]=useState(location.hash==='#reset'?'reset':'login'),[email,E]=useState(''),[password,P]=useState(''),[error,F]=useState(ctx.authError||''),[busy,set]=useState(false)
  const titles={login:l("欢迎回来","Welcome back"),create:l("注册账户","Create account"),forgot:l("找回密码","Reset password"),reset:l("设置新密码","Set a new password")}
  const mail=import.meta.env.VITE_STUDIO_PUBLIC_EMAIL==='true'
  async function send(provider){
@@ -46,6 +46,7 @@ export function Member({ctx}){
  return <div className="member8">
  <form className="panel8" key={c.user.id+c.profile.updated_at} onSubmit={e=>{e.preventDefault();let data=new FormData(e.target);c.edit({display_name:data.get('name').trim(),bio:data.get('bio').trim()}).catch(c.error)}}>
  <span className="initial8">{name.slice(0,1)}</span><h2>{name}</h2><p>{c.user.email}</p>
+ <p>{[...new Set((c.user.identities||[]).map(x=>({google:"Google",github:"GitHub",email:l("邮箱","Email")})[x.provider]).filter(Boolean)),c.admin?l("管理员","Administrator"):l("会员","Member")].join(" · ")}</p>
  <label>{l("显示名称","Display name")}<input name="name" maxLength={60} required defaultValue={name}/></label>
  <label>{l("个人简介","Bio")}<textarea maxLength={300} name="bio" defaultValue={c.profile.bio}/></label>
  <button className="solid8">{l("保存资料","Save profile")}</button>

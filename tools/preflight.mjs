@@ -63,10 +63,10 @@ function visit(dir) {
       ),
       f,
     );
-    if (/\.(?:mp4|webp|jpg|zip)$/.test(f)) {
+    if (/\.(?:mp4|webp|jpg|zip|png)$/.test(f)) {
       assert(
         /^public\/(art|reels|gallery)\/[\w.-]+$/.test(f) ||
-          ["skill/design-studio.zip","skill/ui-motion-designer.zip"].includes(f),
+          ["public/favicon-32.png","public/apple-touch-icon.png","skill/design-studio.zip","skill/ui-motion-designer.zip"].includes(f),
         f,
       );
     } else {
@@ -82,6 +82,9 @@ function visit(dir) {
   }
 }
 visit(".");
+for(const icon of ["favicon.svg","favicon-32.png","apple-touch-icon.png"]){
+  assert(files.includes("public/"+icon)&&read("index.html").includes('href="/'+icon+'"'),"Missing site icon "+icon);
+}
 assert(read("LICENSE").includes("2026 Design Studio"));
 assert.equal(read("LICENSE"), read("skill/design-studio/LICENSE"));
 assert.equal(read("LICENSE"), read("skill/ui-motion-designer/LICENSE"));

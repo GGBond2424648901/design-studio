@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Design Studio</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#eadfff"/>
+      <stop offset=".52" stop-color="#c3a4ff"/>
+      <stop offset="1" stop-color="#a47aff"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="#151320"/>
+  <g transform="translate(3 10.5)" fill="url(#ink)">
+    <path fill-rule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/>
+    <path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/>
+  </g>
+</svg>

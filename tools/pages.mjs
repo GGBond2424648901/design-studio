@@ -21,6 +21,9 @@ fs.copyFileSync("NOTICE.md",out+"/CREDITS.txt")
 fix("lab/index.html",html=>html.replace("<head>",'<head><script>if(window===parent)location.replace("../#lab")</script>'))
 fs.writeFileSync(out+"/.nojekyll","")
 for(const name of fs.readdirSync(out)){
- if(![".nojekyll","index.html","license.txt","third-party.txt","lab","art","reels","gallery","assets","catalog.json","privacy.html","CREDITS.txt"].includes(name))throw Error("Unexpected entry "+name)
+ if(![".nojekyll","index.html","license.txt","third-party.txt","lab","art","reels","gallery","assets","catalog.json","favicon.svg","favicon-32.png","apple-touch-icon.png","privacy.html","CREDITS.txt"].includes(name))throw Error("Unexpected entry "+name)
+}
+for(const icon of ["favicon.svg","favicon-32.png","apple-touch-icon.png"]){
+  if(!fs.existsSync(out+"/"+icon)||!fs.readFileSync(out+"/index.html","utf8").includes('href="./'+icon+'"'))throw Error("Invalid Pages icon URL "+icon)
 }
 console.log("Static demo ready in pages-dist/")
