@@ -1,0 +1,16 @@
+:root {
+  --ui-press: 80ms;
+  --ui-feedback: 140ms;
+  --ui-toggle: 180ms;
+  --ui-enter: 240ms;
+  --ui-route: 320ms;
+  --ui-out: cubic-bezier(.2,.8,.2,1);
+  --ui-in: cubic-bezier(.4,0,1,1);
+  --ui-travel: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-press: 0ms; --ui-feedback: 0ms; --ui-toggle: 0ms;
+    --ui-enter: 0ms; --ui-route: 0ms; --ui-travel: 0px;
+  }
+}

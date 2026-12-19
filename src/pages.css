@@ -1,0 +1,47 @@
+.pagesHead a,.pagesMain a,.pageViewer a{color:inherit;text-decoration:none}
+#root .pagesHead .right a,.pageTitle a,.sevenSkills a{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+#root .pagesHead .right a{background:var(--lavender);color:var(--onlav);border-radius:40px;padding:9px 16px;font-weight:600}
+#root .pagesHead nav{justify-content:center;flex:auto}
+#root .pagesHead nav a{display:flex;align-items:center;padding:0 4px;font-size:14px;color:var(--sub)}
+#root .pagesHead nav a.current{color:var(--label)}
+.pagesMain{padding:32px clamp(18px,3vw,64px) 20px;max-width:2020px;margin:auto}
+.pagesMain h1,.pageTitle h2{font-size:clamp(24px,2vw,36px);margin:0;letter-spacing:-.04em}
+.pageTitle,.pagesMain footer,.pageViewer>div,.sevenSkills article>div{display:flex;align-items:center;gap:18px}
+.pageTitle{justify-content:space-between}.pagesMain h1,.pageTitle{margin-bottom:22px}
+.pagesMain footer{border-top:1px solid var(--edge-line);padding:24px 0;flex-wrap:wrap;margin-top:50px;font-size:13px;color:var(--sub)}.pagesMain footer span{margin-right:auto}
+.pageGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:32px 18px}
+.pageCard{position:relative;max-width:620px}
+.pageCard button:first-child{display:block;text-align:left;width:100%;color:var(--label);padding:0}
+.pageCard button div{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:var(--surface7);border:1px solid var(--edge-line)}
+.pageCard :is(img,video){width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.pageCard b{display:flex;align-items:center;gap:4px;font-size:17px;margin:13px 0 4px}
+.pageCard b svg{opacity:0;transform:translate(-4px,4px);transition:opacity .22s,transform .22s}
+.pageCard button:is(:hover,:focus-visible) b svg{opacity:1;transform:none}
+.pageCard span{color:var(--sub);font-size:13px}
+.pageCard .icon{position:absolute;right:0;bottom:6px;color:var(--sub)}
+.pageCard .active,.pagesMain a:hover,.pageViewer a:hover{color:var(--lavender)}
+.pageViewer{border:1px solid var(--edge-line);background:var(--canvas);color:var(--label);padding:0;width:97vw;height:95dvh;max-height:98dvh;max-width:none;border-radius:15px}
+.pageViewer::backdrop{background:#030208c9;backdrop-filter:blur(8px)}
+html:has(.pageViewer[open]){overflow:hidden}
+.pageViewer>div,.pageViewer footer{padding:0 16px;height:54px;font-size:14px;gap:10px}
+.pageViewer>div b{margin-right:auto}.pageViewer iframe{width:100%;height:calc(100% - 96px);border:none;display:block}
+.pageViewer footer{line-height:42px;height:42px;font-size:12px;color:var(--sub)}
+.sevenSkills article{border-radius:18px;border:1px solid var(--edge-line);padding:32px;background:var(--surface7)}
+.sevenSkills article>div{margin-top:36px}.sevenSkills small,.sevenSkills code{color:var(--lavender)}
+.sevenSkills p,.pagesMain>p{font-size:15px;color:var(--sub);line-height:1.8}
+#root .pagesHead+.lab{height:calc(100dvh - 62px)}
+@media(max-width:970px){
+ #root>header.pagesHead{display:flex;height:100px;flex-wrap:wrap;align-content:center;justify-content:space-between;gap:0;padding:0 16px}
+ #root .pagesHead nav{order:3;width:100%;height:44px;display:flex;position:static;justify-content:space-evenly;gap:6px}
+ #root .pagesHead nav a{font-size:13px;padding:0}
+ #root .pagesHead .wordmark{font-size:17px;height:52px}#root .pagesHead .wordmark b{display:none}
+ #root .pagesHead .right a{font-size:13px;padding:8px 12px}
+ #root .pagesHead+.lab{height:calc(100dvh - 100px)}
+ .pageViewer footer{padding:0 6px;font-size:10px;white-space:nowrap}
+ .pageViewer>div{padding:0 6px;gap:4px;font-size:12px}
+ .pageViewer .icon{width:32px}
+ .pagesMain{padding-block:20px}
+}
+
+#root .pagesHead .wordmark{display:inline-flex;align-items:center;gap:9px}.sevenSkills h2{margin:20px 0 10px}.sevenSkills p{margin-bottom:16px}.sevenSkills+.pageGrid,.pagesMain>p{margin-top:20px}
+@media(min-width:1210px){.pageGrid:not(.sevenSkills){grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:600px){#root .pagesHead .wordmark{gap:6px}.pagesHead .wordmark svg{width:28px}}

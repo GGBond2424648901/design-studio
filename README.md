@@ -1,0 +1,56 @@
+# Design Studio 7.0
+
+开源设计分享站。发现网站和产品界面，调试动效，按作者与许可筛选案例，分享自己的作品。
+
+[打开交互展示版](https://ggbond2424648901.github.io/design-studio/)　·　[动效实验室 3.0](https://ggbond2424648901.github.io/design-studio/#lab)　·　[设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)
+
+演示站支持五个自有作品、浏览器本地收藏、明暗主题、参数调试、设计评审与规范导出。登录、投稿、审核、服务端存储、API 和 MCP 需要下方完整服务。源码与两个 Skill 使用 MIT，示范媒体权利[单列说明](NOTICE.md)。外部作品库与个人数据不随包分发。
+
+## 本地运行
+
+安装 Node.js 24 和 npm 后，在解压目录执行以下命令。
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+打开 [首页](http://127.0.0.1:4290/)，本机演示和密码注册无需外部服务。默认只监听本机，端口 4290 到 4293 需可用。生产环境见 [部署说明](DEPLOYMENT.md)。默认没有管理员和示例密码。
+
+| 入口 | 用途 |
+| --- | --- |
+| [/library](http://127.0.0.1:4290/library) | 动态预览、许可筛选、收藏、对比和源码工作台 |
+| [/lab](http://127.0.0.1:4290/lab) | Motion Playground 参数调试、参考库和独立 HTML 导出 |
+| [/community](http://127.0.0.1:4290/community) · [/rank](http://127.0.0.1:4290/rank) | 公开主页、投稿、点赞、关注、近七天与全部排行 |
+| [/settings](http://127.0.0.1:4290/settings) · [/submit](http://127.0.0.1:4290/submit) | 设置公开身份、备份恢复码、投稿和撤稿 |
+| [/admin](http://127.0.0.1:4290/admin) · [/report](http://127.0.0.1:4290/report) | 投稿与源码分开审核、版权反馈、下架与恢复 |
+| [/skills](http://127.0.0.1:4290/skills) | 下载设计师 Skill，查询公开元数据和 API 地址 |
+
+## 初始管理员
+
+先注册个人账号，再由服务器操作者运行 `npm run admin -- list`。核对用户 ID 和登录方式后，运行 `npm run admin -- grant 用户ID`，刷新网页。撤销用 `npm run admin -- revoke 用户ID`。审核人不能批准自己的投稿。首次注册不会获得管理员权限。
+
+## 分享和复用
+
+访客可以浏览和分享公开页面，例如 [/works/forma](http://127.0.0.1:4290/works/forma)。站内查看源码、复制给 AI、下载单文件、Markdown、ZIP 与 Skill 需要登录。审核通过展示的投稿只有单独获准分发时才提供代码。收藏夹与点赞榜独立。登录限制仅适用于本站接口，公开 Git 仓库与浏览器加载的前端资源对访问者可见。
+
+开源版附带 Forma、Quantix、Sonic、Lumen、Helix 五个示范及动效实验室。不包含历史采集库、第三方仓库快照、真实账户或 OAuth 密钥。第三方授权和媒体范围见 [权利说明](NOTICE.md)。
+
+## 面向设计师与 AI
+
+- 将 `skill/design-studio` 复制到 Codex 的 skills 目录，开启新会话并使用 `$design-studio`。无需把本地数据库一起放进技能目录。
+- 在项目根目录运行 `node skill/design-studio/scripts/community.mjs --q 官网 --license MIT --limit 5`。可用 `--creator` 筛选，或用 `--id forma` 查详情。自建站通过 DESIGN_STUDIO_URL 设置 HTTPS 根地址。
+- 同源只读 API 提供 `GET /v1/health`、`GET /v1/search?q=forma&limit=5`、`GET /v1/items/forma`。文件接口需要会话与分发权限。离线索引使用 `node skill/design-studio/scripts/search.mjs --stats`。
+- 本地 MCP 客户端使用命令 `node`，参数为 `server/mcp.mjs` 的绝对路径，传输方式 stdio。该进程具备操作者本地文件权限，只连接受信任客户端。
+
+[贡献指南](CONTRIBUTING.md) · [安全说明](SECURITY.md) · [MIT](LICENSE)
+
+## 交互展示版
+
+安装依赖后运行 npm run pages，将 pages-dist 目录的全部内容（含 .nojekyll）发布至 gh-pages 分支根目录。静态版没有 OAuth、数据库或服务端 API。实验室导出仅针对本地生成的练习。不要发布工作目录、个人资料、私有采集库或 .env。
+
+## Skill
+
+解压 [全领域设计师](skill/design-studio.zip) 或 [UI 动效设计师](skill/ui-motion-designer.zip) 到 Codex 的 skills 文件夹，开启新会话后使用 $design-studio 或 $ui-motion-designer。动效设计师内含可单独打开的实验室。执行 node skill/design-studio/scripts/guides.mjs 可离线查看上游署名与许可。

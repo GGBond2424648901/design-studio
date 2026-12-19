@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="theme.js"></script><link rel="stylesheet" href="curtain.css"><title>Motion Playground 3.0 · 动效实验室</title><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="library.css"><link rel="stylesheet" href="playground.css"></head>
+<body>
+<header><strong><i></i>Motion Playground <small>3.0</small></strong><button hidden data-standalone-toggle data-mode-switch aria-label="明暗切换">◐</button><div class="modes"><button id="studio">调试台</button><button id="library">参考库</button></div><button aria-label="保存预设" id="save" data-icon="Save">保存预设</button><button aria-label="复制代码" class="primary copy" data-icon="CodeXml">复制代码</button></header>
+<nav id="presets"><h2>动效预设</h2><div id="list"></div><hr><button id="saved" data-icon="Star">我的收藏</button></nav>
+<main id="work">
+<section id="stage"><h2><span id="title"></span><small id="reading"></small><button id="expand" title="放大预览" data-icon="Maximize2"></button></h2>
+<div id="canvas"><div id="scene"></div><span class="stageLegend" aria-hidden="true">01 / 12</span><span class="dimension" aria-hidden="true"></span></div>
+<div class="bar"><button id="play" class="primary" title="播放" data-icon="Play"></button><button id="loop" title="循环" aria-pressed="false" data-icon="Repeat"></button>
+<input type="range" aria-label="播放进度" id="seek" min="0" max="1000" value="1000"><output id="time"></output>
+<select id="speed" aria-label="播放速度"><option>0.25x</option><option>0.5x</option><option selected>1x</option><option>1.5x</option><option>2x</option></select></div></section>
+<section class="code"><div class="tabs"><button id="js">JavaScript</button><button id="css">CSS</button><button class="copy" data-icon="Copy">复制</button></div><pre id="code" tabindex="0"></pre></section>
+</main>
+<aside id="inspector"><h2>动效参数<button id="reset" data-icon="RotateCcw">重置</button></h2>
+<label for="style">风格</label><select id="style"></select>
+<div class="graphTitle">运动曲线 <output id="duration"></output></div><svg id="graph" viewBox="0 0 320 220" role="img" aria-label="位移进度随时间变化曲线"></svg>
+<div id="params"></div><hr><label class="switch">减少动态效果<input type="checkbox" id="reduce"></label>
+<p>开启后直接显示最终状态，导出静态代码。</p></aside>
+<nav id="categories"><h2>分类</h2></nav>
+<section id="browse"><div class="libTop"><h1>动态参考库 <small id="total" aria-live="polite"></small></h1>
+<div class="transport"><select id="rate" aria-label="画廊播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="pauseAll"></button></div></div>
+<div class="filters"><label id="find"><input type="search" id="query" aria-label="搜索名称、场景或技术" placeholder="搜索案例、场景或技术"></label>
+<select id="origin" aria-label="按参考来源筛选"><option value="">全部来源</option></select><select id="kind" aria-label="来源类型"><option>全部类型</option><option>本地条目</option><option>项目源码</option><option>站点参考</option><option>插件源码</option><option>公开配方</option><option>技能文档</option></select></div><div id="cards"></div></section>
+<dialog><h2><span id="dialogTitle"></span><button id="close" title="关闭" data-icon="X"></button></h2><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script><script src="model.js"></script><script src="catalog.js"></script><script src="art.js"></script><script src="lab.js"></script><script src="rank.js"></script><script src="cases.js"></script><script src="frames.js"></script><script src="library.js"></script>
+</body></html>
+
+

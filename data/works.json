@@ -1,0 +1,62 @@
+[
+  {
+    "id": "forma",
+    "title": "Forma — 建筑设计工作室官网",
+    "category": "官网设计",
+    "tags": "视觉叙事 建筑 极简",
+    "note": "滚动进入项目集，切换建筑与室内空间，观察摄影与标题的比例。",
+    "src": "/?demo=forma",
+    "kind": "原创项目",
+    "author": "Design Studio",
+    "license": "MIT · 仅本站自有代码",
+    "local": "./src/Demos.jsx"
+  },
+  {
+    "id": "quantix",
+    "title": "Quantix — 金融数据分析平台",
+    "category": "系统设计",
+    "tags": "数据可视化 深色 后台",
+    "note": "切换时间范围、定位曲线上的数据点，并查看资产详情。所有数值均为演示数据。",
+    "src": "/?demo=quantix",
+    "kind": "原创项目",
+    "author": "Design Studio",
+    "license": "MIT · 仅本站自有代码",
+    "local": "./src/Demos.jsx"
+  },
+  {
+    "id": "sonic",
+    "title": "Sonic — 音频产品视觉官网",
+    "category": "电商零售",
+    "tags": "官网设计 创意交互 3D 渲染",
+    "note": "进入产品详情，选择色调，加入本地演示购物袋。",
+    "src": "/?demo=sonic",
+    "kind": "原创项目",
+    "author": "Design Studio",
+    "license": "MIT · 仅本站自有代码",
+    "local": "./src/Demos.jsx"
+  },
+  {
+    "id": "lumen",
+    "title": "Lumen AI — 创意 AI 对话产品",
+    "category": "AI 产品",
+    "tags": "产品设计 动效设计 对话",
+    "note": "启动对话，选择创意主题或输入需求，观察本地脚本模拟的流式输出。",
+    "src": "/?demo=lumen",
+    "kind": "原创项目",
+    "author": "Design Studio",
+    "license": "MIT · 仅本站自有代码",
+    "local": "./src/Demos.jsx"
+  },
+  {
+    "id": "helix",
+    "title": "Helix Form",
+    "category": "创意交互",
+    "tags": "3D WebGL 流动金属",
+    "note": "拖动旋转，控制转速、表面纹理和光泽。需要 WebGL 2。",
+    "src": "/?demo=helix",
+    "kind": "原创项目",
+    "author": "Design Studio",
+    "license": "MIT · 仅本站自有代码",
+    "local": "./src/Helix.jsx"
+  }
+]

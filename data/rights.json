@@ -1,0 +1,52 @@
+{
+  "helix": {
+    "author": "Design Studio",
+    "proof": "本站演示",
+    "license": "MIT · 仅本站自有代码",
+    "licenseURL": "https://github.com/GGBond2424648901/design-studio/blob/main/LICENSE",
+    "notes": "Copyright (c) 2026 Design Studio。品牌、媒体及依赖许可单列。",
+    "scope": "studio",
+    "reference": "https://ggbond2424648901.github.io/design-studio/?demo=helix",
+    "site": "https://ggbond2424648901.github.io/design-studio/"
+  },
+  "forma": {
+    "author": "Design Studio",
+    "proof": "本站演示",
+    "license": "MIT · 仅本站自有代码",
+    "licenseURL": "https://github.com/GGBond2424648901/design-studio/blob/main/LICENSE",
+    "notes": "Copyright (c) 2026 Design Studio。品牌、媒体及依赖许可单列。",
+    "scope": "studio",
+    "reference": "https://ggbond2424648901.github.io/design-studio/?demo=forma",
+    "site": "https://ggbond2424648901.github.io/design-studio/"
+  },
+  "sonic": {
+    "author": "Design Studio",
+    "proof": "本站演示",
+    "license": "MIT · 仅本站自有代码",
+    "licenseURL": "https://github.com/GGBond2424648901/design-studio/blob/main/LICENSE",
+    "notes": "Copyright (c) 2026 Design Studio。品牌、媒体及依赖许可单列。",
+    "scope": "studio",
+    "reference": "https://ggbond2424648901.github.io/design-studio/?demo=sonic",
+    "site": "https://ggbond2424648901.github.io/design-studio/"
+  },
+  "lumen": {
+    "author": "Design Studio",
+    "proof": "本站演示",
+    "license": "MIT · 仅本站自有代码",
+    "licenseURL": "https://github.com/GGBond2424648901/design-studio/blob/main/LICENSE",
+    "notes": "Copyright (c) 2026 Design Studio。品牌、媒体及依赖许可单列。",
+    "scope": "studio",
+    "reference": "https://ggbond2424648901.github.io/design-studio/?demo=lumen",
+    "site": "https://ggbond2424648901.github.io/design-studio/"
+  },
+  "quantix": {
+    "author": "Design Studio",
+    "proof": "本站演示",
+    "license": "MIT · 仅本站自有代码",
+    "licenseURL": "https://github.com/GGBond2424648901/design-studio/blob/main/LICENSE",
+    "notes": "Copyright (c) 2026 Design Studio。品牌、媒体及依赖许可单列。",
+    "scope": "studio",
+    "reference": "https://ggbond2424648901.github.io/design-studio/?demo=quantix",
+    "site": "https://ggbond2424648901.github.io/design-studio/"
+  }
+}

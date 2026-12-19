@@ -1,0 +1,610 @@
+header nav {
+  gap: clamp(18px, 2.2vw, 44px);
+}
+.ds-four {
+  --edge: 1px solid #ffffff23;
+  --soft: #a9acbc;
+  min-height: 75vh;
+}
+.ds-show {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: clamp(265px, 24vw, 460px);
+  padding: 4vw;
+  background: #0d0e17;
+  border: var(--edge);
+  margin-bottom: 26px;
+}
+.ds-show > .thumb {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 70%;
+  height: 100%;
+  z-index: -2;
+}
+.ds-show .thumb img,
+.ds-show .thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ds-show:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(94deg, #10111a 23%, #10111aee 31%, #10111a00 61%);
+  z-index: -1;
+}
+.ds-show h1 {
+  font-size: clamp(42px, 4.9vw, 94px);
+  font-weight: 640;
+  letter-spacing: -0.065em;
+  line-height: 1.14;
+  margin: 0;
+}
+.ds-show p,
+.ds-directory p,
+.ds-tokens p {
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.65;
+  color: #bdbfd1;
+  margin: 16px 0 24px;
+}
+.ds-show > section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: absolute;
+  right: 2.2vw;
+  bottom: 1.9vw;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 5px black;
+}
+.ds-show > section button {
+  background: #11131b9e;
+  border: 1px solid #ffffff52;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.ds-primary {
+  background: #f6f5ff;
+  color: #15131f;
+  border-radius: 32px;
+  padding: 0 19px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ds-primary:hover {
+  background: #d2c7ff;
+  color: #101018;
+}
+.ds-cats,
+.ds-row,
+.ds-rail,
+.ds-switch,
+.ds-swatches,
+.mock-bar {
+  display: flex;
+  align-items: center;
+}
+.ds-cats {
+  gap: clamp(18px, 2.24vw, 42px);
+  border-bottom: var(--edge);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ds-cats button {
+  font-size: clamp(14px, 1.07vw, 19px);
+  height: 53px;
+  color: var(--soft);
+  border-bottom: 2px solid transparent;
+}
+.ds-cats button:hover,
+.ds-cats button[aria-pressed="true"] {
+  color: #fafafa;
+  border-bottom-color: #bfaff9;
+}
+.ds-rail,
+.mock-bar {
+  justify-content: space-between;
+  gap: 16px;
+}
+.ds-rail {
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+.ds-rail h2 {
+  font-size: clamp(23px, 1.95vw, 40px);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.ds-rail small {
+  font-size: 15px;
+  margin-left: 8px;
+  color: var(--soft);
+  font-weight: 500;
+}
+.ds-row {
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.ds-rail label,
+.ds-rail select {
+  background: #ffffff06;
+  color: #dddeea;
+  border: var(--edge);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  height: 39px;
+  padding: 0 12px;
+  gap: 8px;
+  min-width: 0;
+}
+.ds-rail label:focus-within {
+  border-color: #aa9eff;
+}
+.ds-rail input {
+  background: transparent;
+  border: none;
+  outline: none;
+  min-width: 0;
+  width: 200px;
+  color: white;
+}
+.ds-rail select {
+  cursor: pointer;
+  font-size: 14px;
+}
+.ds-rail option {
+  background: #191a22;
+}
+.ds-sheet {
+  scroll-margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(330px, 1fr);
+  border: var(--edge);
+  background: #13141c;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.ds-mock {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 5%;
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.mock-bar {
+  font: 500 13px Arial;
+  letter-spacing: -0.02em;
+  gap: 6px;
+}
+.mock-bar b {
+  font-size: 18px;
+}
+.mock-type {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, var(--pace), 24px);
+  flex-direction: column;
+  position: relative;
+  margin: 9% 0 3%;
+}
+.mock-type strong,
+.mock-list strong {
+  font:
+    600 clamp(40px, 11cqw, var(--display))/0.94 Arial,
+    sans-serif;
+  letter-spacing: -0.074em;
+}
+.mock-type small {
+  font: 600 11px monospace;
+}
+.mock-type button {
+  background: var(--accent);
+  color: var(--action);
+  border-radius: var(--radius);
+  padding: 13px 17px;
+  margin-top: 9px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.ds-sculpture {
+  width: 56%;
+  aspect-ratio: 1;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(-28deg);
+  perspective: 700px;
+}
+.ds-sculpture i {
+  position: absolute;
+  inset: 8% 12%;
+  border: 1.65cqw solid var(--accent);
+  border-top-color: color-mix(in srgb, var(--accent), white 54%);
+  border-left-color: color-mix(in srgb, var(--accent), black 28%);
+  border-bottom-color: color-mix(in srgb, var(--accent), black 45%);
+  border-radius: 50%;
+  transform: translateX(calc((var(--i) - 11) * 1.7%)) rotateY(60deg)
+    rotateZ(calc(var(--i) * 4deg));
+  animation: knot 7s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  animation-delay: calc(var(--i) * -0.16s);
+}
+@keyframes knot {
+  to {
+    transform: translateX(calc((var(--i) - 11) * 3%)) rotateY(72deg)
+      rotateX(36deg) rotateZ(calc(var(--i) * 9deg + 152deg));
+  }
+}
+.still i {
+  animation-play-state: paused;
+}
+.layout1 .ds-sculpture {
+  transform: translateY(-50%) rotate(46deg) scale(0.9);
+}
+.layout1 i {
+  border-radius: 32%;
+}
+.mock-list {
+  display: grid;
+  gap: 10px;
+  margin: 5% 0;
+}
+.mock-list strong {
+  font-size: clamp(32px, 7cqw, 64px);
+  margin-bottom: 12px;
+}
+.mock-list button {
+  display: flex;
+  gap: 14px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  padding: 14px;
+  font-weight: 570;
+  color: inherit;
+}
+.mock-list button:hover {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.mock-list em {
+  margin-left: auto;
+  font-size: 12px;
+}
+.ds-tokens {
+  align-self: center;
+  padding: clamp(20px, 2.3vw, 60px);
+  min-width: 0;
+}
+.ds-tokens h3 {
+  font-size: clamp(24px, 2vw, 42px);
+  margin: 10px 0 20px;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.ds-tokens .ds-row:first-child {
+  justify-content: space-between;
+  color: var(--soft);
+}
+.ds-switch {
+  background: #07080e;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.ds-switch button {
+  flex: 1;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--soft);
+}
+.ds-switch button[aria-pressed="true"] {
+  background: #30313d;
+  color: #fff;
+}
+.ds-swatches {
+  margin: 20px 0 12px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.ds-swatches button {
+  flex: 1;
+  height: 42px;
+  transition: flex 0.25s;
+}
+.ds-swatches button:hover {
+  flex: 1.6;
+}
+.ds-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 15px 0 22px;
+  font: 13px monospace;
+  color: #cbcbdd;
+}
+.ds-tokens p {
+  font-size: 12px;
+  color: var(--soft);
+  margin: 14px 0 0;
+}
+.ds-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(223px, 1fr));
+  gap: 14px;
+}
+.ds-palettes button {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: start;
+  min-width: 0;
+  text-align: left;
+  gap: 6px;
+  border: var(--edge);
+  padding: 14px;
+  background: #14151d;
+  border-radius: 14px;
+}
+.ds-palettes button:hover,
+.ds-palettes button[aria-pressed="true"] {
+  border-color: var(--lilac);
+}
+.ds-palettes div {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.ds-palettes i {
+  flex: 1;
+  height: 68px;
+  transition: flex 0.28s;
+}
+.ds-palettes i:hover {
+  flex: 2.4;
+}
+.ds-palettes strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-palettes small,
+.ds-directory section > span,
+.ds-directory small {
+  color: var(--soft);
+  font-size: 13px;
+}
+.ds-directory section {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(220px, 1.1fr) 1fr auto;
+  gap: 16px;
+  border-top: var(--edge);
+  padding: 18px 4px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.ds-directory small {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.ds-directory section button {
+  border: var(--edge);
+  border-radius: 20px;
+  padding: 8px 15px;
+}
+.ds-directory section a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cebcff;
+}
+.ds-four .more {
+  margin: 36px 0;
+  display: grid;
+  justify-content: center;
+}
+@media (max-width: 1240px) {
+  header .wordmark span {
+    display: none;
+  }
+  header nav {
+    gap: 18px;
+  }
+  .ds-rail .ds-row {
+    gap: 9px;
+  }
+}
+@media (max-width: 960px) {
+  .ds-sheet {
+    grid-template-columns: 1fr;
+  }
+  .ds-directory section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ds-directory .ds-row {
+    grid-column: 1/-1;
+  }
+  .ds-show > .thumb {
+    width: 72%;
+  }
+  .ds-show p {
+    max-width: 43vw;
+  }
+}
+@media (max-width: 720px) {
+  header nav {
+    gap: 0;
+    padding: 0 8px;
+    justify-content: space-evenly;
+  }
+  header nav button {
+    font-size: 13px;
+    min-width: 0;
+    padding: 0 5px;
+  }
+  .ds-four {
+    margin-top: -6px;
+  }
+  .ds-show {
+    height: 300px;
+    align-items: end;
+    padding: 22px 18px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .ds-show > .thumb {
+    inset: 0;
+    width: 100%;
+  }
+  .ds-show:after {
+    background: linear-gradient(#08081300 0%, #0909144d 28%, #0e0e18eb 75%);
+  }
+  .ds-show h1 {
+    font-size: 37px;
+  }
+  .ds-show p {
+    max-width: 100%;
+    font-size: 13px;
+    margin: 8px 0 16px;
+  }
+  .ds-show > section {
+    bottom: 23px;
+    right: 16px;
+    gap: 7px;
+  }
+  .ds-primary {
+    font-size: 13px;
+    padding-inline: 13px;
+    height: 36px;
+  }
+  .ds-cats {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-bottom: 8px;
+  }
+  .ds-cats button {
+    height: 36px;
+    font-size: 13px;
+  }
+  .ds-rail {
+    margin: 18px 0 20px;
+    gap: 12px;
+  }
+  .ds-rail label {
+    flex: 1;
+  }
+  .ds-rail .ds-row {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .ds-rail select {
+    width: 110px;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .ds-rail .reel-switch {
+    flex: none;
+  }
+  .ds-palettes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .ds-palettes button {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .ds-palettes i {
+    height: 45px;
+  }
+  .ds-mock {
+    min-height: 265px;
+  }
+  .mock-type strong {
+    font-size: 11cqw;
+  }
+  .mock-bar {
+    font-size: 11px;
+  }
+  .mock-bar b {
+    font-size: 14px;
+  }
+  .mock-type small {
+    font-size: 9px;
+  }
+  .mock-type button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .ds-tokens {
+    padding: 16px;
+  }
+  .ds-directory section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ds-directory section button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .ds-directory .ds-row {
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-sculpture i {
+    animation: none;
+  }
+}
+
+.ds-rail > .ds-row {
+  flex-wrap: nowrap;
+}
+.ds-rail select {
+  width: auto;
+  max-width: 168px;
+}
+.ds-rail .reel-switch {
+  flex: none;
+}
+@media (max-width: 720px) {
+  .ds-rail select {
+    width: 106px;
+    max-width: 30vw;
+  }
+  .ds-rail input {
+    width: 100%;
+  }
+  .ds-rail .ds-row {
+    min-width: 0;
+  }
+  .ds-rail label {
+    padding-inline: 8px;
+  }
+}
+.ds-sculpture {
+  width: 49%;
+  right: 2%;
+}
+.ds-sculpture i {
+  border-width: 1.3cqw;
+  backface-visibility: visible;
+}

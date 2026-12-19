@@ -1,0 +1,14 @@
+# 权利说明
+
+本站自有程序、示范实现代码和 两套设计师 Skill 按 [MIT](LICENSE) 授权，署名 Copyright (c) 2026 Design Studio。修改、商用和分发时保留完整的版权与许可声明。
+
+- MIT 授权范围不包含本站及第三方名称、标志、图片、视频、字体、他人投稿及外部链接所指内容。public/art、public/gallery、public/reels 中 Helix、Forma、Sonic、Lumen、Quantix 的配套媒体已获准随本项目公开展示、随仓库和示范包分发。媒体单独保留权利，不授予独立提取、转售或其他项目复用许可。
+- Motion Playground 中的参数和独立 Canvas 演示用于说明交互，参考链接与原仓库的许可分别列出。Lucide 图标保留 [原许可](public/lab/lucide-LICENSE.txt)。其他依赖按各自的 LICENSE 和 NOTICE 使用，版本见 package-lock.json。
+- 社区投稿保留作者、参考链接、源站和许可。展示授权与源码分发分别审核。版权归属或许可无法确认时保留待核实标记，暂停有争议内容的传播。
+- 发现署名、链接或权利问题请通过完整服务的 /report 提交作品地址或 ID、问题描述、证明与联系信息。请勿在公开 Issue 中发布身份材料。
+
+## 设计资料
+
+[八项设计资源](src/guides.json)逐项记录作者、上游原文、站点、许可说明与版本。项目提供原创练习与链接，未打包外部作品集、付费内容或上游 Skill 的实现。主题开关与帘幕动画为独立实现，交互参考 [Alfie Jones · Theme Toggles](https://github.com/AlfieJones/theme-toggles) 和 [baiwumm · Theme Switch Animation](https://github.com/baiwumm/theme-switch-animation)，两者仓库均标注 MIT。
+
+构建输出 third-party.txt 包含浏览器端依赖的适用声明，包括 Inter 字体的 SIL OFL 许可。分发时请一并保留该文件及 lab/lucide-LICENSE.txt。

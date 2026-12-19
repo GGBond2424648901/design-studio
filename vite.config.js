@@ -1,0 +1,22 @@
+import { defineConfig } from 'vite'
+import path from 'node:path'
+import fs from 'node:fs'
+export default defineConfig(({mode})=>({
+  plugins: [{
+    name:'browser-notices',
+    generateBundle(){
+      const names=['react','react-dom','scheduler','lucide-react','three','@fontsource-variable/inter']
+      if(mode!=='pages') names.push('@paper-design/shaders','@paper-design/shaders-react')
+      const read=f=>fs.readFileSync('node_modules/'+f,'utf8')
+      const notices=names.map(name=>{
+        const notice=name+'/NOTICE'
+        return name+'\n'+(fs.existsSync('node_modules/'+notice)?read(notice)+'\n':'')+read(name+'/LICENSE')
+      })
+      notices.push(read('vite/LICENSE.md').split('# Licenses of bundled dependencies')[0])
+      this.emitFile({type:'asset',fileName:'third-party.txt',source:notices.join('\n\n')})
+    }
+  }],
+  esbuild: { jsx: 'automatic' },
+  resolve: { alias: { '@': path.resolve('studio/orbui') } },
+  build: { chunkSizeWarningLimit: 1400 },
+}))

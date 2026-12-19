@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 动效设计师 3.0"
+  short_description: "检索真实组件源码和设计参考，设计、实现并验证微交互、转场与 AI 界面动效"
+  default_prompt: "使用 $ui-motion-designer 查找当前交互的相关案例，结合现有产品实现并验证动效，说明参考来源。"

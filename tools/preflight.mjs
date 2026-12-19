@@ -1,0 +1,96 @@
+import fs from "node:fs";
+import path from "node:path";
+import assert from "node:assert/strict";
+const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n","\n");
+const json = (p) => JSON.parse(read("data/" + p + ".json"));
+assert(json("portable").version === "7.0", "Run only on the public starter");
+const expected = [
+  "works",
+  "portable",
+  "rights",
+  "repos",
+  "originals",
+  "public-directory",
+  "starter",
+  "upstream",
+  "v4-styles",
+];
+const ids = ["helix", "forma", "lumen", "sonic", "quantix"];
+const works = json("works"),
+  rights = json("rights"),
+  approved = json("starter");
+assert.deepEqual(Object.keys(rights).sort(), ids.sort());
+assert.deepEqual(works.map((x) => x.id).sort(), ids);
+assert.deepEqual(Object.keys(approved).sort(), ids);
+for (const w of works) {
+  const r = rights[w.id];
+  assert(
+    r.author === "Design Studio" &&
+      r.license.startsWith("MIT") &&
+      r.reference &&
+      r.site &&
+      r.licenseURL,
+  );
+  assert(
+    w.src === "/?demo=" + w.id && /^\.\/src\/(Helix|Demos)\.jsx$/.test(w.local),
+  );
+  assert(approved[w.id].preview && approved[w.id].download);
+  for (const f of ["reels/" + w.id + ".mp4", "gallery/" + w.id + ".webp"])
+    assert(fs.statSync("public/" + f).size > 0);
+}
+for (const name of ["repos", "originals", "v4-styles"])
+  assert.equal(json(name).length, 0);
+const files = [];
+function visit(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (dir === "." && ["node_modules", "dist","pages-dist", ".git"].includes(ent.name))
+      continue;
+    const f = path.join(dir, ent.name).split(path.sep).join("/");
+    assert(!ent.isSymbolicLink(), "Unexpected link " + f);
+    if (ent.isDirectory()) {
+      visit(f);
+      continue;
+    }
+    if (f.startsWith("data/"))
+      assert(
+        expected.includes(f.slice(5).replace(/\.json$/, "")) &&
+          f.endsWith(".json"),
+        f,
+      );
+    assert(
+      !/(?:^|\/)(?:\.env(?!\.example$)|sources\/|backups\/|qa\/|.*\.(?:db|sqlite|pem|key|pfx|pid|log|bak)\b)/i.test(
+        f,
+      ),
+      f,
+    );
+    if (/\.(?:mp4|webp|jpg|zip)$/.test(f)) {
+      assert(
+        /^public\/(art|reels|gallery)\/[\w.-]+$/.test(f) ||
+          ["skill/design-studio.zip","skill/ui-motion-designer.zip"].includes(f),
+        f,
+      );
+    } else {
+      const data = read(f);
+      assert(
+        !/(?:\b[A-Z]:[\\/]([A-Za-z]|用户)|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----|gh[pousr]_[0-9a-zA-Z]{32,}|github_pat_[0-9a-zA-Z_]{50,}|GOCSPX-[\w-]{12,}|^(?:GOOGLE|GITHUB)_CLIENT_(?:SECRET|ID)=\S)/m.test(
+          data,
+        ),
+        "Private path or token in " + f,
+      );
+    }
+    files.push(f);
+  }
+}
+visit(".");
+assert(read("LICENSE").includes("2026 Design Studio"));
+assert.equal(read("LICENSE"), read("skill/design-studio/LICENSE"));
+assert.equal(read("LICENSE"), read("skill/ui-motion-designer/LICENSE"));
+assert.equal(JSON.parse(read("src/guides.json")).length,8);
+for(const skill of ["design-studio","ui-motion-designer"]) assert.equal(read("src/guides.json"),read("skill/"+skill+"/references/sources.json"));
+console.log(
+  "Public package verified:",
+  files.length,
+  "files,",
+  works.length,
+  "owned demo entries",
+);

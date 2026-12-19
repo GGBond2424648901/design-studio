@@ -1,0 +1,178 @@
+.attribution {
+  display: flex;
+  align-items: center;
+  gap: 8px 15px;
+  min-width: 0;
+  flex-wrap: wrap;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 12px;
+  color: #c8ccd7;
+}
+.detail > .attribution,
+.og-focus > .attribution,
+.workbench > .attribution {
+  padding: 7px 20px;
+  background: #15171e;
+  border-bottom: 1px solid #ffffff14;
+  flex: none;
+}
+.attribution .att-author {
+  max-width: min(40vw, 390px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  color: #e6e9f1;
+  font-weight: 550;
+}
+.att-author span {
+  font-weight: 400;
+  color: #a5abba;
+  margin-right: 8px;
+}
+.attribution a.att-site,
+.attribution a.att-ref,
+.attribution button.att-copy {
+  display: inline-flex;
+  line-height: 1.5;
+  font-size: 12px;
+  gap: 5px;
+  align-items: center;
+  color: #b9edd8;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 500;
+  border: none;
+  padding: 3px 0;
+  background: transparent;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+.attribution a.att-site span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(33vw, 260px);
+  color: #c0c5d3;
+}
+.attribution a.att-site span:before {
+  content: "· ";
+  opacity: 0.6;
+}
+.attribution svg {
+  flex-shrink: 0;
+}
+.attribution a.att-ref {
+  color: #c8c2ff;
+}
+.attribution button.att-copy {
+  color: #adb5c4;
+  min-width: 24px;
+  justify-content: center;
+}
+.attribution a:hover,
+.attribution button.att-copy:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+}
+.attribution a:focus-visible,
+.attribution button:focus-visible {
+  outline: 2px solid #bff6dd;
+  outline-offset: 2px;
+}
+.ds-tokens .attribution {
+  margin: 6px 0 15px;
+  gap: 5px 13px;
+}
+.ds-tokens .attribution a.att-site span {
+  max-width: 125px;
+}
+.duo .attribution {
+  justify-content: center;
+  padding: 0 10px 7px;
+}
+.repoList .attribution,
+.orow + .attribution {
+  margin: 5px 0;
+  gap: 4px 14px;
+}
+.attribution.att-mini a {
+  font-size: 12px;
+}
+@media (max-width: 780px) {
+  .detail > .attribution,
+  .og-focus > .attribution,
+  .workbench > .attribution {
+    padding: 6px 12px;
+    gap: 4px 10px;
+  }
+  .attribution .att-author {
+    max-width: 100%;
+    font-size: 11px;
+  }
+  .attribution a.att-site span {
+    max-width: 29vw;
+  }
+  .attribution a svg:last-child {
+    display: none;
+  }
+  .attribution .att-copy span:not(:empty) {
+    position: absolute;
+    right: 14px;
+    z-index: 1;
+    background: #242631;
+    box-shadow: 0 3px 16px #0008;
+    border-radius: 6px;
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 560px) {
+  .detail > .attribution,
+  .og-focus > .attribution,
+  .workbench > .attribution {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) auto;
+  }
+  .attribution .att-author {
+    grid-column: 1/-1;
+  }
+  .attribution a.att-site span {
+    max-width: 100%;
+  }
+  .duo .attribution {
+    gap: 6px;
+  }
+  .duo .attribution a.att-site span {
+    max-width: 30vw;
+  }
+}
+@media (max-width: 390px) {
+  .attribution a.att-site span {
+    max-width: 26vw;
+  }
+}
+.sourcelinks .dir-credit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 4px 12px;
+  border-bottom: 1px solid #ffffff0e;
+  padding: 4px 0;
+}
+.dir-credit > a:first-child {
+  margin-right: auto;
+}
+.dir-credit .attribution.att-mini a {
+  background: transparent;
+}
+.dir-credit .att-site span {
+  max-width: 130px;
+}
+.attribution .att-copy {
+  flex: none;
+}

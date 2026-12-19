@@ -1,0 +1,43 @@
+name: design-studio
+services:
+  studio:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      STUDIO_ORIGIN: ${STUDIO_ORIGIN:?Set the public HTTPS origin}
+      STUDIO_PREVIEW_ORIGIN: ${STUDIO_PREVIEW_ORIGIN:?Set a separate HTTPS preview origin}
+      STUDIO_VAULT_ORIGIN: ${STUDIO_VAULT_ORIGIN:?Set a separate HTTPS media origin}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    volumes:
+      - accounts:/state
+    ports:
+      - "80:80"
+      - "443:443"
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: service:studio
+    depends_on:
+      studio:
+        condition: service_healthy
+    environment:
+      STUDIO_ORIGIN: ${STUDIO_ORIGIN}
+      STUDIO_PREVIEW_ORIGIN: ${STUDIO_PREVIEW_ORIGIN}
+      STUDIO_VAULT_ORIGIN: ${STUDIO_VAULT_ORIGIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+volumes:
+  accounts:
+  certificates:
+  config:

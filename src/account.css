@@ -1,0 +1,395 @@
+.joinBtn,
+.memberIcon,
+.authBrand,
+.oauthRow button,
+.authGo,
+.authSwitch,
+.authDivider,
+.codeGate button,
+.accountIdentity {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.joinBtn,
+.memberIcon {
+  background: #ede8ff;
+  border: 1px solid #fff4;
+  color: #141220;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 650;
+  height: 35px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.memberIcon {
+  width: 35px;
+  padding: 0;
+  background: linear-gradient(130deg, #dbcfff, #a0adff 50%, #8de6d9);
+}
+.joinBtn:hover,
+.memberIcon:hover,
+.authGo:hover {
+  filter: brightness(1.1);
+}
+header .right {
+  gap: clamp(10px, 1.1vw, 18px);
+}
+header nav {
+  gap: clamp(16px, 2.5vw, 48px);
+}
+header .wordmark span {
+  font-size: 12px;
+  color: #b5b4c5;
+}
+dialog.authCard {
+  width: min(434px, 94vw);
+  margin: auto;
+  border: 1px solid #ffffff25;
+  background:
+    radial-gradient(ellipse at 95% -12%, #43385f66, transparent 49%), #15151d;
+  border-radius: 24px;
+  padding: 32px;
+  color: #f8f8fc;
+  text-align: left;
+  box-shadow: 0 32px 96px #0009;
+  overflow: auto;
+  max-height: 95dvh;
+}
+.authCard::backdrop {
+  background: #020309b8;
+  backdrop-filter: blur(9px);
+}
+.authCard .authX {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #cbc9d9;
+}
+.authX:hover {
+  background: #fff1;
+}
+.authBrand {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-size: 17px;
+  color: #e8e3ff;
+}
+.authBrand svg {
+  color: #bfa4ff;
+}
+.authCard h2 {
+  margin: 25px 0 8px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+.authCard p {
+  color: #acacbf;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 21px;
+}
+.oauthRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.oauthRow button {
+  height: 45px;
+  background: #ffffff07;
+  border: 1px solid #ffffff22;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+}
+.oauthRow button:hover {
+  background: #fff1;
+}
+.oauthRow small {
+  font-weight: 400;
+  color: #b3aec0;
+  font-size: 10px;
+}
+.authDivider {
+  display: flex;
+  font-size: 11px;
+  color: #9899ac;
+  margin: 22px auto;
+  gap: 14px;
+}
+.authDivider:before,
+.authDivider:after {
+  content: "";
+  height: 1px;
+  background: #ffffff17;
+  flex: 1;
+}
+.authCard form {
+  display: grid;
+  gap: 16px;
+}
+.authCard label {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #e6e6ef;
+}
+.authCard label input {
+  width: 100%;
+  background: #0f1017;
+  border: 1px solid #ffffff21;
+  border-radius: 11px;
+  height: 43px;
+  padding: 0 40px 0 13px;
+  color: white;
+  outline: none;
+  font: 14px system-ui;
+}
+.authCard label input:focus {
+  border-color: #bcaaff;
+  box-shadow: 0 0 0 3px #bcaaff15;
+}
+.authCard label button {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: #a4a7bc;
+  height: 26px;
+  width: 26px;
+}
+.authGo,
+.codeGate button {
+  border-radius: 11px;
+  height: 44px;
+  background: #c3afff;
+  color: #151125;
+  font-size: 14px;
+  font-weight: 650;
+}
+.authSwitch {
+  display: flex;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #adaebd;
+  gap: 4px;
+}
+.authSwitch button {
+  color: #ccbaff;
+  font-weight: 550;
+}
+.authCard [role="alert"] {
+  color: #ffbda7;
+  line-height: 1.55;
+  font-size: 13px;
+}
+.accountIdentity {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 5px 0 16px;
+  color: #ddd;
+}
+.accountIdentity b {
+  font-size: 30px;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+.accountIdentity strong {
+  display: block;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  color: white;
+}
+.accountIdentity small {
+  display: block;
+  margin-top: 6px;
+  color: #a0a3ba;
+}
+.wb .codeGate {
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.wb .codeGate b {
+  font-size: 19px;
+}
+.wb .codeGate p {
+  padding: 0;
+  max-width: 380px;
+  line-height: 1.8;
+  margin: 0;
+}
+.wb .codeGate button {
+  padding: 0 24px;
+  background: #c3afff;
+  color: #100e19;
+}
+.wb .codeGate button:hover {
+  background: #d9cbff;
+}
+.wb .codeGate a {
+  color: #cfbaff;
+}
+.attribution .licenseBadge {
+  position: relative;
+  font-size: 11px;
+  border: 1px solid #ffffff22;
+  border-radius: 5px;
+  background: #fff1;
+  color: #d6d2df;
+  padding: 3px 7px;
+  cursor: pointer;
+  max-width: 230px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.attribution .licenseBadge.available {
+  color: #bcecd6;
+  background: #97ffbd0d;
+  border-color: #97ffc324;
+}
+.attribution .sourceMore {
+  width: 100%;
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.8;
+  background: #ffffff07;
+  border-radius: 8px;
+  padding: 9px 13px;
+  overflow-wrap: anywhere;
+  max-height: 22vh;
+  overflow: auto;
+}
+.attribution .sourceMore a {
+  font-size: 12px;
+  background: none;
+  color: #bbade8;
+  padding: 0 8px 0 0;
+  border: none;
+}
+.public-note {
+  padding: 12px 0;
+  color: #a2a3b5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  header .wordmark span {
+    display: none;
+  }
+  header nav {
+    gap: 17px;
+  }
+  header .search {
+    width: 155px;
+  }
+  header .search kbd {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  header nav {
+    gap: 12px;
+  }
+  header .wordmark span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 0;
+  }
+  header .right {
+    gap: 8px;
+  }
+  .joinBtn {
+    height: 31px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .joinBtn svg {
+    display: none;
+  }
+  .authCard.authCard {
+    padding: 26px 21px;
+  }
+  .authCard h2 {
+    font-size: 21px;
+  }
+  .attribution .sourceMore {
+    grid-column: 1/-1;
+  }
+  .attribution .licenseBadge {
+    max-width: 145px;
+  }
+  .detail > .attribution,
+  .og-focus > .attribution,
+  .workbench > .attribution {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .attribution .att-author {
+    max-width: 52%;
+  }
+  .attribution .att-copy {
+    margin-left: auto;
+  }
+}
+
+@media(min-width:1001px) and (max-width:1370px){
+  #root header nav{gap:18px;left:49%}
+  #root header .search{width:clamp(135px,14vw,180px)}
+  #root header kbd{display:none}
+}
+@media(min-width:761px) and (max-width:1060px){
+  #root header .search{width:36px;border:none;background:transparent;padding:0}
+  #root header .search span,#root header kbd{display:none}
+  #root header nav{gap:12px}
+  #root header .wordmark span{display:none}
+}
+body .attribution .att-share{color:#c7b5ff;margin-left:auto}
+@media(max-width:780px){
+  body .attribution .att-share span:not(:empty){position:static;padding:0;box-shadow:none;background:none}
+}
+@media(max-width:560px){
+  body :is(.detail,.og-focus,.workbench)>.attribution{display:grid;grid-template-columns:max-content minmax(0,1fr) 24px max-content;gap:3px 8px;align-items:center}
+  body :is(.detail,.og-focus,.workbench)>.attribution .att-author{grid-area:1/1/2/-1;max-width:none;margin-right:150px;min-width:0}
+  body .attribution .licenseBadge{grid-area:1/1/2/-1;justify-self:end;max-width:145px}
+  body .attribution .att-ref{grid-area:2/1}
+  body .attribution a.att-site{grid-area:2/2;min-width:0;overflow:hidden}
+  body .attribution .att-copy{grid-area:2/3}
+  body .attribution .att-share{grid-area:2/4}
+  body .attribution .sourceMore{grid-area:3/1/4/-1}
+}
+@media(max-width:374px){body .attribution a.att-site span{display:none}}
+
+@media (min-width:761px) and (max-width:840px) {
+  #root header nav{gap:6px}
+  #root header .right{gap:7px}
+  #root header nav button{font-size:13px}
+  #root header .joinBtn{padding:0 12px}
+}
+@media (min-width:1061px) and (max-width:1100px) {
+  #root header nav{gap:14px;left:48%}
+}
+

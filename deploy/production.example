@@ -1,0 +1,7 @@
+STUDIO_ORIGIN=https://studio.example.org
+STUDIO_PREVIEW_ORIGIN=https://preview.example.net
+STUDIO_VAULT_ORIGIN=https://media.example.net
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=

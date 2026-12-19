@@ -1,0 +1,120 @@
+/* Motion Playground 3 — equipment surfaces share the Studio color scheme. */
+:root{--bg:#0c0d12;--panel:#121319;--soft:#1a1b24;--ink:#eeeef6;--muted:#a1a2b4;--line:#282934;--blue:#bf9bff;--lilac:#c8adff;--active:#282135;--tint:#1e182e;--accent-ink:#160e24;--mid:#3b3848;--surface:#11111a;--grid:#d2b3ff21;--mint:#80e1be;--tip:#35244e;--elevated:#1d1e28;--chrome:66px;font:14px/1.48 "Inter Variable",Inter,"Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--bg);scrollbar-color:var(--mid) transparent;scrollbar-width:thin}
+:root[data-theme=light]{--bg:#f6f6fa;--panel:#fff;--soft:#f1f1f7;--ink:#191722;--muted:#635e74;--line:#e1dfea;--blue:#6541c4;--lilac:#6743c4;--active:#ece6fd;--tint:#f4ecff;--accent-ink:#fff;--mid:#d7d3e2;--surface:#f9f9fc;--grid:#6e50b82e;--mint:#11664c;--tip:#e2d9fa;--elevated:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--mid) transparent}
+body{background:var(--bg);grid-template:var(--chrome) minmax(0,1fr)/clamp(182px,16vw,238px) minmax(0,1fr) clamp(275px,24vw,368px)}
+header{background:var(--panel);gap:10px;padding-inline:24px;position:relative}
+header strong{font-size:18px;gap:19px;font-weight:640;padding-left:11px;line-height:1;letter-spacing:-.045em}
+header small{font:600 10px/17px ui-monospace,monospace;border:1px solid color-mix(in srgb,var(--blue) 27%,transparent);border-radius:5px;margin-left:-11px;padding:0 5px;color:var(--blue);background:var(--active)}
+header i{background:var(--blue);width:7px;height:18px;box-shadow:-9px 0 var(--lilac),9px 0 color-mix(in srgb,var(--blue) 57%,transparent)}
+button,select,input{transition:background-color .18s,color .18s,border-color .18s,transform .16s}
+button:hover,nav button:hover,.ref:hover{background:var(--soft);color:var(--ink)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header button,dialog .primary{border-color:var(--line);padding:9px 15px;gap:8px;border-radius:999px;font-size:13px;font-weight:550}
+header button svg,.tabs svg,.bar button svg{width:17px;height:17px}
+.primary,.demo,.controls #moviePlay{background:var(--blue);color:var(--accent-ink);border-color:transparent}
+.primary:hover,.controls #moviePlay:hover{color:var(--accent-ink);background:color-mix(in srgb,var(--blue) 80%,var(--ink))}
+header .modes{top:50%;left:50%;transform:translate(-50%,-50%);height:auto;gap:3px;padding:3px;border-radius:11px;border:1px solid var(--line);background:var(--bg)}
+header .modes button{font-size:13px;line-height:29px;padding:0 17px;color:var(--muted);border-radius:8px}
+header .modes .on{background:var(--active);color:var(--blue);box-shadow:0 1px 4px #0001}
+nav,aside{background:var(--panel)}
+nav{padding-inline:12px}
+h2{font-size:16px;min-height:57px;letter-spacing:-.02em}
+nav h2{font-size:12px;letter-spacing:.06em;color:var(--muted);min-height:52px}
+nav button,#categories button{gap:12px;font-size:14px;font-weight:500;color:var(--muted);padding:11px 14px;margin:3px 0;min-height:40px;border-radius:9px}
+nav button svg,nav b,#categories button svg{width:18px;height:18px}
+nav b{font-size:11px}
+nav button.active,nav button[aria-pressed=true],.active,[aria-pressed=true],#categories button.active,.pin[aria-pressed=true]{color:var(--blue);background:var(--active)}
+hr,aside hr{margin:15px 0}
+main{padding-inline:clamp(16px,2vw,36px)}
+#stage h2{justify-content:start;gap:12px;font-size:17px}
+#reading{font:12px ui-monospace,monospace;color:var(--muted);letter-spacing:0}
+#expand{margin-left:auto}
+#stage.full{background:var(--bg)}
+#canvas{border:1px solid var(--line);border-radius:16px 16px 0 0;height:clamp(225px,42vh,560px);background:radial-gradient(circle,var(--grid) .9px,transparent 1px) center/22px 22px,radial-gradient(ellipse at 62% 55%,var(--tint),transparent 65%),var(--surface)}
+#scene:focus-visible{outline-offset:-4px}
+.stageLegend,.dimension{pointer-events:none;position:absolute;bottom:16px;color:var(--muted);font:11px/1.4 ui-monospace,monospace;letter-spacing:.06em}
+.stageLegend{left:19px}.dimension{right:19px}
+.track{border-top:1px dashed color-mix(in srgb,var(--blue) 58%,transparent)}
+.ghost{background:linear-gradient(120deg,#d7bdff44 0%,#b68aff 95%);border:1px solid var(--lilac)}
+.ball{background:radial-gradient(ellipse 26% 13% at 32% 17%,#fff9,transparent 97%),radial-gradient(ellipse 74% 68% at 78% 90%,#4a22d8dd,transparent 90%),radial-gradient(circle at 37% 28%,#f6eaff,#c69eff 18%,#9965f3 41%,#6946ea 62%,#3b1f85 78%,#d4c0ff 100%);box-shadow:inset 2px 4px 9px #fff9,inset -3px -3px 8px #c0afff88,0 0 60px #9363ff44,0 15px 24px -10px #5523af66;will-change:transform}
+.bar,.code,.panel,dialog{background:var(--panel)}
+.bar{border-radius:0 0 16px 16px;border-top:none;min-height:57px;font-size:12px}
+.bar output{font-family:ui-monospace,monospace;color:var(--muted)}
+select,input[type=number],dialog input,#find{background:var(--soft);border-color:var(--line);border-radius:9px}
+input[type=range]{height:4px;background:linear-gradient(to right,var(--blue) var(--fill),var(--mid) var(--fill))}
+input[type=range]::-webkit-slider-thumb{background:var(--blue);border:2px solid var(--panel);width:15px;height:15px;box-shadow:0 0 0 1px var(--blue)}
+input[type=range]::-moz-range-thumb{background:var(--blue);border:2px solid var(--panel)}
+.code{border-radius:14px;min-height:185px}
+.tabs button{font-size:13px;color:var(--muted);padding:12px 16px}
+.tabs .active{background:none;color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
+pre{color:var(--ink);font:13px/1.75 ui-monospace,Consolas,monospace}
+pre div:first-child,pre div:first-child em{color:var(--mint)}
+pre div:before,small,p,.ref p,.detail p,h1 small,.caption,#elapsed{color:var(--muted)}
+em,.panel svg,.detail a,dialog a{color:var(--blue)}
+aside{padding-inline:19px}
+aside>label,.graphTitle{font-size:13px;color:var(--muted)}
+.graphTitle{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.graphTitle output{color:var(--blue);font:12px ui-monospace,monospace}
+#style{margin:6px 0 12px}
+#graph{padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);max-height:24vh;margin:8px 0 14px}
+#graph g{fill:var(--muted)}#graph g path,#graph>path{stroke:var(--mid)}#graph polyline,#graph #cursor{stroke:var(--blue)}
+.row{min-height:clamp(42px,5.4vh,55px);gap:10px;font-size:13px}
+.row input[type=number]{font:13px/1.4 ui-monospace,monospace;width:63px}
+.switch input{background:var(--mid)}.switch input:before{transition:transform .25s cubic-bezier(.2,.9,.2,1.2)}
+.switch input:checked:before{background:var(--accent-ink)}
+#toast{background:var(--ink);color:var(--bg)}
+dialog{border:1px solid var(--line);box-shadow:0 16px 60px #0004}dialog::backdrop{background:#06061388;backdrop-filter:blur(8px)}
+.detail code{color:var(--ink);background:var(--soft)}
+#browse,.libTop{background:var(--bg)}
+#categories{background:var(--panel)}
+#find input{background:transparent}
+#find{color:var(--muted)}
+.ref,.ref:hover{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.ref:hover{border-color:var(--blue)}
+#cards .ref b{font-size:17px}
+#cards .ref span{color:var(--muted)}
+#cards .ref span svg{color:var(--blue)}
+#browse h1{font-size:23px}
+#categories small{font-size:12px}
+@media(max-width:970px){
+ body{grid-template:60px auto auto auto/100%}
+ header{padding-inline:16px;gap:8px}
+ header #save,header .copy{font-size:0;gap:0;padding:9px}
+ header strong{font-size:16px}
+ header .modes{height:auto;position:static;transform:none;align-self:center}
+ .modes button{padding:0 10px}
+ nav{padding-inline:8px}nav button{padding:8px 10px;gap:8px}
+ #presets button{width:auto}
+ #stage h2{min-height:43px}
+ #canvas{height:34vh}
+ aside{padding-inline:0}
+ #style,#graph{margin-inline:16px}
+ #graph{max-height:180px}
+ .row{min-height:43px}
+ aside .graphTitle{margin:12px 16px}
+ #browse h1{font-size:19px}
+ #categories{position:sticky;top:0}
+ .browsing .libTop{top:55px}
+}
+@media(max-width:600px){
+ body{grid-template:53px auto auto auto/100%}
+ header{padding:0 11px;gap:6px}
+ header strong{font-size:0;gap:0}
+ header strong small{display:none}
+ header .modes{margin:auto}
+ header .modes button{padding:0 10px;line-height:26px;font-size:12px}
+ header #save,header .copy{padding:8px;min-height:34px}
+ header [data-mode-switch]{width:28px}
+ #stage,.code,aside>*{margin-inline:12px}
+ .bar{padding:6px 8px;min-height:48px}
+ .bar output{font-size:10px}
+ .tabs button{padding:12px}
+ .bar #speed{max-width:50px}
+ .stageLegend,.dimension{font-size:10px;bottom:10px}
+ #browse h1{font-size:18px}
+ .filters{margin-bottom:16px}
+ .graphTitle{margin-block:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

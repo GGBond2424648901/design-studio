@@ -1,0 +1,26 @@
+{$STUDIO_ORIGIN} {
+    encode zstd gzip
+    header {
+        -Server
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=604800"
+    }
+    request_body {
+        max_size 10MB
+    }
+    reverse_proxy 127.0.0.1:4290 {
+        header_up X-Real-IP {remote_host}
+    }
+}
+{$STUDIO_PREVIEW_ORIGIN} {
+    reverse_proxy 127.0.0.1:4291 {
+        header_up Host 127.0.0.1:4291
+        header_up -Cookie
+    }
+}
+{$STUDIO_VAULT_ORIGIN} {
+    reverse_proxy 127.0.0.1:4292 {
+        header_up Host 127.0.0.1:4292
+        header_up -Cookie
+    }
+}

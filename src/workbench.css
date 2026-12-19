@@ -1,0 +1,490 @@
+body:has(dialog.wb[open]) {
+  overflow: hidden;
+}
+dialog.wb {
+  --line: #2d303b;
+  --ink: #bff6dd;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  background: #111319;
+  color: #f1f2f6;
+  width: min(1450px, 95vw);
+  height: 91dvh;
+  max-width: 96vw;
+  max-height: 96dvh;
+  box-shadow: 0 24px 100px #000a;
+  border: 1px solid #393c48;
+  border-radius: 18px;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  text-align: left;
+  color-scheme: dark;
+}
+dialog.wb[open] {
+  display: flex;
+  flex-direction: column;
+}
+.wb::backdrop {
+  background: #030409c9;
+  backdrop-filter: blur(12px);
+}
+.wb button,
+.wb a,
+.og-filter button,
+.og-filter select,
+.og-meta button:last-child,
+button.wb-trigger {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: #22252e;
+  color: #e2e4eb;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffffff0b;
+  white-space: nowrap;
+  font:
+    500 13px/1.4 system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s;
+}
+button.wb-trigger {
+  background: #baf6db19;
+  color: #baf6db;
+}
+.wb button:hover,
+.wb a:hover,
+.og-meta button:last-child:hover,
+.og-filter button:hover,
+button.wb-trigger:hover {
+  background: #343846;
+}
+.wb button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wb button.wb-cta,
+.og-filter button[aria-pressed="true"],
+.wb-bar button[aria-pressed="true"] {
+  background: #bff6dd;
+  color: #10281e;
+  font-weight: 650;
+}
+.wb-top,
+.wb-bar,
+.wb-info,
+.og-filter,
+.wb-source > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.wb-top {
+  gap: 15px;
+  font-size: 16px;
+}
+.wb-top span,
+.wb-source > div span,
+.wb-top b,
+.og-meta strong,
+.og-meta small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.wb-top b {
+  flex-shrink: 0;
+  max-width: 55%;
+}
+.wb-top span,
+.wb small,
+.wb-info,
+.wb p,
+.og-meta small {
+  font-size: 12px;
+  color: #a8adbd;
+}
+.wb-top button {
+  margin-left: auto;
+}
+.wb p {
+  padding: 12px 20px;
+}
+.wb-bar {
+  flex-wrap: wrap;
+}
+.wb-info {
+  background: #171920;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 9px 20px;
+}
+.wb-info a {
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  border: 0;
+}
+.wb-info summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+.wb-info details > div {
+  position: absolute;
+  padding: 18px;
+  left: 2%;
+  right: 2%;
+  z-index: 3;
+  background: #242731;
+  box-shadow: 0 12px 30px #0007;
+  max-height: 36vh;
+  overflow: auto;
+  font: 13px/1.7 system-ui;
+  overflow-wrap: anywhere;
+}
+.wb-split {
+  display: grid;
+  grid-template-columns: clamp(225px, 24%, 330px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.wb-tree,
+.wb-source {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.wb-tree {
+  border-right: 1px solid var(--line);
+  padding: 12px 8px;
+  gap: 10px;
+}
+.wb-tree input {
+  background: #0d0f14;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: white;
+  width: 100%;
+  min-width: 0;
+}
+.wb-tree > div {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.wb-tree button {
+  display: flex;
+  background: none;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #b9bdca;
+  border: 0;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+}
+.wb-tree svg {
+  flex: none;
+}
+.wb-tree button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #bbf6db13;
+}
+.wb-source {
+  background: #0b0d12;
+}
+.wb-source > div {
+  font:
+    13px Consolas,
+    monospace;
+  padding: 14px 18px;
+}
+.wb-source small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.wb-source pre {
+  flex: 1;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  padding: 16px 22px;
+  margin: 0;
+  color: #d4dbea;
+  scrollbar-width: thin;
+  text-align: left;
+  user-select: text;
+}
+.wb-source code {
+  font:
+    13px/1.72 Consolas,
+    monospace;
+}
+.hljs-keyword,
+.hljs-tag,
+.hljs-literal,
+.hljs-selector-tag {
+  color: #c6afff;
+}
+.hljs-name,
+.hljs-built_in,
+.hljs-title {
+  color: #76cafa;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-selector-class {
+  color: #abedbf;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-number {
+  color: #f1c184;
+}
+.hljs-comment {
+  color: #828fa9;
+}
+.wb-manual {
+  width: 100%;
+  height: 95px;
+}
+.og-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 20px;
+}
+.og-filter {
+  flex-wrap: wrap;
+  padding: 0 0 24px;
+}
+.og-filter select {
+  margin-left: auto;
+  background: #171920;
+}
+.og-grid article {
+  min-width: 0;
+}
+.og-open {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.72;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #191b22, #242633);
+  border: 1px solid #ffffff10;
+  padding: 0;
+}
+.og-open > span {
+  position: absolute;
+  top: 11px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #0b0c11bf;
+  color: white;
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.og-media {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #b1b5be;
+  font-size: 13px;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.og-media img,
+.og-media video {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s;
+}
+.og-open:hover .og-media :is(img, video) {
+  transform: scale(1.03);
+}
+.og-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 2px 0;
+}
+.og-meta button:first-child {
+  text-align: left;
+  min-width: 0;
+  padding: 0;
+}
+.og-meta strong,
+.og-meta small {
+  display: block;
+}
+.og-meta strong {
+  font-size: 15px;
+  font-weight: 550;
+  margin-bottom: 5px;
+}
+.og-meta button:last-child {
+  background: #ffffff08;
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.og-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #08090c;
+  overflow: auto;
+}
+.og-canvas iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  position: relative;
+}
+.og-canvas > span {
+  position: absolute;
+  top: 45%;
+  left: 42%;
+}
+.og-canvas .og-media img {
+  height: auto;
+  max-width: 100%;
+  align-self: start;
+}
+.og-canvas .og-media:has(img) {
+  display: block;
+  text-align: center;
+}
+.og-canvas .og-media img {
+  width: auto;
+  max-height: none;
+  margin: auto;
+  min-width: min(100%, 720px);
+}
+.og-canvas .og-media img[src] {
+  min-width: 0;
+}
+@media (min-width: 1700px) {
+  .og-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) {
+  .og-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  header nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  dialog.wb {
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .wb-top,
+  .wb-info,
+  .wb-bar,
+  .wb-source > div {
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  .wb-bar button,
+  .wb-bar a,
+  .og-filter button,
+  .og-filter select,
+  button.wb-trigger {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .wb-info {
+    max-height: 16dvh;
+    overflow: auto;
+  }
+  .wb-split {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .wb-tree {
+    padding: 8px;
+    gap: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .wb-tree > div {
+    display: flex;
+    overflow: auto;
+  }
+  .wb-tree button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .wb-source pre {
+    padding: 12px;
+  }
+  .og-filter select {
+    margin-left: 0;
+  }
+}
+@media (max-width: 610px) {
+  .og-grid {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  header nav button {
+    font-size: 12px;
+    padding: 0 2px;
+  }
+  header nav {
+    gap: 0;
+  }
+}
+
+.ds-four .og-filter {
+  margin: 0 0 24px;
+  padding-bottom: 0;
+}
+.ds-four .og-filter select {
+  width: auto;
+  min-width: 165px;
+}
+.wb-trigger {
+  line-height: 1.3;
+}
+@media (max-width: 630px) {
+  .ds-four .og-filter select {
+    min-width: 0;
+    width: 140px;
+  }
+}

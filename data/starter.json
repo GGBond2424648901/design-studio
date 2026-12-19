@@ -1,0 +1,27 @@
+{
+  "helix": {
+    "preview": true,
+    "download": true,
+    "assets": []
+  },
+  "forma": {
+    "preview": true,
+    "download": true,
+    "assets": []
+  },
+  "sonic": {
+    "preview": true,
+    "download": true,
+    "assets": []
+  },
+  "lumen": {
+    "preview": true,
+    "download": true,
+    "assets": []
+  },
+  "quantix": {
+    "preview": true,
+    "download": true,
+    "assets": []
+  }
+}
