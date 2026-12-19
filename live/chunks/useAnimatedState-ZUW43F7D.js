@@ -1,0 +1,1 @@
+import{A as f}from"./chunk-AKPWZAFQ.js";import{a as e}from"./chunk-7M5HGUKR.js";import{a as n}from"./chunk-MMHQBFXG.js";import{d as o}from"./chunk-EMBIDUMY.js";var r=o(n());var i=o(e()),s=()=>{let[t,a]=f({foo:0});return console.log(t.foo),(0,r.useEffect)(()=>{a({foo:100},{duration:3})},[]),(0,i.jsx)("div",{style:{color:"white"},children:t.foo})};export{s as App};

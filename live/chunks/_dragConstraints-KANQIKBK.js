@@ -1,0 +1,1 @@
+import{n as r}from"./chunk-AKPWZAFQ.js";import{a as o}from"./chunk-7M5HGUKR.js";import"./chunk-MMHQBFXG.js";import{d as t}from"./chunk-EMBIDUMY.js";var i=t(o()),d={width:300,height:300,background:"white",borderRadius:"10px"},n=()=>(0,i.jsx)(r.div,{drag:!0,dragConstraints:{left:0,right:400},style:d});export{n as App};
