@@ -1151,7 +1151,7 @@ function SkillHub({ s, ctx }) {
     <>
       <div className="skillHero">
         <div>
-          <b>DESIGN STUDIO　/　SKILL 8.0</b>
+          <b>DESIGN STUDIO　/　SKILL 9.0</b>
           <h2>{tx("全领域设计师")}</h2>
           <p>
             {tx(
@@ -1175,7 +1175,7 @@ function SkillHub({ s, ctx }) {
           ))}
         </div>
       </div>
-      <div className="quick-links7"><a href="/workshop">设计工坊 · 8 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 3.0 ↓</button></div><details className="sixPanel">
+      <div className="quick-links7"><a href="/workshop">设计工坊 · 16 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 3.0 ↓</button></div><details className="sixPanel">
         <summary>{tx("安装与使用")}</summary>
         <p>
           {tx(
@@ -1215,7 +1215,7 @@ function SkillHub({ s, ctx }) {
     </>
   );
 }
-const Workshop=React.lazy(()=>import("./Workshop"));
+const Workshop=React.lazy(()=>import("./Atelier"));
 const titles = {
   workshop:"设计工坊",
   community: "设计社区",
@@ -1244,6 +1244,7 @@ export function Community({ ctx, items }) {
     .sort(
       (a, b) => counts[b.id] - counts[a.id] || a.title.localeCompare(b.title),
     );
+  if(k==="workshop")return <div className="localStudio9"><React.Suspense fallback={<p>Design Studio…</p>}><Workshop studio={!window.studioConfig?.portable} ctx={ctx} items={items} open={openCode} gate={s.requireLogin}/></React.Suspense></div>
   return (
     <div className="sixWrap">
       <aside className="sixRail">
@@ -1304,7 +1305,7 @@ export function Community({ ctx, items }) {
           <Report s={s} />
         ) : k === "policy" ? (
           <Policy />
-        ) : k === "workshop" ? (<React.Suspense fallback={<p>Design Studio…</p>}><Workshop studio={!window.studioConfig?.portable} open={openCode} gate={s.requireLogin}/></React.Suspense>) : k === "skills" ? (
+        ) : k === "skills" ? (
           <SkillHub {...{ ctx, s }} />
         ) : k === "u" || k === "profile" ? (
           k === "profile" && !s.self ? (

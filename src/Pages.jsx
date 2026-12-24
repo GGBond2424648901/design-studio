@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useMemo,useRef} from "react"
-import {ArrowUpRight,Bookmark,Search,X,ChevronDown,UserRound,ShieldCheck,SlidersHorizontal,ArrowRight,ArrowUp,Play,Pause} from "lucide-react"
+import {LayoutGrid,ArrowUpRight,Bookmark,Search,X,ChevronDown,UserRound,ShieldCheck,SlidersHorizontal,ArrowRight,ArrowUp,Play,Pause} from "lucide-react"
 import Theme from "./Theme"
 import Hero,{Btn} from "./Hero"
 import {useReduced,usePageHidden,useVisible} from "./Motion"
@@ -15,7 +15,7 @@ import "./day.css"
 import "./seven.css"
 import "./pages.css"
 import "./studio8.css"
-const Workshop=React.lazy(()=>import("./Workshop"))
+const Workshop=React.lazy(()=>import("./Atelier"))
 const navigation={home:"发现",collection:"作品库",lab:"动效实验室",workshop:"设计工坊",skills:"Skill"}
 const current=()=>location.hash.slice(1)||'home'
 const promote="forma p2-satnaing--shadcn-admin paper-gemsmoke p2-html5up--forty seven-email-draft sonic p2-html5up--landed v-board-data-grid paper-meshgradient v-bencho-huddle quantix motion-0 helix v-motion-animatepresence-notifications-list-pop p2-html5up--alpha lumen ds4-hyper-ctas-5".split(' ')
@@ -38,6 +38,7 @@ function Item({w,ctx,i}){
  {go&&w.clip&&!scroll&&<video autoPlay loop playsInline muted src={'./'+w.clip}/>}</>:<span className="ref8">{w.origin||w.author}<small>{new URL(w.site).hostname.replace(/^www\./,'')}</small></span>}
  <small className="pill8">{label(w,ctx.l)}</small></div>
  <b>{titleFor(w,ctx.en)} <ArrowUpRight size={15}/></b><span>{tx(w.category)}　/　{w.origin||w.author}</span></button>
+ <button className="pin9" title={ctx.l("加入情绪板","Add to moodboard")} aria-label={ctx.l("加入情绪板","Pin to board")+" · "+w.title} onClick={()=>{try{sessionStorage.setItem("ds9-pin",w.id);location.hash="workshop"}catch{ctx.notify(ctx.l("请允许本地存储","Enable browser storage"))}}}><LayoutGrid size={16}/><span>{ctx.l("加入情绪板","Moodboard")}</span></button>
  <Btn name={tx(saved?"取消收藏":"收藏")} active={saved} icon={Bookmark} onClick={()=>ctx.cloud.toggle(w.id)}/>
  </article>
 }
@@ -49,7 +50,7 @@ export default function Pages(){
  const handled=useRef(false),[authError,authMessage]=useState("")
  const [keyword,Q]=useState(""),[limit,N]=useState(28),[level,F]=useState(""),[cat,C]=useState(""),[board,B]=useState(""),[extra,E]=useState(false),[paused,P]=useState(()=>stored("ds-stop",false)),[filter,A]=useState(""),[origin,O]=useState("")
  const [scope,S]=useState('home'),[error,err]=useState(''),search=useRef()
- const id=route.startsWith("work/")?route.slice(5):"",page=id?scope:route
+ const id=route.startsWith("work/")?route.slice(5):"",page=(id?scope:route).split('/')[0]
  const gate=async()=>{if(cloud.user)return true;signin(true);return false}
  const refresh=async()=>{const rows=await readPublications();R(rows);return rows}
  useEffect(()=>{
@@ -84,7 +85,7 @@ export default function Pages(){
  },[cloud.ready,cloud.user?.id])
  useEffect(()=>{if(route==='reset')signin(true)},[route])
  useEffect(()=>{N(28)},[keyword,cat,level,filter,origin,board,page])
- useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 8.0'},[page,en])
+ useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 9.0'},[page,en])
  const all=useMemo(()=>{const m=new Map(rules.map(x=>[x.work_id,x]));return list.map(w=>({...w,state:m.get(w.id)?.state||'published'}))},[list,rules])
  const collection=useMemo(()=>curate(all.filter(w=>w.state!=='hidden').map(w=>w.state==='reference'?{...w,level:'reference',play:null,clip:null,cover:null,params:null,source:false}:w)),[all])
  const index=useMemo(()=>Object.fromEntries(collection.map(w=>[w.id,{...w,previewReady:w.level==="live"}])),[collection])
@@ -105,7 +106,7 @@ export default function Pages(){
  const linkSelect=(event)=>{reset();if(current()===event.currentTarget.hash.slice(1))scrollTo(0,0)}
  return <>
  <header className="pagesHead">
- <a className="wordmark" href="#home" onClick={linkSelect}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">8.0</b></a>
+ <a className="wordmark" href="#home" onClick={linkSelect}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">9.0</b></a>
  <nav>{Object.entries(navigation).map(([key,t])=><a key={key} className={page===key?"current":""} href={"#"+key} onClick={linkSelect}>{tx(t)}</a>)}</nav>
  <div className="right"><button aria-label={tx('搜索作品')} onClick={()=>{location.hash='collection';setTimeout(()=>search.current?.focus(),100)}}><Search size={18}/></button>
  <a href="#saved" className="save8" aria-label={tx("我的收藏")} onClick={linkSelect}><Bookmark size={18} fill={saved?'currentColor':'none'}/></a>
@@ -114,10 +115,10 @@ export default function Pages(){
  {cloud.user?<a className="join8" href="#account" aria-label={l('用户中心','Account')}><UserRound size={16}/>{(cloud.profile.display_name||cloud.user.email||'User').split('@')[0].slice(0,10)}</a>:<button className="join8" onClick={ctx.login}><UserRound size={16}/>{l('登录','Sign in')}</button>}</div></header>
  {home&&collection.length>0&&<Hero ctx={ctx} paused={ctx.paused}/>}
  {page==='lab'?<iframe className="lab" title="Motion Playground 3.0" src="./lab/index.html"/>:<main className="pagesMain">
- {page==="workshop"?<><h1>{tx("设计工坊")}</h1><React.Suspense fallback={<p>Design Studio…</p>}><Workshop offline gate={gate}/></React.Suspense></>:page==="skills"?<Skills ctx={ctx}/>:page==='account'||page==='reset'?<Member ctx={ctx}/>:page==='admin'?<Admin ctx={ctx}/>:<>
+ {page==="workshop"?<><React.Suspense fallback={<p>Design Studio…</p>}><Workshop offline gate={gate} ctx={ctx} items={collection}/></React.Suspense></>:page==="skills"?<Skills ctx={ctx}/>:page==='account'||page==='reset'?<Member ctx={ctx}/>:page==='admin'?<Admin ctx={ctx}/>:<>
  <div className="pageTitle"><h2>{saved?tx("我的收藏"):home?tx("精选作品"):tx("作品库")} <small>{results.length.toLocaleString('en-US')}</small></h2>
- <div className="actions8"><label className="query8"><Search size={16}/><input type="search" value={keyword} onChange={e=>Q(e.target.value)} ref={search} placeholder={l("搜索名称、作者或来源","Search work, creator or site")}/></label>
- <button aria-label={paused?'Play':'Pause'} aria-pressed={paused} onClick={()=>{P(!paused);persist("ds-stop",!paused)}}>{paused?<Play size={17}/>:<Pause size={17}/>}</button>
+ <div className="actions8"><label className="query8"><Search size={16}/><input type="search" aria-label={tx("搜索作品")} value={keyword} onChange={e=>Q(e.target.value)} ref={search} placeholder={l("搜索名称、作者或来源","Search work, creator or site")}/></label>
+ <button aria-label={paused?l("播放动态预览","Play"):l("暂停动态预览","Pause")} aria-pressed={paused} onClick={()=>{P(!paused);persist("ds-stop",!paused)}}>{paused?<Play size={17}/>:<Pause size={17}/>}</button>
  <button aria-pressed={extra} onClick={()=>E(!extra)}><SlidersHorizontal size={16}/>{l("筛选","Filter")}</button></div></div>
  {saved&&<div className="tabs8">{['',...new Set(cloud.saved.map(x=>x.board).filter(Boolean))].map(x=><button key={x} aria-pressed={board===x} onClick={()=>B(x)}>{x||tx('我的收藏')}</button>)}{!cloud.user&&<button onClick={ctx.login}>{l("登录同步收藏","Sign in to sync")}</button>}</div>}
  <div className="tabs8 cats8">{['',...new Set(collection.map(w=>w.category))].map(x=><button key={x} aria-pressed={cat===x} onClick={()=>C(x)}>{tx(x||"全部")}</button>)}</div>
@@ -126,10 +127,10 @@ export default function Pages(){
  <select aria-label="Source" value={origin} onChange={e=>O(e.target.value)}><option value="">{l("全部来源","All sources")}</option>{[...new Set(collection.map(w=>w.origin))].sort().map(x=><option key={x}>{x}</option>)}</select>
  <select aria-label="License" value={filter} onChange={e=>A(e.target.value)}><option value="">{l("全部许可","All licenses")}</option><option value="code">{l('提供源码','Code available')}</option>{['MIT','Apache','CC BY','BSD'].map(x=><option key={x}>{x}</option>)}</select>
  <button onClick={reset}>{l('清空条件','Clear filters')}</button></div>}
- <div className="pageGrid">{results.slice(0,limit).map((w,i)=><Item key={w.id} {...{w,ctx,i}}/>)}</div>
- {!results.length&&<div className="empty8">{loading?l('载入作品…','Loading…'):error||l("没有符合条件的作品","No matching works")} <button onClick={reset}>{l("清空条件","Reset")}</button></div>}
+ {!loading&&!!results.length&&<div className="pageGrid">{results.slice(0,limit).map((w,i)=><Item key={w.id} {...{w,ctx,i}}/>)}</div>}
+ {!results.length&&<div className="empty8" role="status">{loading?l('载入作品…','Loading…'):error||l("没有符合条件的作品","No matching works")} <button onClick={reset}>{l("清空条件","Reset")}</button></div>}
  {limit<results.length&&<button className="more8" onClick={()=>N(limit+32)}>{l("加载更多","Load more")} <ChevronDown size={16}/></button>}</>}
- <footer><span>Design Studio　/　8.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
+ <footer><span>Design Studio　/　9.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
  {shown&&<Viewer key={id+(cloud.user?.id||"")} w={shown} ctx={ctx}/>}
  {id&&!loading&&!shown&&<div className="notice8"><button onClick={close}>{l('此作品暂不可用，返回','Unavailable. Go back')}</button></div>}
  {guest&&(!id||!loading)&&<SignIn ctx={ctx} close={()=>{authMessage('');signin(false);if(route==='reset')location.hash='account'}}/>}

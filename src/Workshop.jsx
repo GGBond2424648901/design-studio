@@ -45,12 +45,12 @@ export default function Workshop({offline=false,studio=false,open,gate}){
  return <section className="workshop">
  <div className="benchTabs" role="group" aria-label="设计工坊">{tabs.map(([title,Icon],i)=><button key={i} aria-pressed={tab===i} onClick={()=>go(i)}><Icon size={16}/>{title}</button>)}</div>
  {tab===0&&<div className="benchGrid">
- <div className="sources7">{guides.map((item,i)=><button key={item.key} aria-pressed={choice===item.key} onClick={()=>choose(item.key)}><small>0{i+1}</small><b>{item.name}</b><span>{item.group}</span></button>)}</div>
+ <div className="sources7">{guides.map((item,i)=><button key={item.key} aria-pressed={choice===item.key} onClick={()=>choose(item.key)}><small>{String(i+1).padStart(2,"0")}</small><b>{item.name}</b><span>{item.group}</span></button>)}</div>
  <article className="paper7" key={choice}><small>DESIGN LIBRARY　 /　{g.group}</small><h2>{g.name}</h2><p>{g.note}</p>
- <button className="suggest7" onClick={()=>go(2)}>评审要点　↗<br/>{checks.find(c=>c[2]===g.key)?.[1]}</button>
+ <button className="suggest7" onClick={()=>go(2)}>评审要点　↗<br/>{checks.find(c=>c[2]===g.key)?.[1]||g.note}</button>
  <div className="credits7"><span>原作者</span><strong>{g.author}</strong><span>参考链接</span><a target="_blank" rel="noreferrer" href={g.reference}>{g.entry} ↗</a><span>源站网址</span><a href={g.site} target="_blank" rel="noreferrer">{new URL(g.site).hostname} ↗</a><span>许可依据</span><a href={g.licenseURL} target="_blank" rel="noreferrer">{g.license} ↗</a></div>
- <div className="benchActions">{studio?<button className="filled7" onClick={()=>open("guide-"+g.key)}><Code2 size={16}/>查看源码</button>:<a className="filled7" href={g.reference} target="_blank" rel="noreferrer">上游源码 <ArrowUpRight size={15}/></a>}
- <a href={"https://github.com/"+g.repo+"/tree/"+g.rev} target="_blank" rel="noreferrer">GitHub · {g.rev.slice(0,7)} ↗</a>
+ <div className="benchActions">{studio&&g.key!=="structure"?<button className="filled7" onClick={()=>open("guide-"+g.key)}><Code2 size={16}/>查看源码</button>:<a className="filled7" href={g.reference} target="_blank" rel="noreferrer">上游源码 <ArrowUpRight size={15}/></a>}
+ {g.repo?<a href={"https://github.com/"+g.repo+"/tree/"+g.rev} target="_blank" rel="noreferrer">GitHub · {g.rev.slice(0,7)} ↗</a>:<a href={g.notice} target="_blank" rel="noreferrer">NOTICE ↗</a>}
  {studio&&['affect','taste'].includes(g.key)&&<a href={'/library?q='+encodeURIComponent(g.key==='taste'?'Taste':g.name)}>体验原作 ↗</a>}</div>
  {g.key==='think'&&<p>托管 MCP 需另行授权。只收录公开 Skill，截图逐件核验。</p>}{g.key==='uizze'&&<p>仅检索公开工作流。保留上游分项许可及 NOTICE，未复制在线图库。</p>}</article></div>}
  {tab===1&&<article className="paper7">

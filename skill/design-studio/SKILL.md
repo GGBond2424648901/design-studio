@@ -1,13 +1,15 @@
 ---
 name: design-studio
-description: 全领域设计师。为品牌官网、营销落地页、企业系统、移动应用、电商、AI 产品、数据可视化、创意交互、组件库、三维展示及品牌视觉提供创意策划、设计、实现与评审。需要检索社区投稿、核查分发权限、评审开源设计项目、生成项目 DESIGN.md、设计令牌、分析导航、转化路径或着色器、向 Design Studio 开源设计分享站 收录作品、核对原作者与开源许可、搜索原作、核验官网 HTML 片段和原始仓库、用本地 API 或 MCP 获取源码及 ZIP、MD、读取指定灵感板、组织设计简报、借鉴多个作品或进行完整项目设计时使用。专门的界面动效任务可联用 ui-motion-designer。
+description: 全领域设计师。支持设计情绪板、品牌主题、UX 规范、设计评审和历史去重。为品牌官网、营销落地页、企业系统、移动应用、电商、AI 产品、数据可视化、创意交互、组件库、三维展示及品牌视觉提供创意策划、设计、实现与评审。需要检索社区投稿、核查分发权限、评审开源设计项目、生成项目 DESIGN.md、设计令牌、分析导航、转化路径或着色器、向 Design Studio 开源设计分享站 收录作品、核对原作者与开源许可、搜索原作、核验官网 HTML 片段和原始仓库、用本地 API 或 MCP 获取源码及 ZIP、MD、读取指定灵感板、组织设计简报、借鉴多个作品或进行完整项目设计时使用。专门的界面动效任务可联用 ui-motion-designer。
 ---
 
-# Design Studio 全领域设计师 8.0
+# Design Studio 全领域设计师 9.0
 
 线上作品用 node scripts/public.mjs --stats 查看实际收录状态，按 --query、--format 或 --id 检索。选择案例、交互预览、下载授权、云端发布和主题验收先读[公开作品规范](references/publication.md)。
 
-设计和评审先按[设计复核指南](references/field-guide.md)选择证据。运行 node scripts/guides.mjs 检索八项上游资料。需要行为对照、逐页检查或生成设计规范时使用设计工坊 /workshop。
+创建或迭代设计时按[项目工作流](references/workflow9.md)选取主题、UX 规范、评审证据和历史比较。执行 node scripts/studio.mjs --help 查看离线工具。
+
+设计和评审先按[设计复核指南](references/field-guide.md)选择证据。运行 node scripts/guides.mjs 检索十六项上游资料。需要行为对照、逐页检查或生成设计规范时使用设计工坊 /workshop。
 
 社区检索、投稿、许可、开源发布和运营评审先读 [社区与开放协作](references/community.md)。优先检索线上公开状态，离线库按实际安装内容使用。默认本地完成，保留设计来源。
 

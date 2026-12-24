@@ -68,7 +68,7 @@ if (fs.existsSync(data("portable.json"))) {
   out(
     stats
       ? {
-          version: "8.0",
+          version: "9.0",
           portable: true,
           works: works.length,
           community: "node scripts/community.mjs",
@@ -78,8 +78,7 @@ if (fs.existsSync(data("portable.json"))) {
   process.exit(0);
 }
 const vault = process.env.STUDIO_LIBRARY || "./library";
-const extra = path.join(vault, "round7", "entries.json");
-const additions = fs.existsSync(extra) ? JSON.parse(fs.readFileSync(extra,"utf8")) : [];
+const additions=[...new Map([7,9].flatMap(n=>{const f=path.join(vault,"round"+n,"entries.json");return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):[]}).map(x=>[x.id,x])).values()];
 for (const row of additions) {
   if (index.has(row.id)) continue;
   index.set(row.id,row);

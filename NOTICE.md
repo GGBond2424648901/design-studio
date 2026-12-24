@@ -16,3 +16,7 @@
 ## Hosted collection
 
 The hosted collection is licensed separately from this application. See the author, original, reference and evidence links on each item, [notices](https://ggbond2424648901.github.io/design-studio/CREDITS.txt) and [runtime notices](https://ggbond2424648901.github.io/design-studio/live/DEPENDENCIES.txt). Some layouts replace media or disable scripts. The download label covers the supplied files only. No license to third-party trademarks is implied.
+
+## Design Studio 9.0 工坊数据
+
+[Hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/themes) 的 50 套主题令牌和 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/96cb393334889490f551333ebbc0257852df712e/src/ui-ux-pro-max/data/ux-guidelines.csv) 的 141 条规则经过选取、转换和中文注释。两个上游的 MIT 版权和许可全文保存在 src/knowledge9.json 与 Skill 的 references/knowledge9.json 内，工坊及导出内容可查。未分发上游摄影或字体。其他设计方法在 src/guides.json 中按作者、版本、出处和许可索引。design-anti-slop 仅列为外部参考。

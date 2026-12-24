@@ -1,13 +1,13 @@
 {
   "name": "design-studio",
   "private": true,
-  "version": "8.0.0",
+  "version": "9.0.0",
   "type": "module",
   "scripts": {
     "start": "node server/index.mjs",
     "dev": "vite build && node server/index.mjs",
     "build": "vite build",
-    "test": "npm run test:core && node tools/verify-shared.mjs",
+    "test": "node tools/verify-studio.mjs && npm run test:core && node tools/verify-shared.mjs",
     "test:core": "node tools/verify-accounts.mjs && node tools/verify-six.mjs",
     "admin": "node tools/admin.mjs",
     "backup": "node tools/backup.mjs",

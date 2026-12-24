@@ -3,7 +3,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n","\n");
 const json = (p) => JSON.parse(read("data/" + p + ".json"));
-assert(json("portable").version === "8.0", "Run only on the public starter");
+assert(json("portable").version === "9.0", "Run only on the public starter");
 const expected = [
   "works",
   "portable",
@@ -88,8 +88,14 @@ for(const icon of ["favicon.svg","favicon-32.png","apple-touch-icon.png"]){
 assert(read("LICENSE").includes("2026 Design Studio"));
 assert.equal(read("LICENSE"), read("skill/design-studio/LICENSE"));
 assert.equal(read("LICENSE"), read("skill/ui-motion-designer/LICENSE"));
-assert.equal(JSON.parse(read("src/guides.json")).length,8);
-for(const skill of ["design-studio","ui-motion-designer"]) assert.equal(read("src/guides.json"),read("skill/"+skill+"/references/sources.json"));
+assert.equal(JSON.parse(read("src/guides.json")).length,16);
+assert.equal(read("src/guides.json"),read("skill/design-studio/references/sources.json"));
+assert.equal(JSON.parse(read("skill/ui-motion-designer/references/sources.json")).length,8);
+const k9=JSON.parse(read("src/knowledge9.json"));
+assert.equal(new Set(k9.themes.map(x=>x.slug)).size,50);
+assert.equal(new Set(k9.rules.map(x=>x.id)).size,141);
+assert.equal(read("src/knowledge9.json"),read("skill/design-studio/references/knowledge9.json"));
+assert.equal(read("src/design9.mjs"),read("skill/design-studio/scripts/design9.mjs"));
 console.log(
   "Public package verified:",
   files.length,

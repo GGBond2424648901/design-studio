@@ -105,3 +105,10 @@ html:has(.ds8pop[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.ds8pop[open]{animation:none}}
 
 .ds8pop .toolbar8 select{width:auto;min-width:90px;max-width:40%;flex:0 1 auto}.ds8pop .toolbar8 small{font-size:12px;opacity:.78}.ds8pop .foot8 a:hover{text-decoration:underline;text-underline-offset:4px}.ds8pop .foot8 button{white-space:nowrap}.ds8pop .popTitle b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.source8 pre{overflow:auto;overscroll-behavior:contain}.ds8pop .signin8 small{line-height:1.5}@media(max-width:640px){.hero .featureTag{visibility:hidden}.viewer8 .toolbar8{gap:3px}.ds8pop .toolbar8 select{max-width:118px}.ds8pop .foot8>div{width:100%}.ds8pop .foot8 small{display:block}}
+#root .pageCard .pin9{position:absolute;top:10px;right:10px;min-height:33px;border:1px solid #ffffff38;border-radius:18px;background:#0c0c17c9;color:white;padding:6px 11px;backdrop-filter:blur(12px);font-size:12px;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .22s}
+#root .pageCard:is(:hover,:focus-within) .pin9{opacity:1;transform:none}
+#root .pageCard .pin9:hover{background:var(--lavender);color:var(--onlav)}
+#root .pagesHead nav a[href="#workshop"]{position:relative}
+#root .pagesHead nav a[href="#workshop"]:not(.current):after{position:absolute;right:-3px;top:calc(50% - 8px);content:"";width:4px;height:4px;border-radius:100%;background:var(--lavender)}
+@media(hover:none),(max-width:780px){#root .pageCard .pin9{opacity:1;transform:none;width:36px;height:36px;padding:0}.pin9 span{display:none}}
+@media(prefers-reduced-motion:reduce){#root .pageCard .pin9{transition:none;transform:none}}
