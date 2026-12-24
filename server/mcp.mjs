@@ -14,7 +14,7 @@ const { StdioServerTransport } = loadDependency(
   "@modelcontextprotocol/sdk/server/stdio.js",
 );
 const { z } = loadDependency("zod");
-const server = new McpServer({ name: "design-studio", version: "9.0.0" });
+const server = new McpServer({ name: "design-studio", version: "9.1.0" });
 const id = z.string().min(1).max(200),
   file = z.string().max(1000).optional(),
   offset = z.number().int().nonnegative().optional();

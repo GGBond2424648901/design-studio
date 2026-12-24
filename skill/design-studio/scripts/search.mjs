@@ -68,7 +68,7 @@ if (fs.existsSync(data("portable.json"))) {
   out(
     stats
       ? {
-          version: "9.0",
+          version: "9.1",
           portable: true,
           works: works.length,
           community: "node scripts/community.mjs",

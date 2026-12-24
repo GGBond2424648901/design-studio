@@ -206,6 +206,15 @@ export function tokens(t, notice, url) {
     "\n}\n"
   );
 }
+export function canonical(value) {
+  return JSON.stringify(value, (_, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+        )
+      : v,
+  );
+}
 export function compare(a, b, themes) {
   const x = themes.find((t) => t.slug === a.theme),
     y = themes.find((t) => t.slug === b.theme);
@@ -222,12 +231,13 @@ export function compare(a, b, themes) {
     score: Object.values(parts).reduce((n, v) => n + v, 0),
     parts,
     together,
-    identical: JSON.stringify(a) === JSON.stringify(b),
+    identical: canonical(a) === canonical(b),
   };
 }
 export function archive(history, d, now = Date.now()) {
-  if (history.some((h) => JSON.stringify(h.d) === JSON.stringify(d)))
-    return history;
+  const key = canonical(d);
+  if (history.some((h) => canonical(h.d) === key)) return history;
+  while (history.some((h) => h.time === now)) now++;
   return [{ time: now, d }, ...history];
 }
 export function evaluate(d, rules) {

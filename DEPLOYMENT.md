@@ -44,3 +44,7 @@ docker run --rm --network none design-studio:6 npm test
 - 备份前暂停写流量。裸机执行 `npm run backup -- /安全目录`。容器可用 `docker compose exec studio node tools/backup.mjs /state/backups`，再用 `docker compose cp studio:/state/backups ./backups` 移至加密的异机备份。脚本会校验每个数据库的完整性。两库按顺序备份，暂停写入可以避免时间差。
 - 恢复前保留原卷和对应镜像。停止写入并停止服务，将同一批的两份文件恢复到空的数据目录或新卷，保证 node 用户可写。不要带入旧 WAL 或 SHM 文件。检查登录、投稿和收藏，必要时清理已失效会话，再切换流量。
 - 每次升级保留上个版本和升级前快照，先在隔离环境演练。回滚时恢复匹配版本及快照。避免使用会删除数据卷的操作。备份与 .env 单独管理，定期演练密钥轮换和灾难恢复。
+
+## 9.1 工坊同步
+
+新项目执行 deploy/cloud/studio.sql 一次。已有 9.0 数据库仅执行文件中 Workshop 9.1 注释开始的新增部分。登录后使用 studio_workspaces，更新时校验 revision，RLS 只允许操作本人数据。静态站仅配置 Supabase 项目 URL 和可发布密钥。独立 Node 服务继续沿用本地账户，不能把本地账户 ID 当作云端身份。部署后用两台设备检查同步、断网重试、同时编辑及退出，再验证隐私页和导出。

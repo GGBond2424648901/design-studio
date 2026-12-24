@@ -52,8 +52,8 @@ export function Member({ctx}){
  <button className="solid8">{l("保存资料","Save profile")}</button>
  <a href="#saved"><Bookmark size={16}/>{l("我的收藏","Saved")} · {c.likes.length}</a>
  {c.admin&&<a href="#admin"><ShieldCheck size={17}/>{l('发布管理','Publishing')}</a>}
- <button type="button" onClick={()=>saveBlob("studio.json",JSON.stringify({profile:c.profile,bookmarks:c.saved,history:c.history},null,2))}><Download size={16}/>{l("导出我的数据","Export my data")}</button>
- <button type="button" onClick={async()=>{try{check(await db.auth.signOut({scope:'local'}));location.hash='home'}catch(e){c.error(e)}}}><LogOut size={16}/>{l("退出登录","Sign out")}</button></form>
+ <button type="button" onClick={async()=>{try{const row=check(await db.from("studio_workspaces").select("payload,revision,updated_at").eq("user_id",c.user.id).maybeSingle());saveBlob("studio.json",JSON.stringify({profile:c.profile,bookmarks:c.saved,history:c.history,workspace:row},null,2))}catch(e){c.error(e)}}}><Download size={16}/>{l("导出我的数据","Export my data")}</button>
+ <a href="#workshop/history">{l("工坊与设计历史","Workshop & design history")} ↗</a><button type="button" onClick={async()=>{try{check(await db.auth.signOut({scope:'local'}));location.hash='home'}catch(e){c.error(e)}}}><LogOut size={16}/>{l("退出登录","Sign out")}</button></form>
  <div><div className="tabs8">{['view','download'].map(k=><button key={k} aria-pressed={tab===k} onClick={()=>T(k)}>{k==='view'?l("最近浏览","Recent views"):l("下载与源码","Code & downloads")}</button>)}</div>
  {!c.history.some(x=>x.kind===tab)&&<p className="empty8">{l("暂无记录","No recent activity")}</p>}
  {c.history.filter(x=>x.kind===tab).map(x=>{let w=collection.find(r=>r.id===x.work_id);return w?<button className="line8" key={x.work_id} onClick={()=>ctx.view(w)}><span>{w.title}</span><time>{new Date(x.last_at).toLocaleDateString()}</time><ArrowUpRight size={17}/></button>:null})}</div>

@@ -40,6 +40,10 @@ import guides from "./guides.json";
 import k from "./knowledge9.json";
 import Workshop from "./Workshop";
 import "./atelier.css";
+import { BoardScan, useImages, VisualHeader, VisualRow } from "./VisualCompare";
+import "./studio91.css";
+import { Sync, SyncNote, useDeskData } from "./Sync";
+import { validDocument } from "./workspace.mjs";
 const { themes, rules, notices } = k;
 const source = (id) => guides.find((g) => g.key === id);
 const tabs = [
@@ -530,6 +534,7 @@ function Mood({ a }) {
           </a>
         </div>
       </div>
+      <BoardScan a={a} />
       {!!visible.length && (
         <details className="aFold">
           <summary>
@@ -1032,9 +1037,19 @@ function Past({ a }) {
     exportData,
     index,
   } = a;
+  const [order, change] = useState("visual");
+  const result = useImages(a, true);
+  const visualScore = (h) => result.byTime?.get(h.time)?.match?.score ?? -1;
+  const [limit, setLimit] = useState(12);
   const scores = history
     .map((h) => ({ ...h, ...compare(h.d, d, themes) }))
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) =>
+      order === "time"
+        ? b.time - a.time
+        : (order === "visual" ? visualScore(b) - visualScore(a) : 0) ||
+          b.score - a.score ||
+          b.time - a.time,
+    );
   return (
     <>
       <div className="aRow">
@@ -1051,12 +1066,18 @@ function Past({ a }) {
           </button>
         </div>
       </div>
-      <p>
-        {l(
-          "按当前方案的相似度排序。参考作品交集占并集的比例占 40 分，构图 20 分，同主题 25 分（仅同风格 10 分），标题字体 10 分，明暗 5 分。只提示重复风险，不判断抄袭。",
-          "Ranked against this draft. Work overlap (Jaccard) 40, layout 20, theme 25 (same genre only 10), typeface 10, light/dark 5. A similarity hint, not a plagiarism verdict.",
-        )}
-      </p>
+      <VisualHeader a={a} result={result} order={order} change={change} />
+      <details className="vHow91">
+        <summary>
+          {l("设计要素分如何计算", "How the design score works")}
+        </summary>
+        <p>
+          {l(
+            "作品重合度 40 分、构图 20 分、同主题 25 分（仅同风格 10 分）、字体 10 分、明暗 5 分。视觉分独立计算，只提示相似性。即使画面相同，笔记或评审不同仍可分别保留。",
+            "Reference overlap 40, layout 20, theme 25 (same genre 10), typeface 10, tone 5. Visual matching is separate. Versions with distinct notes or reviews are retained.",
+          )}
+        </p>
+      </details>
       {!scores.length && (
         <button className="aEmpty" onClick={save}>
           <Plus size={17} />
@@ -1066,18 +1087,17 @@ function Past({ a }) {
           )}
         </button>
       )}
-      {scores.map((h) => (
+      {scores.slice(0, limit).map((h) => (
         <article className="aHistory" key={h.time}>
-          <Poster
-            t={themes.find((x) => x.slug === h.d.theme)}
-            title={h.d.name}
-          />
+          <VisualRow a={a} result={result} time={h.time} />
           <div>
             <div className="aRow">
               <b>
                 {h.d.name} · {h.d.target}
               </b>
-              <strong>{h.score} / 100</strong>
+              <strong>
+                {l("要素", "Design")}　{h.score} / 100
+              </strong>
             </div>
             <small>
               {new Date(h.time).toLocaleString()}　/　{layouts[h.d.layout][+en]}
@@ -1093,8 +1113,8 @@ function Past({ a }) {
                 ? l("与当前版本完全一致", "Identical draft")
                 : h.score >= 75
                   ? l(
-                      "高度相似，可优先换主参考和构图，再调整视觉方向。",
-                      "High overlap. Try other references and another layout.",
+                      "设计要素重合度较高，可对照预览画面再决定是否保留。",
+                      "Several design choices overlap. Compare the images before removing a version.",
                     )
                   : h.d.direction}
             </p>
@@ -1127,6 +1147,11 @@ function Past({ a }) {
           </div>
         </article>
       ))}
+      {scores.length > limit && (
+        <button className="aMore" onClick={() => setLimit(limit + 12)}>
+          {l("显示更多版本", "Show more versions")}
+        </button>
+      )}
     </>
   );
 }
@@ -1139,21 +1164,20 @@ function Desk({ options, storeKey }) {
     [message, M] = useState(""),
     timer = useRef(),
     [error, E] = useState(false);
-  const [data, D] = useState(() => {
-    const blank = {
+  const { store, state } = useDeskData(
+    options,
+    storeKey,
+    {
       d: Init(
         ["forma", "sonic", "helix"].filter((id) => index.has(id)),
         en,
       ),
       history: [],
-    };
-    try {
-      const value = JSON.parse(localStorage.getItem(storeKey));
-      if (value?.d && Array.isArray(value.history)) return value;
-    } catch {}
-    return blank;
-  });
-  const { d, history } = data;
+    },
+    themes,
+  );
+  const data = state.doc,
+    { d, history } = data;
   const [resume, promptResume] = useState(() => {
     try {
       return (
@@ -1167,7 +1191,8 @@ function Desk({ options, storeKey }) {
   function importGuest() {
     try {
       const guest = JSON.parse(localStorage.getItem("ds9-studio-guest"));
-      if (!guest?.d) return;
+      if (!validDocument(guest, themes))
+        return flash(l("访客项目无法读取", "Invalid guest data"));
       let next = archive(history, d);
       for (const h of [...guest.history].reverse())
         next = archive(next, h.d, h.time);
@@ -1187,6 +1212,7 @@ function Desk({ options, storeKey }) {
   }
   useEffect(() => {
     try {
+      if (state.phase === "reading") return;
       const id = sessionStorage.getItem("ds9-pin");
       if (!id || !index.has(id)) return;
       sessionStorage.removeItem("ds9-pin");
@@ -1197,7 +1223,7 @@ function Desk({ options, storeKey }) {
       set({ refs: [id, ...d.refs.filter((v) => v !== id)] });
       flash(l("已设为主参考", "Pinned as primary reference"));
     } catch {}
-  }, []);
+  }, [state.phase === "reading"]);
   useEffect(() => {
     function sync() {
       if (location.hash.startsWith("#workshop")) {
@@ -1212,19 +1238,11 @@ function Desk({ options, storeKey }) {
     };
   }, []);
   function write(next) {
-    try {
-      localStorage.setItem(storeKey, JSON.stringify(next));
-      E(false);
-    } catch {
-      E(true);
-      return false;
-    }
-    D(next);
-    return true;
+    return store.write(next);
   }
   function set(patch) {
-    const next = { ...data, d: { ...d, ...patch } };
-    if (!write(next)) D(next);
+    const latest = store.getSnapshot().doc;
+    write({ ...latest, d: { ...latest.d, ...patch } });
   }
   function flash(msg) {
     M(msg);
@@ -1323,13 +1341,21 @@ function Desk({ options, storeKey }) {
       <div className="aRow aHeading">
         <h1>{l("设计工坊", "Design workshop")}</h1>
         <div className="aBtns">
-          <small>{l("仅保存在此浏览器", "Saved in this browser")}</small>
+          <Sync
+            store={store}
+            state={state}
+            l={l}
+            online={online}
+            login={ctx.login}
+            configured={!!options.client}
+          />
           <button onClick={save}>
             <Save size={15} />
             {l("保存版本", "Save version")}
           </button>
         </div>
       </div>
+      <SyncNote store={store} state={state} l={l} />
       {resume && (
         <div className="aRow">
           <span>
@@ -1363,7 +1389,7 @@ function Desk({ options, storeKey }) {
           </a>
         ))}
       </div>
-      {error && (
+      {(error || state.storageError) && (
         <p role="alert">
           {l(
             "浏览器存储不足，当前更改无法保存。请导出后清理旧版本。",

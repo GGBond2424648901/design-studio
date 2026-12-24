@@ -1,4 +1,4 @@
-# Design Studio 9.0
+# Design Studio 9.1
 
 开源设计分享站。发现网站和产品界面，调试动效，按作者与许可筛选案例，分享自己的作品。
 
@@ -55,8 +55,8 @@ npm start
 
 解压 [全领域设计师](skill/design-studio.zip) 或 [UI 动效设计师](skill/ui-motion-designer.zip) 到 Codex 的 skills 文件夹，开启新会话后使用 $design-studio 或 $ui-motion-designer。动效设计师内含可单独打开的实验室。执行 node skill/design-studio/scripts/guides.mjs 可离线查看上游署名与许可。
 
-## 9.0 设计工坊
+## 9.1 设计工坊
 
-在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。评分反映选项重合程度，不分析像素。项目与评审在本浏览器按账户保存，登录后可导出 JSON、带来源的报告与主题变量。清除网站数据前请导出。收藏沿用云端同步。
+在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。线上登录后，情绪板、简报、主题、评审及历史按账户同步到 Supabase。打开工坊、切回页面及在线时定期检查更新，点击云朵按钮可以立即同步。离线编辑先留在浏览器，重连后提交。同时修改会把另一份草稿保存在历史中。访客项目仅在主动合并后上传。独立本机服务的账户单独保存。单个工坊的云端上限为 3 MiB，清理站点数据前请先确认已同步或导出。视觉分在本地按封面和动效代表帧计算，不上传图片，缺少预览时仅显示设计要素分。超过阈值只作提醒。
 
-[设计师 Skill 9.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+[设计师 Skill 9.1](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。

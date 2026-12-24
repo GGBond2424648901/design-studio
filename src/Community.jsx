@@ -1151,7 +1151,7 @@ function SkillHub({ s, ctx }) {
     <>
       <div className="skillHero">
         <div>
-          <b>DESIGN STUDIO　/　SKILL 9.0</b>
+          <b>DESIGN STUDIO　/　SKILL 9.1</b>
           <h2>{tx("全领域设计师")}</h2>
           <p>
             {tx(
