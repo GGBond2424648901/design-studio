@@ -103,5 +103,5 @@ if (has("themes")) {
   });
 } else
   console.log(
-    "Design Studio 9.0\n--themes [--query editorial]\n--css dusk\n--ux [--query 键盘] [--platform Web|Mobile|iOS|VisionOS] [--severity Critical|High|Medium|Low]\n--review brand|shop|system|ai|ios [--rules 1,2,3]\n--compare design-studio.json\n--report design-studio.json [--en]",
+    "Design Studio 9.2\nRelated commands from the Skill directory\n  node scripts/plan.mjs --help\n  node scripts/audit.mjs --help\n  node scripts/upstream.mjs --help\n\nStudio options\n--themes [--query editorial]\n--css dusk\n--ux [--query 键盘] [--platform Web|Mobile|iOS|VisionOS] [--severity Critical|High|Medium|Low]\n--review brand|shop|system|ai|ios [--rules 1,2,3]\n--compare design-studio.json\n--report design-studio.json [--en]",
   );
