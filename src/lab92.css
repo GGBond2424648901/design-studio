@@ -1,0 +1,131 @@
+.lab92 {
+  border: var(--hair);
+  border-radius: 16px;
+  background: var(--surface7);
+  padding: clamp(16px, 1.65vw, 26px);
+  margin: 20px 0 26px;
+  overflow-wrap: anywhere;
+}
+.lab92 .aRow {
+  margin: 0;
+  gap: 14px;
+}
+.aStudio .lab92 h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.aStudio .lab92 h2 svg,
+.aStudio .lab92 small,
+.aStudio .lab92 a:not(.aBtns a) {
+  color: var(--lavender);
+}
+.planner92 ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 20px 0 14px;
+  margin: 18px 0;
+  border-block: var(--hair);
+}
+.planner92 li {
+  min-width: 0;
+}
+.planner92 li small {
+  display: block;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.aStudio .planner92 li a {
+  color: var(--label);
+  font-weight: 620;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.lab92 code {
+  font-size: 12px;
+  color: var(--sub);
+  word-break: break-all;
+}
+.lab92 :is(.scan92, .signal92, .revision92) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: var(--hair);
+}
+.lab92 .scan92 > div:first-child,
+.lab92 .signal92 > div:first-child {
+  flex: 1 1 260px;
+}
+.aStudio .scan92 select {
+  width: auto;
+}
+.lab92 .revision92 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.6fr 0.7fr;
+  justify-items: start;
+}
+.scanResults92,
+.brief92 {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: var(--hair);
+}
+.brief92 summary {
+  cursor: pointer;
+  color: var(--lavender);
+  line-height: 1.8;
+}
+.lesson92 label {
+  margin: 14px 0;
+}
+.noteNew92 input {
+  flex: 1 1 180px;
+}
+.frame92 {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 0 !important;
+  height: 900px !important;
+  border: none !important;
+  max-width: none !important;
+  pointer-events: none;
+}
+@media (max-width: 990px) {
+  .planner92 ol {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .lab92 .revision92 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 570px) {
+  .planner92 ol {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .planner92 li small {
+    display: inline;
+    margin-right: 12px;
+  }
+  .lab92 .aBtns {
+    gap: 6px;
+  }
+  .aStudio .lab92 .aBtns :is(a, button) {
+    padding: 9px 10px;
+  }
+  .aStudio .scan92 select {
+    padding-inline: 6px;
+  }
+  .aStudio .lab92 h2 {
+    font-size: 17px;
+  }
+}

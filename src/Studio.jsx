@@ -305,13 +305,14 @@ function Header({ page, go, open, search, q }) {
           <path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z" />
           <path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z" />
         </svg>
-        Design Studio <b className="version6">9.1</b>
+        Design Studio <b className="version6">9.2</b>
       </button>
       <nav ref={navRef}>
         {nav.map((n, i) =>
           window.studioConfig?.portable && [2, 3].includes(i) ? null : (
             <button
               key={n}
+              aria-current={page === [0, 1, 5, 6, 2, 3][i] ? "page" : undefined}
               className={page === [0, 1, 5, 6, 2, 3][i] ? "current" : ""}
               onClick={() => go([0, 1, 5, 6, 2, 3][i])}
             >
@@ -1245,7 +1246,7 @@ export default function Studio() {
             </>
           )}
           <footer>
-            <span>Design Studio　/　{tx("开源设计分享站")}　9.1</span>
+            <span>Design Studio　/　{tx("开源设计分享站")}　9.2</span>
             <a href="/community">{tx("社区")}</a>
             <a href="/skills">{tx("设计师 Skill")}</a>
             <a href="/policy">{tx("隐私与版权")}</a>

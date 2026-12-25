@@ -1,7 +1,7 @@
 {
   "name": "design-studio",
   "private": true,
-  "version": "9.1.0",
+  "version": "9.2.0",
   "type": "module",
   "scripts": {
     "start": "node server/index.mjs",
@@ -11,6 +11,7 @@
     "test:core": "node tools/verify-accounts.mjs && node tools/verify-six.mjs",
     "admin": "node tools/admin.mjs",
     "backup": "node tools/backup.mjs",
+    "upstream": "node skill/design-studio/scripts/upstream.mjs",
     "pages": "node tools/pages.mjs",
     "media:plan": "node tools/media-plan.mjs",
     "preflight": "node tools/preflight.mjs"

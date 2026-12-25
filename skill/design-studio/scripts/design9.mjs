@@ -1,3 +1,4 @@
+import { plan, draftRisks } from "./advisor.mjs";
 // The web workbench and the offline Skill run these same reproducible checks.
 export const layouts = {
   spread: ["杂志跨页", "Editorial spread"],
@@ -310,6 +311,38 @@ export function report(d, k, guides, works, en = false) {
         (a?.note || ""),
     );
   }
+  const advice = plan(d);
+  lines.push(
+    "",
+    "## " + f(["推荐方法", "Recommended methods"]),
+    ...advice.methods.map(
+      (m) =>
+        "- " +
+        (guides.find((g) => g.key === m.key)?.name || m.key) +
+        " · " +
+        f(m.action) +
+        " · UX " +
+        m.rules.join(", "),
+    ),
+    ...draftRisks(d).map((x) => "- " + f(x.title) + " · " + f(x.fix)),
+  );
+  lines.push(
+    "",
+    "## " + f(["设计经验", "Lessons"]),
+    ...(d.lessons || []).map(
+      (x) =>
+        "- " +
+        x.problem +
+        " → " +
+        x.fix +
+        " · " +
+        f(["复测", "Retest"]) +
+        " " +
+        (x.result || "—"),
+    ),
+    "",
+    "## " + f(["评审笔记", "Review notes"]),
+  );
   lines.push(
     "",
     ...axes.map(

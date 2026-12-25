@@ -20,3 +20,7 @@ The hosted collection is licensed separately from this application. See the auth
 ## Design Studio 9.0 工坊数据
 
 [Hallmark](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/references/themes) 的 50 套主题令牌和 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/96cb393334889490f551333ebbc0257852df712e/src/ui-ux-pro-max/data/ux-guidelines.csv) 的 141 条规则经过选取、转换和中文注释。两个上游的 MIT 版权和许可全文保存在 src/knowledge9.json 与 Skill 的 references/knowledge9.json 内，工坊及导出内容可查。未分发上游摄影或字体。其他设计方法在 src/guides.json 中按作者、版本、出处和许可索引。design-anti-slop 仅列为外部参考。
+
+## Design Studio 9.2
+
+[UI UX Pro Max 的当前固定版本](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b3e87f8afed9e67261a0b35991abff1385977e13/src/ui-ux-pro-max/data/ux-guidelines.csv) 与上次提取的 UX 文件相同。保留原版 MIT 声明。网站仅引用 AffectUI 的公开资料，不包含 Pro 组件。Impeccable 的 Apache-2.0 和 [NOTICE](https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/NOTICE.md) 由来源页链接。No Slop UI 的方法说明按 MIT 版本链接。本站的调度、检测与评审工具为独立实现。

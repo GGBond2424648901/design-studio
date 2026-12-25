@@ -1,13 +1,20 @@
-import React, {useState as state, useEffect, useRef} from "react";
-import {ArrowUpRight,ArrowRight,ArrowLeft,Bookmark,Pause,Play} from "lucide-react";
-import {tx} from "./locale";
+import React, { useState as state, useEffect, useRef } from "react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ArrowLeft,
+  Bookmark,
+  Pause,
+  Play,
+} from "lucide-react";
+import { tx } from "./locale";
 import Backdrop from "./Backdrop";
-import {useVisible,useReduced} from "./Motion";
+import { useVisible, useReduced } from "./Motion";
 export function Btn({ name, icon: Icon, active, onClick, children, ...props }) {
   return (
     <button
-      title={name}
-      aria-label={name}
+      title={tx(name)}
+      aria-label={tx(name)}
       className={"icon " + (active ? "active" : "")}
       onClick={onClick}
       {...props}
@@ -67,25 +74,31 @@ export default function Hero({ ctx, paused }) {
   useEffect(() => {
     toggle(!reduced);
   }, [reduced]);
+  const [focused, setFocused] = state(false);
   const shown = slides.filter(([k]) => ctx.index[k]?.previewReady);
   if (!shown.length) return null;
   const [id, title, cat, t, note] = shown[i % shown.length],
     w = ctx.index[id];
   const active = ctx.likes.includes(id);
   const change = (n) => slide((i) => (i + n + shown.length) % shown.length);
-  const running = play && !paused && visible;
+  const running = play && !paused && visible && !focused;
   return (
-    <section ref={ref} className={"hero hero-" + i}>
+    <section
+      aria-label={tx("精选作品")}
+      onFocusCapture={(e) => setFocused(e.target.matches(":focus-visible"))}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
+      }}
+      ref={ref}
+      className={"hero hero-" + i}
+    >
       <Backdrop id={id} playing={running} still={reduced && !play} />
       <div className="intro">
         <div className="caption" key={id}>
           <div className="featureTag">
             <i /> STUDIO SELECT <em>/</em> 0{i + 1}
           </div>
-          <h1>
-            {title}
-            {!i && <sup>®</sup>}
-          </h1>
+          <h1>{title}</h1>
           <div className="genre">
             {tx(cat)}
             <span>/</span>
@@ -110,7 +123,9 @@ export default function Hero({ ctx, paused }) {
         <div className="progress">
           <div
             key={i}
-            onAnimationEnd={() => {if (play) change(1)}}
+            onAnimationEnd={() => {
+              if (play) change(1);
+            }}
             style={{ animationPlayState: running ? "running" : "paused" }}
           />
         </div>
@@ -120,7 +135,10 @@ export default function Hero({ ctx, paused }) {
         <Btn
           icon={play ? Pause : Play}
           name={play ? "暂停轮播" : "继续轮播"}
-          onClick={() => toggle(!play)}
+          onClick={() => {
+            toggle(!play);
+            setFocused(false);
+          }}
         />
       </div>
     </section>

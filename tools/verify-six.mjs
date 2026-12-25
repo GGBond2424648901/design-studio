@@ -190,7 +190,7 @@ try {
   await call(auth + "delete", artist, { password, confirm: "DELETE" });
   await call("/u/test-studio", guest, null, 404);
   console.log(
-    "PASS 9.1: account, profile, follow, moderation, access, search, OG, sitemap, exports, ranking, removal, complaints, recovery and deletion",
+    "PASS 9.2: account, profile, follow, moderation, access, search, OG, sitemap, exports, ranking, removal, complaints, recovery and deletion",
   );
 } finally {
   http.Server.prototype.listen = listen;

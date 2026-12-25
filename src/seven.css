@@ -59,3 +59,8 @@
 @media(prefers-reduced-motion:reduce){#root .hero .progress div{animation-duration:18s!important}}
 
 #root header nav{scroll-padding-inline:12px}#root .hero .caption{overflow:visible}
+#root .quick6 button,#root .filters>button,#root main footer button{min-height:36px}
+#root .quick6 a,#root main footer a{display:inline-flex;align-items:center;min-height:36px}
+
+#root header .wordmark .version6,#root .grid .stamp,#root .hero .featureTag,#root .hero .featureTag em{font-size:12px}
+#root .filters>button{font-size:14px}

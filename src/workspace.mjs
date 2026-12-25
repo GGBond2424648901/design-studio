@@ -16,6 +16,20 @@ export function validDocument(value, themes) {
       new Set(d.refs).size === d.refs.length &&
       Array.isArray(d.rules) &&
       d.rules.every(Number.isInteger) &&
+      (d.phase === undefined ||
+        ["discover", "build", "review"].includes(d.phase)) &&
+      (d.lessons === undefined ||
+        (Array.isArray(d.lessons) &&
+          d.lessons.length <= 100 &&
+          d.lessons.every(
+            (x) =>
+              object(x) &&
+              Number.isSafeInteger(x.time) &&
+              [x.id, x.problem, x.fix, x.result].every(
+                (v) => typeof v === "string" && v.length <= 480,
+              ),
+          ) &&
+          new Set(d.lessons.map((x) => x.id)).size === d.lessons.length)) &&
       object(d.notes) &&
       Object.values(d.notes).every((s) => typeof s === "string") &&
       object(d.answers) &&

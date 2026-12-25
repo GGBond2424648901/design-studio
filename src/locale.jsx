@@ -7,6 +7,12 @@ window.addEventListener("storage",e=>{if(e.key==="studio-lang"&&e.newValue)chang
 if (en) document.documentElement.lang = "en";
 const dict = Object.fromEntries(
   `设计工坊|Workshop
+暂停轮播|Pause slideshow
+继续轮播|Resume slideshow
+上一件|Previous work
+下一件|Next work
+收藏推荐|Save featured work
+跳到作品|Skip to gallery
 发现|Discover
 作品库|Library
 设计馆|Showcase

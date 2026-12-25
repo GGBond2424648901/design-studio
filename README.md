@@ -1,4 +1,4 @@
-# Design Studio 9.1
+# Design Studio 9.2
 
 开源设计分享站。发现网站和产品界面，调试动效，按作者与许可筛选案例，分享自己的作品。
 
@@ -55,8 +55,13 @@ npm start
 
 解压 [全领域设计师](skill/design-studio.zip) 或 [UI 动效设计师](skill/ui-motion-designer.zip) 到 Codex 的 skills 文件夹，开启新会话后使用 $design-studio 或 $ui-motion-designer。动效设计师内含可单独打开的实验室。执行 node skill/design-studio/scripts/guides.mjs 可离线查看上游署名与许可。
 
-## 9.1 设计工坊
+## 9.2 设计工坊
 
 在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。线上登录后，情绪板、简报、主题、评审及历史按账户同步到 Supabase。打开工坊、切回页面及在线时定期检查更新，点击云朵按钮可以立即同步。离线编辑先留在浏览器，重连后提交。同时修改会把另一份草稿保存在历史中。访客项目仅在主动合并后上传。独立本机服务的账户单独保存。单个工坊的云端上限为 3 MiB，清理站点数据前请先确认已同步或导出。视觉分在本地按封面和动效代表帧计算，不上传图片，缺少预览时仅显示设计要素分。超过阈值只作提醒。
 
-[设计师 Skill 9.1](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+[设计师 Skill 9.2](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+## 9.2 自动评审与设计经验
+
+- [设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)根据项目、任务和阶段推荐最多四种方法。勾选的 UX 规范会保留。自动评审对问题给出证据与复核建议，不会自动给出人工通过结论。
+- [评审中心](https://ggbond2424648901.github.io/design-studio/#workshop/review)支持检查本站首页和导入本地 Playwright 报告。使用方法和边界见 [Skill 评审指南](skill/design-studio/references/review92.md)。记录问题后，在[设计经验](https://ggbond2424648901.github.io/design-studio/#workshop/lessons)补充改动与复测结果，保存版本后供同类项目参考。
+- 运行 `npm run upstream` 查看公开来源版本。GitHub Actions 每天 UTC 02:23 计划执行只读比对，另可手动运行。报告见 [Design source monitor](https://github.com/GGBond2424648901/design-studio/actions/workflows/upstream.yml)。对比结果只提示变化，不会修改固定版本或再分发第三方源码。

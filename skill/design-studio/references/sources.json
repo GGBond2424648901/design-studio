@@ -3,29 +3,30 @@
     "key": "affect",
     "name": "AffectUI",
     "repo": "flohoeller/affectui",
-    "rev": "8a4ce11b8a6c8fc50dccb666955621453f4d3427",
+    "rev": "7d3bca64e246ab1127ce4df414dcc8b0d1b179cd",
     "author": "Florian Höller",
     "site": "https://www.affectui.com/",
     "entry": "skills/affectui/SKILL.md",
-    "reference": "https://github.com/flohoeller/affectui/blob/8a4ce11b8a6c8fc50dccb666955621453f4d3427/skills/affectui/SKILL.md",
+    "reference": "https://github.com/flohoeller/affectui/blob/7d3bca64e246ab1127ce4df414dcc8b0d1b179cd/skills/affectui/SKILL.md",
     "license": "MIT",
-    "licenseURL": "https://github.com/flohoeller/affectui/blob/8a4ce11b8a6c8fc50dccb666955621453f4d3427/LICENSE",
+    "licenseURL": "https://github.com/flohoeller/affectui/blob/7d3bca64e246ab1127ce4df414dcc8b0d1b179cd/LICENSE",
     "group": "AI 界面",
-    "note": "用真实的审批与工具状态，表达代理正在做什么、谁需要确认、如何撤回。"
+    "note": "按任务展示代理执行、人工接管与工具调用。Pro 组件只索引公开说明。"
   },
   {
     "key": "impeccable",
     "name": "Impeccable",
     "repo": "pbakaus/impeccable",
-    "rev": "a6ee310ec2cd7dd51334d47a111dd25fc38ecdef",
+    "rev": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
     "author": "Paul Bakaus",
     "site": "https://impeccable.style/",
     "entry": "skill/SKILL.src.md",
-    "reference": "https://github.com/pbakaus/impeccable/blob/a6ee310ec2cd7dd51334d47a111dd25fc38ecdef/skill/SKILL.src.md",
+    "reference": "https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/skill/SKILL.src.md",
     "license": "Apache-2.0",
-    "licenseURL": "https://github.com/pbakaus/impeccable/blob/a6ee310ec2cd7dd51334d47a111dd25fc38ecdef/LICENSE",
+    "licenseURL": "https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/LICENSE",
     "group": "视觉评审",
-    "note": "先判断内容层级与主任务，再分别检查字体、留白、颜色和不同屏幕。"
+    "note": "结合层叠顺序与最终计算样式核验对比度，复杂背景交给人工复核。",
+    "notice": "https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/NOTICE.md"
   },
   {
     "key": "taste",
@@ -135,11 +136,11 @@
     "entry": "src/ui-ux-pro-max/data/ux-guidelines.csv",
     "license": "MIT",
     "group": "UX 规范",
-    "note": "按平台、风险与任务筛选交互规则，用真实输入验证失败和恢复。",
+    "note": "按平台和风险筛选规范。简繁体排版先核对显式文字系统，再看地区。",
     "licenseFile": "LICENSE",
-    "rev": "96cb393334889490f551333ebbc0257852df712e",
-    "reference": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/96cb393334889490f551333ebbc0257852df712e/src/ui-ux-pro-max/data/ux-guidelines.csv",
-    "licenseURL": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/96cb393334889490f551333ebbc0257852df712e/LICENSE"
+    "rev": "b3e87f8afed9e67261a0b35991abff1385977e13",
+    "reference": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b3e87f8afed9e67261a0b35991abff1385977e13/src/ui-ux-pro-max/data/ux-guidelines.csv",
+    "licenseURL": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b3e87f8afed9e67261a0b35991abff1385977e13/LICENSE"
   },
   {
     "key": "frontend",
@@ -165,11 +166,11 @@
     "entry": "SKILL.md",
     "license": "MIT",
     "group": "业务系统",
-    "note": "用相同数据、筛选和视口复查业务操作，保留状态与上下文。",
+    "note": "保留现有组件栈，验证批量操作、部分失败、撤销与焦点恢复。",
     "licenseFile": "LICENSE",
-    "rev": "2f72bec34ecff4cdafceffb3a7e1f2c0295313d7",
-    "reference": "https://github.com/LeoStehlik/no-slop-ui/blob/2f72bec34ecff4cdafceffb3a7e1f2c0295313d7/SKILL.md",
-    "licenseURL": "https://github.com/LeoStehlik/no-slop-ui/blob/2f72bec34ecff4cdafceffb3a7e1f2c0295313d7/LICENSE"
+    "rev": "50a6a729f009597b3d1b992af475c455bec777ba",
+    "reference": "https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/SKILL.md",
+    "licenseURL": "https://github.com/LeoStehlik/no-slop-ui/blob/50a6a729f009597b3d1b992af475c455bec777ba/LICENSE"
   },
   {
     "key": "structure",

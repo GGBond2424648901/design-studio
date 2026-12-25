@@ -112,3 +112,14 @@ html:has(.ds8pop[open]){overflow:hidden}
 #root .pagesHead nav a[href="#workshop"]:not(.current):after{position:absolute;right:-3px;top:calc(50% - 8px);content:"";width:4px;height:4px;border-radius:100%;background:var(--lavender)}
 @media(hover:none),(max-width:780px){#root .pageCard .pin9{opacity:1;transform:none;width:36px;height:36px;padding:0}.pin9 span{display:none}}
 @media(prefers-reduced-motion:reduce){#root .pageCard .pin9{transition:none;transform:none}}
+.pagesMain{scroll-margin-top:108px}.pagesMain:focus{outline:none}
+.skip92:not(:focus){position:fixed;left:-9999px;top:0;min-height:40px}.sr92{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip92:focus{position:fixed;top:10px;left:12px;z-index:255;background:var(--lavender);color:var(--onlav);padding:10px 16px;border-radius:8px}
+.pagesMain .query8 input{min-height:36px;flex:1}.pagesMain .query8:focus-within{box-shadow:0 0 0 2px var(--focus7)}
+#root .pagesHead .version6,.pagesMain .pill8{font-size:12px}.pagesMain .pageTitle small{font-size:16px}
+.pagesMain .cats8 button:focus-visible,.pagesHead nav a:focus-visible,.aStudio .aNav a:focus-visible{outline-offset:-3px}
+@media(max-width:820px){#root .pagesHead .right :is(a,button){min-width:33px;min-height:38px}.pagesMain .actions8 button,.pagesMain .cats8 button{min-height:40px}.pagesMain .query8 input{font-size:16px}.pagesMain .cats8{scroll-snap-type:x proximity;scroll-padding-inline:4px}.pagesMain .cats8 button{scroll-snap-align:start}}
+@media(prefers-reduced-motion:no-preference){.query8{transition:border-color .18s,box-shadow .18s}.pageCard .image8{transition:box-shadow .22s}.pageCard:focus-within .image8{box-shadow:0 0 0 2px var(--lavender)}}
+.skip92,#root .pagesHead .right .language6{font-size:14px}
+#root .hero .featureTag,#root .hero .featureTag em{font-size:12px}
+@media(max-width:360px){.pagesMain .query8{padding-inline:9px;gap:6px}}

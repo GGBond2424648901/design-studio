@@ -38,6 +38,8 @@ import {
 } from "./design9.mjs";
 import guides from "./guides.json";
 import k from "./knowledge9.json";
+import { Planner, ReviewLab, Lessons, Monitor, record } from "./ReviewLab";
+import { BookOpen } from "lucide-react";
 import Workshop from "./Workshop";
 import "./atelier.css";
 import { BoardScan, useImages, VisualHeader, VisualRow } from "./VisualCompare";
@@ -51,6 +53,7 @@ const tabs = [
   ["themes", "品牌主题库", "Themes", Palette],
   ["ux", "UX 规范中心", "UX library", ListChecks],
   ["review", "设计评审中心", "Review", ScanSearch],
+  ["lessons", "设计经验", "Lessons", BookOpen],
   ["history", "设计历史", "History", History],
   ["tools", "来源与工具", "Sources & tools", Library],
 ];
@@ -534,6 +537,7 @@ function Mood({ a }) {
           </a>
         </div>
       </div>
+      <Planner a={a} />
       <BoardScan a={a} />
       {!!visible.length && (
         <details className="aFold">
@@ -889,6 +893,7 @@ function Review({ a }) {
           </button>
         </div>
       </div>
+      <ReviewLab a={a} />
       <div className="aSplit">
         <div>
           <div className="aBtns aReviewFilters">
@@ -940,6 +945,22 @@ function Review({ a }) {
                     </div>
                   </div>
                   <p>{r.question[+en]}</p>
+                  {v.status === "issue" && (
+                    <div className="aBtns">
+                      <button
+                        onClick={() =>
+                          record(
+                            a,
+                            r.title[+en] +
+                              " · " +
+                              (v.note?.trim() || r.question[+en]),
+                          )
+                        }
+                      >
+                        {l("记录到设计经验", "Record as lesson")}
+                      </button>
+                    </div>
+                  )}
                   <input
                     aria-label={l("验证证据", "Evidence")}
                     value={v.note || ""}
@@ -1244,6 +1265,9 @@ function Desk({ options, storeKey }) {
     const latest = store.getSnapshot().doc;
     write({ ...latest, d: { ...latest.d, ...patch } });
   }
+  useEffect(() => {
+    M("");
+  }, [en, tab]);
   function flash(msg) {
     M(msg);
     clearTimeout(timer.current);
@@ -1262,6 +1286,8 @@ function Desk({ options, storeKey }) {
     return false;
   }
   function restore(draft) {
+    audit[1](null);
+    runIndex[1](0);
     const next = archive(history, d);
     if (write({ d: draft, history: next })) {
       location.hash = path("");
@@ -1297,7 +1323,11 @@ function Desk({ options, storeKey }) {
       .map((id) => index.get(id))
       .filter(Boolean)
       .map(credit);
+  const audit = useState(null),
+    runIndex = useState(0);
   const a = {
+    audit,
+    runIndex,
     ctx,
     d,
     set,
@@ -1335,7 +1365,9 @@ function Desk({ options, storeKey }) {
       ),
   };
   const Panel =
-    { themes: Themes, ux: UX, review: Review, history: Past }[tab] || Mood;
+    { themes: Themes, ux: UX, review: Review, lessons: Lessons, history: Past }[
+      tab
+    ] || Mood;
   return (
     <div className="aStudio">
       <div className="aRow aHeading">
@@ -1382,7 +1414,20 @@ function Desk({ options, storeKey }) {
             aria-current={tab === id ? "page" : undefined}
           >
             <Icon size={16} />
-            {l(zh, eng)}
+            <span className="wide92">{l(zh, eng)}</span>
+            <span className="narrow92">
+              {
+                {
+                  "": l("情绪板", "Board"),
+                  themes: l("主题", "Themes"),
+                  ux: l("UX 规范", "UX"),
+                  review: l("评审", "Review"),
+                  history: l("历史", "History"),
+                  lessons: l("经验", "Lessons"),
+                  tools: l("来源与工具", "Sources"),
+                }[id]
+              }
+            </span>
             {id === "history" && history.length > 0 && (
               <small>{history.length}</small>
             )}
@@ -1402,7 +1447,14 @@ function Desk({ options, storeKey }) {
           {message}
         </span>
       )}
-      {tab === "tools" ? <Workshop {...options} /> : <Panel a={a} />}
+      {tab === "tools" ? (
+        <>
+          <Monitor a={a} />
+          <Workshop {...options} />
+        </>
+      ) : (
+        <Panel a={a} />
+      )}
       <details className="aFold">
         <summary>
           {l("设计方法、数据来源与许可", "Methods, sources & licenses")} ·{" "}

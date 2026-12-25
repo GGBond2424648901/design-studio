@@ -1,4 +1,4 @@
 interface:
-  display_name: "Design Studio 9.1 全领域设计师"
-  short_description: "从情绪板、品牌主题到 UX 评审与历史去重，核实作品许可"
-  default_prompt: "使用 $design-studio 从本地作品库为我的项目选取参考，完成原创设计、实现与验证。"
+  display_name: "Design Studio 9.2 全领域设计师"
+  short_description: "按任务选择设计方法，实测页面反模式，复用评审经验并核实来源许可"
+  default_prompt: "使用 $design-studio 为我的官网选择设计方法，检查实际页面，优化后复测并整理设计经验。"

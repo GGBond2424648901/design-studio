@@ -172,7 +172,7 @@ http
               ? process.env.STUDIO_VAULT_ORIGIN + "/vault"
               : "http://127.0.0.1:4292/vault",
             shared,
-            version: "9.1",
+            version: "9.2",
             portable: fs.existsSync("data/portable.json"),
           }),
         );
