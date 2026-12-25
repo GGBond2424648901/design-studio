@@ -24,3 +24,7 @@ The hosted collection is licensed separately from this application. See the auth
 ## Design Studio 9.2
 
 [UI UX Pro Max 的当前固定版本](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/b3e87f8afed9e67261a0b35991abff1385977e13/src/ui-ux-pro-max/data/ux-guidelines.csv) 与上次提取的 UX 文件相同。保留原版 MIT 声明。网站仅引用 AffectUI 的公开资料，不包含 Pro 组件。Impeccable 的 Apache-2.0 和 [NOTICE](https://github.com/pbakaus/impeccable/blob/dfc1d237aa85aace4f0a0b5d3dfd14a41626803a/NOTICE.md) 由来源页链接。No Slop UI 的方法说明按 MIT 版本链接。本站的调度、检测与评审工具为独立实现。
+
+## Design Studio 9.3
+
+The reference index links to Navbar Gallery, Scrolltide, Refero Styles, CTA Gallery, Landingfolio, React Bits and AffectUI. Listing a link grants no reuse rights. Refero color samples are descriptive metadata. Scrolltide entries link to public pages only. Respect the [Scrolltide policy](https://www.scrolltide.co/ai-policy), [React Bits license](https://github.com/DavidHDev/react-bits/blob/b63089a93961c5466ed1a9eaa6518e51c7586dad/LICENSE.md) and [AffectUI license](https://github.com/flohoeller/affectui/blob/6ad98c2ac597a82e90a865d4c2f810e3953787e4/LICENSE) for the relevant files. Pro content is excluded. The ten motion entries in src/motion93.json identify each author, site, revision and license. Third-party names, logos, media and linked code remain with their owners. The preview sketches are original compositions.

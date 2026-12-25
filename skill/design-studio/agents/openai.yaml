@@ -1,4 +1,4 @@
 interface:
-  display_name: "Design Studio 9.2 全领域设计师"
-  short_description: "按任务选择设计方法，实测页面反模式，复用评审经验并核实来源许可"
-  default_prompt: "使用 $design-studio 为我的官网选择设计方法，检查实际页面，优化后复测并整理设计经验。"
+  display_name: "Design Studio 9.3 全领域设计师"
+  short_description: "对比三套提案和情绪板，匹配参考，生成 DESIGN.md，复测并核实许可"
+  default_prompt: "使用 $design-studio 为我的官网比较三套提案并推荐一套，生成项目 DESIGN.md，检查实际页面，优化后复测并整理设计经验。"

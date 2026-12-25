@@ -1,0 +1,192 @@
+[
+  {
+    "key": "interior",
+    "name": "Interior",
+    "author": "ozzy",
+    "repo": "ddoemonn/interior",
+    "rev": "a353ed1cf512c928e5c6fa724b3a0d42e5c332b0",
+    "site": "https://interior.dev",
+    "ref": "https://github.com/ddoemonn/interior/tree/a353ed1cf512c928e5c6fa724b3a0d42e5c332b0",
+    "license": "MIT",
+    "proof": "https://github.com/ddoemonn/interior/blob/a353ed1cf512c928e5c6fa724b3a0d42e5c332b0/LICENSE",
+    "use": [
+      "React 操作完成后确认状态，保留撤销。",
+      "Confirm a React action and keep undo available."
+    ],
+    "scope": [
+      "组件按需选用，MCP 需单独评估。",
+      "Review MCP separately."
+    ]
+  },
+  {
+    "key": "number-flow",
+    "name": "Number Flow",
+    "author": "Maxwell Barvian",
+    "repo": "barvian/number-flow",
+    "rev": "c5906cf35c86583e756a6b91e043291c10b416e0",
+    "site": "https://number-flow.barvian.me",
+    "ref": "https://github.com/barvian/number-flow/tree/c5906cf35c86583e756a6b91e043291c10b416e0",
+    "license": "MIT",
+    "proof": "https://github.com/barvian/number-flow/blob/c5906cf35c86583e756a6b91e043291c10b416e0/LICENSE.md",
+    "use": [
+      "只滚动发生变化的数位，保留可读终值。",
+      "Roll changed digits and expose the final value."
+    ],
+    "scope": [
+      "React、Vue、Svelte 或 Web Component 选一种。",
+      "Choose one framework adapter."
+    ]
+  },
+  {
+    "key": "react-rewards",
+    "name": "react-rewards",
+    "author": "Develobear",
+    "repo": "thedevelobear/react-rewards",
+    "rev": "94708703d165dacae519f3cfa418e6367006b09c",
+    "site": "https://thedevelobear.github.io/react-rewards/",
+    "ref": "https://github.com/thedevelobear/react-rewards/tree/94708703d165dacae519f3cfa418e6367006b09c",
+    "license": "MIT",
+    "proof": "https://github.com/thedevelobear/react-rewards/blob/94708703d165dacae519f3cfa418e6367006b09c/LICENSE",
+    "use": [
+      "首次完成关键任务后短暂庆祝一次。",
+      "Celebrate a first milestone once."
+    ],
+    "scope": [
+      "不要在每次点击时触发。",
+      "Avoid triggering on every click."
+    ]
+  },
+  {
+    "key": "SpinKit",
+    "name": "SpinKit",
+    "author": "Tobias Ahlin",
+    "repo": "tobiasahlin/SpinKit",
+    "rev": "742a71277c49b69053b5beb9fad80d720840a2ab",
+    "site": "https://tobiasahlin.com/spinkit/",
+    "ref": "https://github.com/tobiasahlin/SpinKit/tree/742a71277c49b69053b5beb9fad80d720840a2ab",
+    "license": "MIT",
+    "proof": "https://github.com/tobiasahlin/SpinKit/blob/742a71277c49b69053b5beb9fad80d720840a2ab/LICENSE",
+    "use": [
+      "真实等待时显示 CSS 加载状态。",
+      "Show a CSS loader during a real wait."
+    ],
+    "scope": [
+      "保留进度文本或重试。",
+      "Include status or retry text."
+    ]
+  },
+  {
+    "key": "icons",
+    "name": "Lucide Animated",
+    "author": "pqoqubbw",
+    "repo": "pqoqubbw/icons",
+    "rev": "c7324af9a2c391b3f9e99694ba6e2b9650603e44",
+    "site": "https://lucide-animated.com",
+    "ref": "https://github.com/pqoqubbw/icons/tree/c7324af9a2c391b3f9e99694ba6e2b9650603e44",
+    "license": "MIT",
+    "proof": "https://github.com/pqoqubbw/icons/blob/c7324af9a2c391b3f9e99694ba6e2b9650603e44/LICENSE",
+    "use": [
+      "图标在聚焦和悬停时播放一次。",
+      "Play an icon once on focus or hover."
+    ],
+    "scope": [
+      "另核 Lucide 和 Feather 图形许可。",
+      "Check Lucide and Feather icon licenses separately."
+    ]
+  },
+  {
+    "key": "meteocons",
+    "name": "Meteocons",
+    "author": "Bas Milius",
+    "repo": "basmilius/meteocons",
+    "rev": "70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0",
+    "site": "https://meteocons.com",
+    "ref": "https://github.com/basmilius/meteocons/tree/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0",
+    "license": "MIT",
+    "proof": "https://github.com/basmilius/meteocons/blob/70dfb1d6e30dc9e791cfb0e4c5b5e5e60e972aa0/LICENSE",
+    "use": [
+      "用气象图标解释当前天气。",
+      "Illustrate current weather conditions."
+    ],
+    "scope": [
+      "保留文本天气描述。",
+      "Keep a text description."
+    ]
+  },
+  {
+    "key": "micron",
+    "name": "Micron",
+    "author": "Webkul",
+    "repo": "webkul/micron",
+    "rev": "c46d1bd8f0cadddc635692bd61a1a0b2effaf987",
+    "site": "https://webkul.github.io/micron/",
+    "ref": "https://github.com/webkul/micron/tree/c46d1bd8f0cadddc635692bd61a1a0b2effaf987",
+    "license": "MIT",
+    "proof": "https://github.com/webkul/micron/blob/c46d1bd8f0cadddc635692bd61a1a0b2effaf987/LICENSE",
+    "use": [
+      "原生页面用 CSS 标记轻微按钮反馈。",
+      "Give plain HTML buttons subtle feedback."
+    ],
+    "scope": [
+      "属性触发需 JavaScript，勿与 React 反馈重复。",
+      "Attribute triggers require JS. Avoid duplicate feedback."
+    ]
+  },
+  {
+    "key": "magicui",
+    "name": "Magic UI",
+    "author": "Magic UI",
+    "repo": "magicuidesign/magicui",
+    "rev": "3b75c0bc973ffd6d9b04701d5801f1dfe702e59a",
+    "site": "https://magicui.design",
+    "ref": "https://github.com/magicuidesign/magicui/tree/3b75c0bc973ffd6d9b04701d5801f1dfe702e59a",
+    "license": "MIT",
+    "proof": "https://github.com/magicuidesign/magicui/blob/3b75c0bc973ffd6d9b04701d5801f1dfe702e59a/LICENSE.md",
+    "use": [
+      "仅在核心行动首次可用时描边提示。",
+      "Highlight a newly available primary action."
+    ],
+    "scope": [
+      "仅限仓库内许可覆盖的免费代码。",
+      "Only use licensed free repository code."
+    ]
+  },
+  {
+    "key": "smoothui",
+    "name": "SmoothUI",
+    "author": "Eduardo Calvo",
+    "repo": "educlopez/smoothui",
+    "rev": "dae24ee330d27f40a10ab0be364de278bba5eed1",
+    "site": "https://smoothui.dev",
+    "ref": "https://github.com/educlopez/smoothui/tree/dae24ee330d27f40a10ab0be364de278bba5eed1",
+    "license": "MIT",
+    "proof": "https://github.com/educlopez/smoothui/blob/dae24ee330d27f40a10ab0be364de278bba5eed1/LICENSE",
+    "use": [
+      "抽屉与弹窗平滑进退并归还焦点。",
+      "Ease panels in and out and restore focus."
+    ],
+    "scope": [
+      "先核对组件依赖及素材权利。",
+      "Verify dependencies and asset rights."
+    ]
+  },
+  {
+    "key": "tailwindcss-motion",
+    "name": "TailwindCSS Motion",
+    "author": "Rombo Limited",
+    "repo": "romboHQ/tailwindcss-motion",
+    "rev": "da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a",
+    "site": "https://rombo.co/tailwind/",
+    "ref": "https://github.com/romboHQ/tailwindcss-motion/tree/da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a",
+    "license": "MIT",
+    "proof": "https://github.com/romboHQ/tailwindcss-motion/blob/da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a/LICENSE",
+    "use": [
+      "用已有 Tailwind 工程的工具类统一入场。",
+      "Use utilities for entrances in existing Tailwind projects."
+    ],
+    "scope": [
+      "先核对 Tailwind 主版本。",
+      "Check the Tailwind major version."
+    ]
+  }
+]

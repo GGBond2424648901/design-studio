@@ -3,7 +3,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "").replaceAll("\r\n","\n");
 const json = (p) => JSON.parse(read("data/" + p + ".json"));
-assert(json("portable").version === "9.2", "Run only on the public starter");
+assert(json("portable").version === "9.3", "Run only on the public starter");
 const expected = [
   "works",
   "portable",
@@ -91,7 +91,8 @@ assert.equal(read("LICENSE"), read("skill/ui-motion-designer/LICENSE"));
 assert.equal(JSON.parse(read("src/guides.json")).length,16);
 assert.equal(read("src/guides.json"),read("skill/design-studio/references/sources.json"));
 assert.equal(JSON.parse(read("skill/ui-motion-designer/references/sources.json")).length,8);
-for (const name of ["advisor","inspect","monitor"])assert.equal(read("src/"+name+".mjs"),read("skill/design-studio/scripts/"+name+".mjs"));
+for (const [file,dir] of [["motion93.json","scripts"],["library93.json","references"]])assert.equal(read("src/"+file),read("skill/design-studio/"+dir+"/"+file));
+for (const name of ["advisor","inspect","monitor","concepts"])assert.equal(read("src/"+name+".mjs"),read("skill/design-studio/scripts/"+name+".mjs"));
 const k9=JSON.parse(read("src/knowledge9.json"));
 assert.equal(new Set(k9.themes.map(x=>x.slug)).size,50);
 assert.equal(new Set(k9.rules.map(x=>x.id)).size,141);

@@ -39,7 +39,7 @@ import {
 import guides from "./guides.json";
 import k from "./knowledge9.json";
 import { Planner, ReviewLab, Lessons, Monitor, record } from "./ReviewLab";
-import { BookOpen } from "lucide-react";
+import { BookOpen, PanelsTopLeft } from "lucide-react";
 import Workshop from "./Workshop";
 import "./atelier.css";
 import { BoardScan, useImages, VisualHeader, VisualRow } from "./VisualCompare";
@@ -48,8 +48,10 @@ import { Sync, SyncNote, useDeskData } from "./Sync";
 import { validDocument } from "./workspace.mjs";
 const { themes, rules, notices } = k;
 const source = (id) => guides.find((g) => g.key === id);
+const Proposals = React.lazy(()=>import("./Proposals"));
 const tabs = [
   ["", "设计情绪板", "Moodboard", LayoutDashboard],
+  ["proposals","方案对比","Proposals",PanelsTopLeft],
   ["themes", "品牌主题库", "Themes", Palette],
   ["ux", "UX 规范中心", "UX library", ListChecks],
   ["review", "设计评审中心", "Review", ScanSearch],
@@ -531,6 +533,7 @@ function Mood({ a }) {
             )}
             {...edit("direction")}
           />
+          <a className="aNext" href={path("proposals")}>{l("对比三套提案","Compare proposals")} <ChevronRight size={16}/></a>
           <a className="aNext" href={path("review")}>
             {l("开始设计评审", "Start review")}
             <ChevronRight size={15} />
@@ -1349,6 +1352,8 @@ function Desk({ options, storeKey }) {
         write({ d, history: history.filter((x) => x.time !== time) });
     },
     md: (draft = d) => report(draft, k, guides, refs(draft.refs), en),
+    credits:refs,
+    adopt(patch){const latest=store.getSnapshot().doc; const applied={...latest.d,...patch};if(write({...latest,d:applied,history:archive(archive(latest.history,latest.d),applied)}))flash(l("已应用方案并保存到设计历史","Applied and saved to history"))},
     exportData: () =>
       JSON.stringify(
         {
@@ -1419,7 +1424,7 @@ function Desk({ options, storeKey }) {
               {
                 {
                   "": l("情绪板", "Board"),
-                  themes: l("主题", "Themes"),
+                  proposals:l("方案","Ideas"), themes: l("主题", "Themes"),
                   ux: l("UX 规范", "UX"),
                   review: l("评审", "Review"),
                   history: l("历史", "History"),
@@ -1447,7 +1452,7 @@ function Desk({ options, storeKey }) {
           {message}
         </span>
       )}
-      {tab === "tools" ? (
+      {tab==="proposals"? <React.Suspense fallback={<p role="status">{l("正在匹配参考…","Matching references…")}</p>}><Proposals a={a} Preview={Preview}/></React.Suspense> :tab === "tools" ? (
         <>
           <Monitor a={a} />
           <Workshop {...options} />

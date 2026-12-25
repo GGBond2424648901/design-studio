@@ -977,9 +977,11 @@
 @media(max-width:840px){
 .aStudio .aNav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
 .aStudio .aNav a{grid-column:span 2;gap:4px;font-size:13px;min-height:42px}
-.aStudio .aNav a:nth-child(5){grid-column:2 / span 2}
+
 .aNav .wide92,.aNav svg,.aNav small{display:none}
 .aNav .narrow92{display:inline}
 .aStudio .lab92 .revision92{gap:8px;align-items:center}
 }
 @media(max-width:390px){.aStudio .aNav a{font-size:12px}}
+
+@media(min-width:841px) and (max-width:1150px){.aNav .wide92{display:none}.aNav .narrow92{display:inline}.aStudio .aNav{gap:12px}}

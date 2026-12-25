@@ -10,6 +10,9 @@ export function validDocument(value, themes) {
       ["brief", "direction", "target", "memo", "name"].every(
         (k) => typeof d[k] === "string",
       ) &&
+      (d.cta === undefined || (typeof d.cta==="string" && d.cta.length<=32)) &&
+      (d.concept === undefined || ["story","scene","task"].includes(d.concept)) &&
+      (d.picks===undefined || (object(d.picks) && Object.entries(d.picks).every(([id,pins])=>["story","scene","task"].includes(id) && Array.isArray(pins) && pins.length<=4 && new Set(pins).size===pins.length && pins.every(url=>typeof url==="string"&&url.startsWith("https://")&&url.length<=512)))) &&
       Array.isArray(d.refs) &&
       d.refs.length <= 9 &&
       d.refs.every((id) => typeof id === "string") &&

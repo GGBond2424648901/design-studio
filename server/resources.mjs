@@ -19,7 +19,7 @@ const read = (n) =>
       .replace(/^\uFEFF/, ""),
   );
 const isLocalLibrary=!fs.existsSync(root+"/data/portable.json")&&(!process.env.STUDIO_ORIGIN||process.env.STUDIO_ORIGIN==="http://127.0.0.1:4290");
-export const supplements=isLocalLibrary?[...new Map([7,9,92].flatMap(n=>{const f=lib+"/round"+n+"/entries.json";return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):[]}).map(x=>[x.id,x])).values()]:[];
+export const supplements=isLocalLibrary?[...new Map([7,9,92,93].flatMap(n=>{const f=lib+"/round"+n+"/entries.json";return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,"utf8")):[]}).map(x=>[x.id,x])).values()]:[];
 const rights = read("rights");
 const knownRepos = read("repos"),
   byName = new Map(knownRepos.map((r) => [r.name, r])),
@@ -48,7 +48,7 @@ const paths = [
   root + "/public/lab",
   root + "/public/art",
   root + "/sources",
-  lib + "/round7/raw",lib + "/round9/raw",lib + "/round92/raw",
+  lib + "/round7/raw",lib + "/round9/raw",lib + "/round92/raw",lib + "/round93/raw",
   lib + "/round5/markup",
   lib + "/round5/repos",
   lib + "/round2/repos",

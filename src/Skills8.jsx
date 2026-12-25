@@ -11,10 +11,10 @@ export default function Skills({ ctx }) {
           [
             "design-studio",
             l("全领域设计师", "Design Studio"),
-            "9.2",
+            "9.3",
             l(
-              "按项目推荐方法与 UX 规范。检查真实页面，将问题、改动与复测记录留给下一个项目。",
-              "Select methods and UX rules for your brief. Audit rendered pages and capture reusable corrections and retests.",
+              "比较三套提案与情绪板，匹配七站参考，生成项目 DESIGN.md。自动评审并记录复测结果。",
+              "Compare three directions, match seven sources, export DESIGN.md and audit the result.",
             ),
           ],
           [

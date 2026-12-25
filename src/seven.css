@@ -64,3 +64,11 @@
 
 #root header .wordmark .version6,#root .grid .stamp,#root .hero .featureTag,#root .hero .featureTag em{font-size:12px}
 #root .filters>button{font-size:14px}
+
+.hero .row .proposeLink93{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffff5c;background:#16151cb8;color:#fff;min-height:44px;border-radius:28px;padding:0 18px;font-weight:550;font-size:14px;white-space:nowrap;transition:background .18s}
+.hero .proposeLink93:hover{background:#3b354c}
+.pageTitle .count93{font-variant-numeric:tabular-nums;display:inline-block}
+@media (prefers-reduced-motion:no-preference){.count93{animation:count93 .24s cubic-bezier(.22,1,.36,1)}.proposeLink93 svg{transition:transform .18s}.proposeLink93:is(:hover,:focus-visible) svg{transform:translateX(3px)}}
+@keyframes count93{from{transform:translateY(.32em);opacity:.35}}
+@media(max-width:540px){.hero .intro .row{gap:6px}.hero .row .proposeLink93{padding:0 12px;font-size:13px}.hero .row .primary{padding:0 13px;gap:4px;font-size:14px}.hero .row .proposeLink93 svg{display:none}}
+@media(max-width:370px){.hero .row .primary svg{display:none}.hero .row .proposeLink93{padding:0 8px;font-size:12px}.hero .row .primary{padding:0 9px;font-size:13px}}

@@ -7,7 +7,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { tx } from "./locale";
+import { tx,useEnglish } from "./locale";
 import Backdrop from "./Backdrop";
 import { useVisible, useReduced } from "./Motion";
 export function Btn({ name, icon: Icon, active, onClick, children, ...props }) {
@@ -65,7 +65,8 @@ const slides = [
     "改变纹理尺度，感受光线在流动中的变化。",
   ],
 ];
-export default function Hero({ ctx, paused }) {
+export default function Hero({ ctx, paused, studioHref="/workshop#workshop/proposals" }) {
+  const en=useEnglish();
   const reduced = useReduced(),
     ref = useRef(null),
     visible = useVisible(ref);
@@ -110,6 +111,7 @@ export default function Hero({ ctx, paused }) {
           <button className="primary" onClick={() => ctx.view(w)}>
             {tx("沉浸体验")} <ArrowUpRight size={22} />
           </button>
+          <a className="proposeLink93" href={studioHref}>{en?"Compare concepts":"对比设计方案"} <ArrowRight size={16}/></a>
           <Btn
             icon={Bookmark}
             name={active ? "取消收藏" : "收藏推荐"}
