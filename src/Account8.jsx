@@ -1,6 +1,6 @@
 import React,{useEffect,useState,useRef} from "react"
 import {X,ArrowUpRight,UserRound,Download,ArrowDown,Bookmark,History,ShieldCheck,LogOut} from 'lucide-react'
-import {db,check,mainUrl,saveBlob,repo} from "./cloud8"
+import {db,check,mainUrl,saveBlob,repo,rememberReturnRoute} from "./cloud8"
 export function Pop({children,title,close,cls=''}) {
  const ref=useRef(null)
  useEffect(()=>{let d=ref.current;d.showModal();return()=>d.close()},[])
@@ -15,7 +15,7 @@ export function SignIn({ctx,close}){
   if(!db)return F(l('此副本尚未连接云服务','Cloud service is not configured'))
   set(true);F('')
   try{
-    if(provider){sessionStorage.setItem('ds-return',location.hash);check(await db.auth.signInWithOAuth({provider,options:{redirectTo:mainUrl}}));return}
+    if(provider){rememberReturnRoute();check(await db.auth.signInWithOAuth({provider,options:{redirectTo:mainUrl}}));return}
     if(mode==='forgot'){check(await db.auth.resetPasswordForEmail(email,{redirectTo:mainUrl}));F(l('请在邮箱中打开重置链接。','Check your email for a reset link.'));return}
     if(mode==='reset')check(await db.auth.updateUser({password}))
     else if(mode==='create'){

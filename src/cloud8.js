@@ -8,6 +8,17 @@ const oauthHash=new URLSearchParams(location.hash.slice(1))
 const param=name=>oauthQuery.get(name)||oauthHash.get(name)
 const providerError=param('error')||param('error_code')||param('error_description')
 export const oauthReturn=providerError?(providerError==='access_denied'?'cancelled':'error'):oauthQuery.has('code')?'code':null
+
+export function rememberReturnRoute(){
+ const route=location.hash
+ sessionStorage.setItem('ds-return',route)
+ sessionStorage.removeItem('ds-lab-return')
+ if(route!=='#lab'&&!route.startsWith('#lab/interactions'))return
+ try{
+  const draft=document.querySelector('iframe.lab')?.contentWindow?.studioDraft?.()
+  if(draft)sessionStorage.setItem('ds-lab-return',JSON.stringify({route,draft,expires:Date.now()+15*60_000}))
+ }catch{} // A draft must never prevent sign-in.
+}
 export function consumeReturnRoute(){
  let route=''
  try{route=sessionStorage.getItem('ds-return')||'';sessionStorage.removeItem('ds-return')}catch{}
@@ -24,9 +35,14 @@ export function saveBlob(name,data,type='text/plain'){
  a.href=link;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(link),15000)
 }
 const savedKey="ds-demo-saved"
+// Apply only confirmed writes. A late first read may predate the user’s click.
+function applySave(list,{work_id,board,remove}){
+ const rest=list.filter(row=>row.work_id!==work_id||row.board!==board)
+ return remove?rest:[{work_id,board},...rest]
+}
 export function useCloud(notify,en){
  const [user,identity]=useState(null),[saved,update]=useState(()=>stored(savedKey,[]).map(work_id=>({work_id,board:''}))),[profile,details]=useState({}),[history,log]=useState([]),[admin,grant]=useState(false),[ready,start]=useState(!db)
- const owner=useRef(null),pending=useRef(new Set())
+ const owner=useRef(null),pending=useRef(new Set()),loadingSaves=useRef(null)
  function error(e){notify(e?.message||String(e))}
  useEffect(()=>{
   if(!db)return
@@ -42,6 +58,8 @@ export function useCloud(notify,en){
   owner.current=uid;grant(false);details({});log([])
   const guest=stored(savedKey,[]).map(work_id=>({work_id,board:''}))
   if(!uid){update(guest);return}
+  const writes=[]
+  loadingSaves.current=writes
   update([]);let alive=true
   ;(async()=>{
     const [m,r,h]=await Promise.all([db.from('studio_members').select('*').eq('user_id',uid).maybeSingle(),db.rpc("studio_is_admin"),db.from("studio_history").select("*").eq("user_id",uid).order('last_at',{ascending:false}).limit(80)])
@@ -52,14 +70,14 @@ export function useCloud(notify,en){
       if(alive)persist(savedKey,[])
     }
     const mine=check(await db.from('studio_saves').select('work_id,board').eq("user_id",uid).order("saved_at",{ascending:false}))
-    if(alive)update(mine)
-  })().catch(error)
-  return()=>{alive=false}
+    if(alive){loadingSaves.current=null;update(writes.reduce(applySave,mine))}
+  })().catch(e=>{if(alive){loadingSaves.current=null;error(e)}})
+  return()=>{alive=false;loadingSaves.current=null}
  },[uid])
  async function toggle(work_id,board=""){
   if(board&&!uid)return
   const exists=saved.some(s=>s.work_id===work_id&&s.board===board)
-  const k=work_id+'/'+board
+  const k=JSON.stringify([uid,work_id,board])
   if(pending.current.has(k))return
   pending.current.add(k)
   try{
@@ -68,8 +86,10 @@ export function useCloud(notify,en){
      check(await(exists?q.delete().eq('user_id',uid).eq('work_id',work_id).eq('board',board):q.upsert({work_id,board,user_id:uid})))
      if(owner.current!==uid)return
     }
+    const change={work_id,board,remove:exists}
+    if(uid)loadingSaves.current?.push(change)
     update(prev=>{
-      const next=exists?prev.filter(x=>!(x.work_id===work_id&&x.board===board)):[{work_id,board},...prev]
+      const next=applySave(prev,change)
       if(!uid)persist(savedKey,next.map(s=>s.work_id))
       return next
     })

@@ -3,6 +3,17 @@
  const root=document.documentElement, storageKey="design-studio.theme";
  if(parent!==window && new URLSearchParams(location.search).has("embedded"))root.classList.add("embedded10")
  if(root.classList.contains("embedded10"))addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){e.preventDefault();parent.postMessage({type:"studio-search"},location.origin)}})
+
+ // Only allow the embedding tab to restore its own short-lived sign-in draft.
+ window.takeStudioDraft=()=>{
+   if(parent===window)return
+   try{
+    const key='ds-lab-return',entry=JSON.parse(sessionStorage.getItem(key))
+    if(!entry||entry.route!==parent.location.hash)return
+    sessionStorage.removeItem(key)
+    if(Number.isFinite(entry.expires)&&entry.expires>Date.now())return entry.draft
+   }catch{}
+ }
  let active,epoch=0;
  const read=()=>{try{return localStorage.getItem(storageKey)==="light"?"light":"dark"}catch{return "dark"}}
  function sync(theme){
