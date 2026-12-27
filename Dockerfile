@@ -1,4 +1,5 @@
-FROM public.ecr.aws/docker/library/node:24-bookworm-slim AS build
+ARG NODE_IMAGE=public.ecr.aws/docker/library/node:24-bookworm-slim
+FROM ${NODE_IMAGE} AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
@@ -11,7 +12,7 @@ COPY skill ./skill
 COPY index.html vite.config.js LICENSE ./
 RUN test -f data/portable.json && node tools/preflight.mjs && npm run build && npm prune --omit=dev --no-audit --no-fund
 
-FROM public.ecr.aws/docker/library/node:24-bookworm-slim
+FROM ${NODE_IMAGE}
 WORKDIR /app
 COPY --from=build /app ./
 RUN mkdir -p /state && chown node:node /state

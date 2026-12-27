@@ -220,6 +220,7 @@ function Switch({ label, v, set, locked }) {
   return (
     <button
       className="switchrow"
+      aria-label={label}
       role="switch"
       aria-checked={v}
       disabled={locked}
@@ -982,7 +983,7 @@ export default function LiquidGlass({ active, gate, paused }) {
     updateSaved(list);
     return true;
   }
-  const sceneUrl = (key) => href(key);
+
   const playScene = playing && !quiet;
 
   return (
@@ -1003,9 +1004,7 @@ export default function LiquidGlass({ active, gate, paused }) {
         >
           <a href="#lab">{t("调试台", "Playground")}</a>
           <a href="#lab/library">{t("参考库", "Library")}</a>
-          <a aria-current="page" href={sceneUrl(active)}>
-            {t("液态玻璃", "Liquid Glass")}
-          </a>
+          <h1 aria-current="page">{t("液态玻璃", "Liquid Glass")}</h1>
         </div>
         <div className="glassActions">
           <button
@@ -1032,7 +1031,9 @@ export default function LiquidGlass({ active, gate, paused }) {
       <div className="glassWorkspace" role="main">
         <section className="preview">
           <div className="glassTabs">
-            <h1>{t("液态玻璃", "Liquid Glass")}</h1>
+            <span className="sceneHeading">
+              {t("液态玻璃", "Liquid Glass")}
+            </span>
             <div
               className="sceneLinks"
               role="navigation"
@@ -1040,7 +1041,7 @@ export default function LiquidGlass({ active, gate, paused }) {
             >
               {scenes.map(([key, zh, eng, I]) => (
                 <a
-                  href={sceneUrl(key)}
+                  href={href(key)}
                   key={key}
                   aria-current={key === active ? "page" : undefined}
                 >

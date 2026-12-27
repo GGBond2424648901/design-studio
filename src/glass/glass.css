@@ -1012,7 +1012,7 @@
   color: var(--blue);
   margin-left: -10px;
   font:
-    600 10px/17px ui-monospace,
+    600 12px/17px ui-monospace,
     monospace;
 }
 .liquidStudio .glassModes,
@@ -1037,7 +1037,7 @@
   border: 1px solid var(--line);
   border-radius: 11px;
 }
-.liquidStudio .glassModes a {
+.liquidStudio .glassModes :is(a, h1) {
   font-size: 13px;
   font-weight: 550;
   padding: 0 17px;
@@ -1046,8 +1046,8 @@
   border-radius: 8px;
   white-space: nowrap;
 }
-.liquidStudio .glassModes a[aria-current],
-.liquidStudio .glassModes a:hover,
+.liquidStudio .glassModes :is(a, h1)[aria-current],
+.liquidStudio .glassModes :is(a, h1):hover,
 .liquidStudio .sceneLinks a:hover {
   color: var(--blue);
   background: var(--chosen);
@@ -1077,7 +1077,7 @@
   min-height: 40px;
   margin-bottom: 15px;
 }
-.liquidStudio .glassTabs h1 {
+.liquidStudio .glassTabs .sceneHeading {
   font-weight: 640;
   font-size: 21px;
   line-height: 1.25;
@@ -1210,7 +1210,7 @@
     padding: 0 8px;
     gap: 5px;
   }
-  .liquidStudio .glassTabs h1 {
+  .liquidStudio .glassTabs .sceneHeading {
     font-size: 18px;
   }
   .liquidStudio .thumbs button {
@@ -1235,10 +1235,10 @@
   .liquidStudio .glassActions button {
     padding: 8px;
   }
-  .liquidStudio .glassModes a {
+  .liquidStudio .glassModes :is(a, h1) {
     padding-inline: 10px;
   }
-  .liquidStudio .glassTabs h1 {
+  .liquidStudio .glassTabs .sceneHeading {
     display: none;
   }
   .liquidStudio .sceneLinks {
@@ -1298,7 +1298,7 @@
   .liquidStudio .glassModes {
     margin: auto;
   }
-  .liquidStudio .glassModes a {
+  .liquidStudio .glassModes :is(a, h1) {
     font-size: 12px;
     line-height: 27px;
     padding: 0 8px;
@@ -1350,7 +1350,7 @@
   }
 }
 @media (max-width: 410px) {
-  .liquidStudio .glassModes a {
+  .liquidStudio .glassModes :is(a, h1) {
     padding: 0 5px;
     letter-spacing: -0.02em;
   }
@@ -1378,4 +1378,37 @@
   .liquidStudio * {
     transition: none !important;
   }
+}
+body:has(.liquidStudio) .wordmark {
+  min-height: 36px;
+}
+.liquidStudio .glassWorkspace aside .title button,
+.liquidStudio .jump {
+  min-height: 32px;
+}
+.liquidStudio .what {
+  min-width: 36px;
+}
+.liquidStudio .stage .hub .focus .switchrow {
+  min-height: 36px;
+}
+@media (max-width: 410px) {
+  .liquidStudio .glassModes :is(a, h1) {
+    font-size: 11.5px;
+  }
+  .liquidStudio .thumbs {
+    gap: 6px;
+  }
+  .liquidStudio .below {
+    gap: 5px;
+    padding-inline: 1px;
+  }
+  .liquidStudio .what {
+    min-width: 32px;
+  }
+}
+
+.liquidStudio .glassModes h1 {
+  margin: 0;
+  letter-spacing: inherit;
 }

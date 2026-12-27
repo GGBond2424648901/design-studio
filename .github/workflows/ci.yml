@@ -22,5 +22,11 @@ jobs:
       - run: npm run pages
       - run: npm test
       - run: docker compose --env-file deploy/production.example config -q
-      - run: docker build -t design-studio:test .
+      - name: Build the server image
+        run: |
+          image=public.ecr.aws/docker/library/node:24-bookworm-slim
+          if ! docker pull "$image"; then
+            image=docker.io/library/node:24-bookworm-slim
+          fi
+          docker build --build-arg NODE_IMAGE="$image" -t design-studio:test .
       - run: docker run --rm --network none design-studio:test npm test
