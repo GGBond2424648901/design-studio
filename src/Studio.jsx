@@ -1,3 +1,4 @@
+import Spotlight from "./Spotlight";
 import Lab from "./Lab";
 import Theme from "./Theme";
 import { tx } from "./locale";
@@ -50,6 +51,7 @@ import {
 import "./six.css";
 import "./day.css";
 import "./seven.css";
+import "./studio10.css";
 import { DeskHost, openCode } from "./Workbench";
 const nav = ["发现", "作品库", "设计馆", "原作馆", "动效实验室", "灵感板"],
   tabs = [
@@ -284,16 +286,10 @@ function Empty({ msg, go }) {
 }
 function Header({ page, go, open, search, q }) {
   const navRef = useRef(null);
-  useEffect(() => {
+  React.useLayoutEffect(() => {
     const n = navRef.current;
-    const item = n?.querySelector(".current");
-    if (!item || n.scrollWidth <= n.clientWidth) return;
-    const bounds = item.getBoundingClientRect(),
-      view = n.getBoundingClientRect();
-    if (bounds.left < view.left + 12 || bounds.right > view.right - 12)
-      n.scrollLeft +=
-        bounds.left - view.left - (n.clientWidth - bounds.width) / 2;
-  }, [page]);
+    return window.DSMaterial.rail(n);
+  }, []);
   return (
     <header>
       <button className="wordmark" onClick={() => go(0)}>
@@ -306,9 +302,9 @@ function Header({ page, go, open, search, q }) {
           <path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z" />
           <path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z" />
         </svg>
-        Design Studio <b className="version6">9.3</b>
+        Design Studio <b className="version6">10.0</b>
       </button>
-      <nav ref={navRef}>
+      <nav data-ds="rail" ref={navRef}>
         {nav.map((n, i) =>
           window.studioConfig?.portable && [2, 3].includes(i) ? null : (
             <button
@@ -598,7 +594,6 @@ export default function Studio() {
         ? new URLSearchParams(location.search).get("q") || ""
         : "",
     ),
-    [draft, enter] = state(""),
     [detail, show] = state(urlId),
     [dialog, pop] = state(null),
     [notice, say] = state(""),
@@ -640,7 +635,6 @@ export default function Studio() {
     }
   };
   const search = () => {
-    enter(q);
     modal("search");
   };
   function view(w) {
@@ -913,7 +907,6 @@ export default function Studio() {
       location.pathname + (value ? "#origin=" + encodeURIComponent(value) : ""),
     );
   }
-  const results = items.filter((x) => match(x, draft));
   const lab = (p) => {
     if (section) {
       location.assign("/lab?preset=" + encodeURIComponent(p));
@@ -936,7 +929,7 @@ export default function Studio() {
       />
       {page === 0 && <Hero ctx={ctx} paused={ctx.paused} />}
       {page === 2 ? (
-        <Lab key={labKey} preset={preset} gate={requireLogin} paused={!!dialog||hidden}/>
+        <Lab onSearch={search} key={labKey} preset={preset} gate={requireLogin} paused={!!dialog||hidden}/>
       ) : (
         <main key={page === 5 && studio.startsWith("refs") ? 6 : page}>
           {page === 7 ? (
@@ -1243,7 +1236,7 @@ export default function Studio() {
             </>
           )}
           <footer>
-            <span>Design Studio　/　{tx("开源设计分享站")}　9.3</span>
+            <span>Design Studio　/　{tx("开源设计分享站")}　10.0</span>
             <a href="/community">{tx("社区")}</a>
             <a href="/skills">{tx("设计师 Skill")}</a>
             <a href="/policy">{tx("隐私与版权")}</a>
@@ -1283,42 +1276,7 @@ export default function Studio() {
       {dialog === "manifest" && (
         <OriginList {...{ close, selectOrigin, copy }} />
       )}
-      {dialog === "search" && (
-        <Modal name="搜索作品" close={close}>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (section) {
-                location.assign(
-                  "/library?q=" + encodeURIComponent(draft.trim()),
-                );
-                return;
-              }
-              go(1);
-              type(draft.trim());
-            }}
-          >
-            <input
-              autoFocus
-              value={draft}
-              onChange={(e) => enter(e.target.value)}
-              placeholder="按名称、领域、技术或作者搜索"
-            />
-            <button className="see" type="submit">
-              {tx("查看全部")} {results.length} 项结果 <ArrowRight size={17} />
-            </button>
-          </form>
-          <div className="results">
-            {results.slice(0, 8).map((v) => (
-              <button key={v.id} onClick={() => view(v)}>
-                {v.period ? <Film small w={v} /> : <img src={thumb(v)} />}
-                {v.title}
-                <small>{v.category}</small>
-              </button>
-            ))}
-          </div>
-        </Modal>
-      )}
+      {dialog === "search" && <Spotlight items={items} view={view} match={match} initial={q} title={w=>w.title} close={close} all={term=>{if(section)location.assign("/library?q="+encodeURIComponent(term));else{go(1);type(term)}}}/>}
       {dialog === "user" && member && (
         <Modal name="我的账户" close={close}>
           <div className="accountIdentity">

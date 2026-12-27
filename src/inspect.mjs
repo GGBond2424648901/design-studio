@@ -138,6 +138,8 @@ export function inspectPage(win = window) {
     if (
       e.matches("button,a,h1,h2,h3,label") &&
       e.clientWidth > 0 &&
+      // Visually hidden headings still contribute to the document outline.
+      !(e.matches("h1,h2,h3,label") && s.position === "absolute" && r.width <= 1 && r.height <= 1 && s.clipPath === "inset(50%)") &&
       e.scrollWidth > e.clientWidth + 2 &&
       ["hidden", "clip"].includes(s.overflowX) &&
       s.textOverflow !== "ellipsis"

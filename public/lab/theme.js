@@ -1,6 +1,8 @@
 // Synchronous first paint, shared by Studio and its same-origin tools.
 (()=>{
  const root=document.documentElement, storageKey="design-studio.theme";
+ if(parent!==window && new URLSearchParams(location.search).has("embedded"))root.classList.add("embedded10")
+ if(root.classList.contains("embedded10"))addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){e.preventDefault();parent.postMessage({type:"studio-search"},location.origin)}})
  let active,epoch=0;
  const read=()=>{try{return localStorage.getItem(storageKey)==="light"?"light":"dark"}catch{return "dark"}}
  function sync(theme){
@@ -21,9 +23,8 @@
  let desired=initial
  function toggle(evt){
    const box=evt?.currentTarget?.getBoundingClientRect?.();
-   const x=evt?.detail?evt.clientX:box?box.x+box.width/2:innerWidth/2,
-         y=evt?.detail?evt.clientY:box?box.y+box.height/2:innerHeight/2;
-   const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2;
+   const point=evt?.detail?evt:box?{detail:1,clientX:box.x+box.width/2,clientY:box.y+box.height/2}:null
+   const {x,y,radius}=(window.DSMaterial?.circle||function(p,b,w,h){const x=p?.clientX??w/2,y=p?.clientY??h/2;return {x,y,radius:Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+2}})(point,{left:0,top:0,width:innerWidth,height:innerHeight},innerWidth,innerHeight)
    const id=++epoch; desired=desired==="dark"?"light":"dark"
    active?.skipTransition?.()
    const apply=()=>{if(id!==epoch)return

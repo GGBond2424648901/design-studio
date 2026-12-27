@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import React, {
   useState as state,
   useEffect as effect,
@@ -716,7 +717,7 @@ function sample(id, p, settings, color, solid, publicOptions, t) {
     "\n*/\n"
   );
 }
-export default function LiquidGlass({ active, gate, paused }) {
+export default function LiquidGlass({ active, gate, paused, slot }) {
   const en = useEnglish(),
     t = useText();
   const [last] = state(() => {
@@ -992,48 +993,36 @@ export default function LiquidGlass({ active, gate, paused }) {
         "liquidStudio" + (wide ? " wide" : "") + (quiet ? " quiet" : "")
       }
     >
-      <div className="glassBar">
-        <strong>
-          <i />
-          Motion Playground <small>3.0</small>
-        </strong>
-        <div
-          role="navigation"
-          className="glassModes"
-          aria-label={t("动效工具", "Motion tools")}
-        >
-          <a href="#lab">{t("调试台", "Playground")}</a>
-          <a href="#lab/library">{t("参考库", "Library")}</a>
-          <h1 aria-current="page">{t("液态玻璃", "Liquid Glass")}</h1>
-        </div>
-        <div className="glassActions">
-          <button
-            onClick={() => {
-              updateSaved(getSaved());
-              show("save");
-            }}
-            title={t("保存或读取预设", "Save or load a preset")}
-            aria-label={t("我的预设", "My presets")}
-          >
-            <Bookmark size={16} />
-            <span>{t("我的预设", "My presets")}</span>
-          </button>
-          <button
-            className="primary"
-            onClick={() => show("json")}
-            aria-label={t("导出代码", "Export code")}
-          >
-            <Code2 size={17} />
-            <span>{t("导出代码", "Export code")}</span>
-          </button>
-        </div>
-      </div>
+      {slot &&
+        !wide &&
+        createPortal(
+          <div className="glassActions">
+            <button
+              onClick={() => {
+                updateSaved(getSaved());
+                show("save");
+              }}
+              title={t("保存或读取预设", "Save or load a preset")}
+              aria-label={t("我的预设", "My presets")}
+            >
+              <Bookmark size={16} />
+              <span>{t("我的预设", "My presets")}</span>
+            </button>
+            <button
+              className="primary"
+              onClick={() => show("json")}
+              aria-label={t("导出代码", "Export code")}
+            >
+              <Code2 size={17} />
+              <span>{t("导出代码", "Export code")}</span>
+            </button>
+          </div>,
+          slot,
+        )}
       <div className="glassWorkspace" role="main">
         <section className="preview">
           <div className="glassTabs">
-            <span className="sceneHeading">
-              {t("液态玻璃", "Liquid Glass")}
-            </span>
+            <h1 className="sceneHeading">{t("液态玻璃", "Liquid Glass")}</h1>
             <div
               className="sceneLinks"
               role="navigation"

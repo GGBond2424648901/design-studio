@@ -13,7 +13,7 @@ import { useVisible, useReduced } from "./Motion";
 export function Btn({ name, icon: Icon, active, onClick, children, ...props }) {
   return (
     <button
-      title={tx(name)}
+      data-ds={Icon===Bookmark?"save":"float"} title={tx(name)}
       aria-label={tx(name)}
       className={"icon " + (active ? "active" : "")}
       onClick={onClick}
@@ -108,10 +108,10 @@ export default function Hero({ ctx, paused, studioHref="/workshop#workshop/propo
           <p>{tx(note)}</p>
         </div>
         <div className="row">
-          <button className="primary" onClick={() => ctx.view(w)}>
+          <button className="primary" data-ds="shine" onClick={() => ctx.view(w)}>
             {tx("沉浸体验")} <ArrowUpRight size={22} />
           </button>
-          <a className="proposeLink93" href={studioHref}>{en?"Compare concepts":"对比设计方案"} <ArrowRight size={16}/></a>
+          <a className="proposeLink93" data-ds="float" href={studioHref}>{en?"Compare concepts":"对比设计方案"} <ArrowRight size={16}/></a>
           <Btn
             icon={Bookmark}
             name={active ? "取消收藏" : "收藏推荐"}

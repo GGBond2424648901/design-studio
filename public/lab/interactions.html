@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design Studio · Motion Playground 4.0</title>
+    <script src="theme.js"></script>
+    <script src="material.js"></script>
+    <link rel="stylesheet" href="interactions.css" />
+    <script defer src="interactions.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html">← Motion Playground 4.0</a
+      ><button data-standalone-toggle data-mode-switch>◐</button
+      ><button id="save"></button>
+    </header>
+    <main>
+      <nav>
+        <h2 id="group"></h2>
+        <div id="menu"></div>
+      </nav>
+      <section>
+        <div class="heading">
+          <h1></h1>
+          <button id="replay">↻</button>
+        </div>
+        <div id="art"><div id="mount"></div></div>
+        <p id="hint"></p>
+        <div class="source">
+          <div class="heading"><b>HTML</b><button class="copy"></button></div>
+          <pre tabindex="0"></pre>
+        </div>
+        <p class="credit">
+          © 2026 Design Studio · MIT　<a
+            href="https://github.com/GGBond2424648901/design-studio/tree/main/public/lab"
+            target="_blank"
+            rel="noopener"
+            >GitHub ↗</a
+          >
+        </p>
+      </section>
+      <aside>
+        <div class="heading">
+          <h2 id="params"></h2>
+          <button id="reset"></button>
+        </div>
+        <div id="sliders"></div>
+        <label class="check"
+          ><input id="quiet" type="checkbox" /><span></span
+        ></label>
+        <button id="load"></button><button id="download"></button>
+      </aside>
+    </main>
+    <output role="status" id="toast"></output>
+  </body>
+</html>

@@ -11,19 +11,19 @@ export default function Skills({ ctx }) {
           [
             "design-studio",
             l("全领域设计师", "Design Studio"),
-            "9.3",
+            "10.0",
             l(
-              "比较三套提案与情绪板，匹配七站参考，生成项目 DESIGN.md。自动评审并记录复测结果。",
-              "Compare three directions, match seven sources, export DESIGN.md and audit the result.",
+              "比较提案与情绪板，生成 DESIGN.md，检查玻璃材质、交互层级和导航稳定性。",
+              "Compare directions, export DESIGN.md and review surface hierarchy and navigation stability.",
             ),
           ],
           [
             "ui-motion-designer",
             l("UI 动效设计师", "UI Motion Designer"),
-            "3.0",
+            "4.0",
             l(
-              "调试过渡与弹簧曲线，在站内实验室测试液态玻璃和触控反馈。",
-              "Tune transitions and springs. Try Liquid Glass and touch feedback in the Motion Lab.",
+              "试调官网交互、弹簧曲线和液态玻璃。保存参数，导出可运行的示例。",
+              "Tune site interactions, springs and Liquid Glass. Save presets and export working examples.",
             ),
           ],
         ].map(([slug, name, v, desc]) => (
@@ -45,7 +45,7 @@ export default function Skills({ ctx }) {
                 <Download size={16} />
                 {l("下载 ZIP", "Download ZIP")}
               </a>
-              {slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
+              <a href="#lab/interactions/nav">{l("官网交互","Site UI")} ↗</a>{slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
               <a href={repo + "/tree/main/skill/" + slug}>
                 <Code2 size={16} />
                 {l("查看源码", "Source")}

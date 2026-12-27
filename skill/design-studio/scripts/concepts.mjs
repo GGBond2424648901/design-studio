@@ -529,6 +529,21 @@ export function glassSceneFor(d) {
   if (/暂停|游戏|森林|hud|game|forest|pause menu/i.test(input)) return "forest";
   return "center";
 }
+export function siteEffectFor(d) {
+  const brief = d.brief || "";
+  return [
+    [/导航|页签|navbar|navigation|tab bar/i, "nav"],
+    [/日夜|主题切换|theme switch/i, "theme"],
+    [/搜索|search/i, "search"],
+    [/收藏|bookmark/i, "save"],
+    [/筛选|filter/i, "filter"],
+    [/悬浮|toolbar/i, "float"],
+    [/主按钮|cta\b/i, "shine"],
+  ]
+    .filter(([pattern]) => pattern.test(brief))
+    .map(([, id]) => id)
+    .slice(0, 2);
+}
 export function designFile(
   d,
   p,
@@ -590,6 +605,23 @@ export function designFile(
       "Use a still final state for reduced motion. Keep keyboard exit, focus, loading, empty, error and retry states.",
     ),
     "",
+    ...siteEffectFor(d).map(
+      (id) =>
+        l("交互基准", "Motion reference") +
+        " · [Design Studio / " +
+        id +
+        "](https://ggbond2424648901.github.io/design-studio/#lab/interactions/" +
+        id +
+        ") · MIT",
+    ),
+    ...(siteEffectFor(d).includes("nav")
+      ? [
+          l(
+            "切换标签时只移动选中背景。固定滚动条占位，核对滚动、键盘与中英文切换前后的导航位置。",
+            "Move only the selected background. Reserve the scrollbar gutter and verify stable geometry after scrolling, keyboard use and localization.",
+          ),
+        ]
+      : []),
     "## " + l("借鉴范围与出处", "Reference scope and credits"),
   ];
   const lab = glassSceneFor(d);

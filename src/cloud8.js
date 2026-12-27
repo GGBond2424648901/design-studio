@@ -11,7 +11,7 @@ export const oauthReturn=providerError?(providerError==='access_denied'?'cancell
 export function consumeReturnRoute(){
  let route=''
  try{route=sessionStorage.getItem('ds-return')||'';sessionStorage.removeItem('ds-return')}catch{}
- return /^#(work\/[\w-]+|home|saved|skills|collection|lab(?:\/(?:library|glass(?:\/(?:center|color|merge|forest))?))?|workshop(?:\/(?:proposals|themes|ux|review|lessons|history|tools))?|account|admin)$/.test(route)?route:'#home'
+ return /^#(work\/[\w-]+|home|saved|skills|collection|lab(?:\/(?:library|interactions(?:\/[a-z]+)?|glass(?:\/(?:center|color|merge|forest))?))?|workshop(?:\/(?:proposals|themes|ux|review|lessons|history|tools))?|account|admin)$/.test(route)?route:'#home'
 }
 export const db=url&&key?createClient(url,key,{auth:{flowType:"pkce",storageKey:'ds8-auth',detectSessionInUrl:true}}):null
 export const mainUrl=new URL('./',location.href).href
