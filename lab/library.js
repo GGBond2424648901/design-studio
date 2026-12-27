@@ -156,7 +156,7 @@ function detail(e,keep=false){
  $('position').oninput=()=>{detailState.paused=true;detailState.t=$('position').value/1000;renderDetail();transport()}
  $('previous').onclick=()=>cycle(-1);$('next').onclick=()=>cycle(1)
  $('offline').onclick=async()=>{if(await hasStudioAccess())downloadCase(e)}
- $('tune').onclick=()=>{dialog.close();location.hash='studio';mode(false);choose(e.preset,1);$('list').children[e.preset].scrollIntoView({block:'nearest',inline:'nearest'})}
+ $('tune').onclick=()=>{dialog.close();if(parent!==window)parent.postMessage({type:'studio-mode',mode:'studio'},location.origin);else location.hash='studio';mode(false);choose(e.preset,1);$('list').children[e.preset].scrollIntoView({block:'nearest',inline:'nearest'})}
  dialog.scrollTop=0
  renderDetail();transport()
 }
@@ -185,6 +185,7 @@ function mode(browse){
 $('origin').onchange=$('kind').onchange=$('query').oninput=()=>listCases()
 $('studio').onclick=()=>location.hash='studio'
 $('library').onclick=()=>location.hash='library'
+window.showStudioMode=name=>{if((name==='library')!==browsing()){mode(name==='library');window.scrollTo(0,0)}}
 window.onhashchange=()=>mode(location.hash==='#library')
 mode(location.hash==='#library')
 $('glass').onclick=()=>{if(parent!==window)parent.postMessage({type:'studio-glass'},location.origin);else location.assign('../lab#lab/glass/center')}
