@@ -82,6 +82,12 @@ function visit(dir) {
   }
 }
 visit(".");
+const glass = JSON.parse(read("src/glass/files.json"));
+assert(glass.length === new Set(glass).size && glass.includes("render/worker.ts"));
+for (const file of glass) assert(files.includes("src/glass/liquidui/"+file),file);
+for (const name of ["pier","summit","cove","stars"]) assert(files.includes("public/art/glass-"+name+".webp"));
+assert(read("src/glass/liquidui/LICENSE").includes("Leo66Gao") && read("src/glass/SPEC-LICENSE").includes("Duoasa"));
+assert(files.includes("src/glass/Forest.jsx") && files.filter(f=>f.startsWith("src/glass/")).every(f=>!/(?:data:video|base64,\w{300}|forest\.mp4|lantern\.jpg)/i.test(read(f))));
 for(const icon of ["favicon.svg","favicon-32.png","apple-touch-icon.png"]){
   assert(files.includes("public/"+icon)&&read("index.html").includes('href="/'+icon+'"'),"Missing site icon "+icon);
 }

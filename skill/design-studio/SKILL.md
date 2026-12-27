@@ -5,6 +5,8 @@ description: 全领域设计师。支持三套差异化提案、情绪板对比�
 
 # Design Studio 全领域设计师 9.3
 
+在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。网页预设保存在当前浏览器，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。
+
 涉及全新页面、改版或方案对比时，先读[三套提案和项目规范](references/proposals93.md)。用 node scripts/propose.mjs 结合真实简报对比三套结构，说明推荐依据与代价，选定后生成项目 DESIGN.md。用户要求先看方案时先展示再等待。已授权直接实施时自行选择，复测并说明选择。
 
 新设计先按[方法选择与自动评审](references/review92.md)匹配任务，使用 node scripts/plan.mjs 选择方法和 UX 检查项。改版先记录现状，再用 scripts/audit.mjs 对同一页面复测，区分实际发现、启发式提示与人工结论。使用已有项目经验时只读用户指定的导出，复测后再沿用。核对上游版本用 node scripts/upstream.mjs，检测不自动应用变更。

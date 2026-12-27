@@ -13,6 +13,7 @@ export default defineConfig(({mode})=>({
         const notice=name+'/NOTICE'
         return name+'\n'+(fs.existsSync('node_modules/'+notice)?read(notice)+'\n':'')+read(name+'/LICENSE')
       })
+      for(const file of ['liquidui/CREDITS.md','liquidui/LICENSE','SPEC-LICENSE'])notices.push(file+'\n'+fs.readFileSync('src/glass/'+file,'utf8'))
       notices.push(read('vite/LICENSE.md').split('# Licenses of bundled dependencies')[0])
       this.emitFile({type:'asset',fileName:'third-party.txt',source:notices.join('\n\n')})
     }

@@ -1,9 +1,11 @@
 ---
 name: ui-motion-designer
-description: 检索 UI 设计参考库和本地组件源码，设计、实现、调试和审查 Web 与 React 产品的交互动效。用于按钮反馈、布局与路由转场、弹簧手势、流式 AI 状态、数据过渡、滚动叙事、减少动态效果，或打开 Motion Playground 调参。纯静态布局和视频剪辑交给相应专长。
+description: 检索 UI 设计参考库和本地组件源码，设计、实现、调试和审查 Web 与 React 产品的交互动效。用于按钮反馈、布局与路由转场、弹簧手势、流式 AI 状态、数据过渡、滚动叙事、减少动态效果，或打开 Motion Playground 调参。支持液态玻璃实验、动态取色与水滴融合。纯静态布局和视频剪辑交给相应专长。
 ---
 
 # UI 动效设计师 3.0
+
+在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。网页预设保存在当前浏览器，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。
 
 设计和评审先按[设计复核指南](references/field-guide.md)选择证据。运行 node scripts/guides.mjs 检索八项上游资料。涉及主题、跨框架动效和减少动态效果时验证首帧、连续操作和降级路径。
 

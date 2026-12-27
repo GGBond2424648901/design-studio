@@ -516,6 +516,19 @@ export function generate(d, k, pool, en = false) {
     };
   });
 }
+export function glassSceneFor(d) {
+  const input = content(d);
+  if (
+    !/液态玻璃|玻璃拟态|毛玻璃|液体融合|液态融合|液态取色|liquid[ -]?(glass|ui)|glassmorphism|frosted glass/i.test(
+      input,
+    )
+  )
+    return "";
+  if (/取色|调色|picker|color wheel/i.test(input)) return "color";
+  if (/融合|水滴|粘连|黏附|merge|fusion|droplet/i.test(input)) return "merge";
+  if (/暂停|游戏|森林|hud|game|forest|pause menu/i.test(input)) return "forest";
+  return "center";
+}
 export function designFile(
   d,
   p,
@@ -579,6 +592,19 @@ export function designFile(
     "",
     "## " + l("借鉴范围与出处", "Reference scope and credits"),
   ];
+  const lab = glassSceneFor(d);
+  if (lab)
+    lines.push(
+      "- " +
+        l(
+          "液态玻璃仅用于可操作的悬浮层。对照实色模式检查可读性与低动态。",
+          "Keep glass on floating controls. Compare against solid and reduced motion modes.",
+        ) +
+        " https://ggbond2424648901.github.io/design-studio/#lab/glass/" +
+        lab,
+      "- Leo66Gao · LiquidUI · https://liquidui.pages.dev/ · https://github.com/Leo66Gao/Liquid-Glass/tree/01f29ff73e0e64cae9b8481ed23d9cc4cb596c75 · MIT · https://github.com/Leo66Gao/Liquid-Glass/blob/01f29ff73e0e64cae9b8481ed23d9cc4cb596c75/LICENSE",
+      "- Duoasa · https://github.com/Duoasa/Liquid-Glass-Design-Spec · https://github.com/Duoasa/Liquid-Glass-Design-Spec/blob/2b92f4880854629a93676e04a8db5723ddf96aee/tokens.json · MIT · https://github.com/Duoasa/Liquid-Glass-Design-Spec/blob/2b92f4880854629a93676e04a8db5723ddf96aee/LICENSE",
+    );
   const m = motionFor(d, p.id);
   lines.push(
     "- " +

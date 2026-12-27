@@ -71,3 +71,9 @@ npm start
 打开「设计工坊 → 方案对比」，输入受众、任务和主行动，比较编辑叙事、沉浸场景、任务操作。每套可固定四条出处，采用时保留历史。可先预览 DESIGN.md，登录后复制或下载。Skill 支持离线执行 `node scripts/propose.mjs --help`。
 
 七站共 4,756 条去重参考链接，按项目类型、双语关键词和方案匹配。十个动效项目固定到具体提交，仅作选型参考。本次没有把这些索引计入作品总数，也没有打包第三方动效库、付费提示或原站设计文件。来源和限制见方案卡片与项目规范。
+
+## 液态玻璃
+
+在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。网页预设保存在当前浏览器，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。
+
+森林背景由 Canvas 实时绘制。光学渲染用按需加载的 WebGL2 Worker，缺少硬件支持时自动切换至 CSS。许可见「来源与许可」及 src/glass/liquidui/CREDITS.md。

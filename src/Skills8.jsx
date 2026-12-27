@@ -22,8 +22,8 @@ export default function Skills({ ctx }) {
             l("UI 动效设计师", "UI Motion Designer"),
             "3.0",
             l(
-              "调试过渡与弹簧曲线，检查动态反馈。内含独立动效实验室。",
-              "Tune transitions and springs and check interaction feedback in the standalone motion lab.",
+              "调试过渡与弹簧曲线，在站内实验室测试液态玻璃和触控反馈。",
+              "Tune transitions and springs. Try Liquid Glass and touch feedback in the Motion Lab.",
             ),
           ],
         ].map(([slug, name, v, desc]) => (
@@ -45,6 +45,7 @@ export default function Skills({ ctx }) {
                 <Download size={16} />
                 {l("下载 ZIP", "Download ZIP")}
               </a>
+              {slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
               <a href={repo + "/tree/main/skill/" + slug}>
                 <Code2 size={16} />
                 {l("查看源码", "Source")}

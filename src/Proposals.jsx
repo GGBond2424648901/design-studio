@@ -15,6 +15,7 @@ import {
 import {
   motion,
   motionFor,
+  glassSceneFor,
   channels,
   rights,
   generate,
@@ -578,6 +579,18 @@ export default function Proposals({ a, Preview }) {
               <Check size={15} />
               {l("采用并存档", "Apply & save")}
             </button>
+            {glassSceneFor(draft) && (
+              <a
+                href={
+                  (a.online ? "" : "/lab") +
+                  "#lab/glass/" +
+                  glassSceneFor(draft)
+                }
+              >
+                {l("调试液态玻璃", "Try Liquid Glass")}{" "}
+                <ArrowUpRight size={14} />
+              </a>
+            )}
             <a href="#workshop/review">
               {l("进入评审", "Review")} <ArrowUpRight size={14} />
             </a>

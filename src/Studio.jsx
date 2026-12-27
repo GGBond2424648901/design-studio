@@ -1,3 +1,4 @@
+import Lab from "./Lab";
 import Theme from "./Theme";
 import { tx } from "./locale";
 
@@ -732,6 +733,7 @@ export default function Studio() {
     const sync = () => {
       show(urlId());
       const viewKey = new URLSearchParams(location.hash.slice(1)).get("studio");
+      if (location.hash.startsWith("#lab/")) setPage(2);
       if (viewKey) {
         setStudio(viewKey);
         setPage(5);
@@ -934,12 +936,7 @@ export default function Studio() {
       />
       {page === 0 && <Hero ctx={ctx} paused={ctx.paused} />}
       {page === 2 ? (
-        <iframe
-          key={labKey}
-          className="lab"
-          src={"/lab/index.html" + (preset != null ? "?preset=" + preset : "")}
-          title="Motion Playground 3.0"
-        />
+        <Lab key={labKey} preset={preset} gate={requireLogin} paused={!!dialog||hidden}/>
       ) : (
         <main key={page === 5 && studio.startsWith("refs") ? 6 : page}>
           {page === 7 ? (

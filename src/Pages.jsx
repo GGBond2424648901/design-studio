@@ -1,6 +1,7 @@
 import React,{useState,useEffect,useMemo,useRef} from "react"
 import {LayoutGrid,ArrowUpRight,Bookmark,Search,X,ChevronDown,UserRound,ShieldCheck,SlidersHorizontal,ArrowRight,ArrowUp,Play,Pause} from "lucide-react"
 import Theme from "./Theme"
+import Lab from "./Lab"
 import Hero,{Btn} from "./Hero"
 import {useReduced,usePageHidden,useVisible} from "./Motion"
 import {useEnglish,Language,tx} from "./locale"
@@ -115,7 +116,7 @@ export default function Pages(){
  {cloud.admin&&<a href="#admin" aria-label={l('发布管理','Publishing')}><ShieldCheck size={18}/></a>}
  {cloud.user?<a className="join8" href="#account" aria-label={l('用户中心','Account')}><UserRound size={16}/>{(cloud.profile.display_name||cloud.user.email||'User').split('@')[0].slice(0,10)}</a>:<button className="join8" onClick={ctx.login}><UserRound size={16}/>{l('登录','Sign in')}</button>}</div></header>
  {home&&collection.length>0&&<Hero studioHref="#workshop/proposals" ctx={ctx} paused={ctx.paused}/>}
- {page==='lab'?<iframe className="lab" title="Motion Playground 3.0" src="./lab/index.html"/>:<main tabIndex={-1} className="pagesMain">
+ {page==='lab'?<Lab online gate={gate} paused={guest||hidden}/>:<main tabIndex={-1} className="pagesMain">
  {page==="workshop"?<><React.Suspense fallback={<p>Design Studio…</p>}><Workshop offline client={db} gate={gate} ctx={ctx} items={collection}/></React.Suspense></>:page==="skills"?<Skills ctx={ctx}/>:page==='account'||page==='reset'?<Member ctx={ctx}/>:page==='admin'?<Admin ctx={ctx}/>:<>
  <div className="pageTitle">{!home&&<h1 className="sr92">{saved?tx("我的收藏"):tx("作品库")}</h1>}<h2>{saved?tx("我的收藏"):home?tx("精选作品"):tx("作品库")} <small key={results.length} className="count93">{results.length.toLocaleString('en-US')}</small></h2>
  <div className="actions8"><label className="query8"><Search size={16}/><input type="search" autoComplete="off" aria-keyshortcuts="Control+k Meta+k" aria-label={tx("搜索作品")} value={keyword} onChange={e=>Q(e.target.value)} ref={search} placeholder={tx("搜索作品")} title={l("按名称、作者或来源搜索","Search work, creator or site")}/></label>
