@@ -48,3 +48,8 @@ docker run --rm --network none design-studio:6 npm test
 ## 9.1 工坊同步
 
 新项目执行 deploy/cloud/studio.sql 一次。已有 9.0 数据库仅执行文件中 Workshop 9.1 注释开始的新增部分。登录后使用 studio_workspaces，更新时校验 revision，RLS 只允许操作本人数据。静态站仅配置 Supabase 项目 URL 和可发布密钥。独立 Node 服务继续沿用本地账户，不能把本地账户 ID 当作云端身份。部署后用两台设备检查同步、断网重试、同时编辑及退出，再验证隐私页和导出。
+
+
+## 动效预设同步
+
+首次部署先执行 deploy/cloud/studio.sql。新部署和从旧版升级都需要另外执行一次 deploy/cloud/presets.sql。保留已启用的行级安全策略。前端只需要原有的 Supabase URL 和公开密钥。云端预设按账号隔离，版本冲突时保留副本。离线修改保存在浏览器待同步队列，重新联网或进入用户中心点击立即同步即可重试。独立本地版与公开站的浏览器存储分开，可从本地动效实验室导出 JSON 后在官网用户中心导入。

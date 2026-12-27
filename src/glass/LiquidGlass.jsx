@@ -717,11 +717,31 @@ function sample(id, p, settings, color, solid, publicOptions, t) {
     "\n*/\n"
   );
 }
-export default function LiquidGlass({ active, gate, paused, slot }) {
+export default function LiquidGlass({
+  active,
+  gate,
+  paused,
+  slot,
+  shelf,
+  opening,
+}) {
+  const account = shelf?.store,
+    draftKey = shelf?.owner ? tempKey + "." + shelf.owner : tempKey;
   const en = useEnglish(),
     t = useText();
   const [last] = state(() => {
-    const d = read("sessionStorage", tempKey, null);
+    const handoff = read("sessionStorage", "ds-lab-return", null);
+    if (
+      !opening &&
+      handoff?.route === location.hash &&
+      handoff.expires > Date.now() &&
+      validate(handoff.draft)
+    )
+      return handoff.draft;
+    const d =
+      opening?.kind === "glass"
+        ? opening.payload
+        : read("sessionStorage", draftKey, null);
     return validate(d) ? d : null;
   });
   const [p, setP] = state(last?.p || preset),
@@ -734,7 +754,12 @@ export default function LiquidGlass({ active, gate, paused, slot }) {
     [dialog, show] = state(""),
     [toast, notify] = state(""),
     [wide, expand] = state(false),
-    [saved, updateSaved] = state(getSaved);
+    [deviceSaved, updateSaved] = state(getSaved);
+  const saved = account
+    ? shelf.items
+        .filter((r) => r.kind === "glass")
+        .map((r) => ({ ...r.payload, id: r.id, name: r.title }))
+    : deviceSaved;
   const sysQuiet = usePreference("reduced-motion"),
     sysSolid = usePreference("reduced-transparency");
   const quiet = p.reduced || sysQuiet,
@@ -777,7 +802,10 @@ export default function LiquidGlass({ active, gate, paused, slot }) {
     scene: active,
   };
   effect(() => {
-    store("sessionStorage", tempKey, snapshot);
+    try {
+      sessionStorage.removeItem("ds-lab-return");
+    } catch {}
+    store("sessionStorage", draftKey, snapshot);
   }, [active, p, color, settings]);
   const signature = [p.bend, p.frost, p.shine, p.veil, solid, quiet].join("-");
   React.useInsertionEffect(() => {
@@ -1382,10 +1410,15 @@ export default function LiquidGlass({ active, gate, paused, slot }) {
         ) : dialog === "save" ? (
           <>
             <p>
-              {t(
-                "本浏览器最多保存 30 份。自选图片不会保存。",
-                "Up to 30 presets in this browser. Uploaded images stay private and are not saved.",
-              )}
+              {account
+                ? t(
+                    "账号同步场景与参数，自选图片不会上传。",
+                    "Scene and settings sync to your account. Custom images stay on this device.",
+                  )
+                : t(
+                    "本浏览器最多保存 30 份。自选图片不会保存。",
+                    "Up to 30 presets in this browser. Uploaded images stay private and are not saved.",
+                  )}
             </p>
             <form
               onSubmit={(e) => {
@@ -1397,16 +1430,27 @@ export default function LiquidGlass({ active, gate, paused, slot }) {
                     title,
                 };
                 if (
-                  write(
-                    [item, ...saved.filter((x) => x.name !== item.name)].slice(
-                      0,
-                      30,
-                    ),
-                  )
+                  account
+                    ? account.add({
+                        kind: "glass",
+                        title: item.name,
+                        payload: item,
+                      })
+                    : write(
+                        [
+                          item,
+                          ...saved.filter((x) => x.name !== item.name),
+                        ].slice(0, 30),
+                      )
                 ) {
                   close();
-                  say(t("预设已保存", "Preset saved"));
-                }
+                  say(
+                    account
+                      ? t("已保存，等待同步", "Saved · sync queued")
+                      : t("预设已保存", "Preset saved"),
+                  );
+                } else if (account)
+                  say(t("保存失败，请检查本机存储", "Unable to store preset"));
               }}
             >
               <input
@@ -1435,7 +1479,19 @@ export default function LiquidGlass({ active, gate, paused, slot }) {
                 <IconBtn
                   label={t("删除预设", "Delete preset") + " " + item.name}
                   as={Trash2}
-                  onClick={() => write(saved.filter((x, j) => j !== i))}
+                  onClick={() => {
+                    if (!account) return write(saved.filter((x, j) => j !== i));
+                    if (
+                      confirm(
+                        t(
+                          "从所有同步设备删除此预设？",
+                          "Delete this preset on all devices?",
+                        ),
+                      ) &&
+                      !account.change(item.id, null, true)
+                    )
+                      say(t("保存失败", "Save failed"));
+                  }}
                 />
               </div>
             ))}

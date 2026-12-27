@@ -1310,6 +1310,7 @@ export default function Studio() {
               ["作品库", items.length, () => go(1)],
 
               ["我的收藏", likes.length, () => go(4)],
+              ["我的预设", "", () => location.assign("/lab#lab/presets")],
               ["灵感板", boards.length, () => go(3)],
               ...(repos.length
                 ? [["源码档案", repos.length, () => modal("repos")]]

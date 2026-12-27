@@ -1,3 +1,4 @@
+import "./verify-presets.mjs";
 import "./verify-proposals.mjs";
 import "./verify-advisor.mjs";
 import assert from "node:assert/strict";

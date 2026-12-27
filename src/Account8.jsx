@@ -1,3 +1,4 @@
+import {PresetCenter} from "./PresetCenter"
 import React,{useEffect,useState,useRef} from "react"
 import {X,ArrowUpRight,UserRound,Download,ArrowDown,Bookmark,History,ShieldCheck,LogOut} from 'lucide-react'
 import {db,check,mainUrl,saveBlob,repo,rememberReturnRoute} from "./cloud8"
@@ -41,7 +42,7 @@ export function SignIn({ctx,close}){
 export function Member({ctx}){
  const {cloud:c,l,collection}=ctx
  const [tab,T]=useState('view')
- if(!c.user)return <div className="panel8"><h1>{l("用户中心","Account")}</h1><button className="solid8" onClick={ctx.login}>{l("登录","Sign in")}</button></div>
+ if(!c.user)return <><div className="panel8"><h1>{l("用户中心","Account")}</h1><button className="solid8" onClick={ctx.login}>{l("登录","Sign in")}</button></div><PresetCenter key="guest" shelf={ctx.shelf}/></>
  const name=c.profile.display_name||c.user.user_metadata?.full_name||c.user.email?.split('@')[0]||'Studio'
  return <div className="member8">
  <form className="panel8" key={c.user.id+c.profile.updated_at} onSubmit={e=>{e.preventDefault();let data=new FormData(e.target);c.edit({display_name:data.get('name').trim(),bio:data.get('bio').trim()}).catch(c.error)}}>
@@ -52,9 +53,9 @@ export function Member({ctx}){
  <button className="solid8">{l("保存资料","Save profile")}</button>
  <a href="#saved"><Bookmark size={16}/>{l("我的收藏","Saved")} · {c.likes.length}</a>
  {c.admin&&<a href="#admin"><ShieldCheck size={17}/>{l('发布管理','Publishing')}</a>}
- <button type="button" onClick={async()=>{try{const row=check(await db.from("studio_workspaces").select("payload,revision,updated_at").eq("user_id",c.user.id).maybeSingle());saveBlob("studio.json",JSON.stringify({profile:c.profile,bookmarks:c.saved,history:c.history,workspace:row},null,2))}catch(e){c.error(e)}}}><Download size={16}/>{l("导出我的数据","Export my data")}</button>
+ <button type="button" onClick={async()=>{try{const row=check(await db.from("studio_workspaces").select("payload,revision,updated_at").eq("user_id",c.user.id).maybeSingle());saveBlob("studio.json",JSON.stringify({profile:c.profile,bookmarks:c.saved,presets:ctx.shelf.items,history:c.history,workspace:row},null,2))}catch(e){c.error(e)}}}><Download size={16}/>{l("导出我的数据","Export my data")}</button>
  <a href="#workshop/history">{l("工坊与设计历史","Workshop & design history")} ↗</a><button type="button" onClick={async()=>{try{check(await db.auth.signOut({scope:'local'}));location.hash='home'}catch(e){c.error(e)}}}><LogOut size={16}/>{l("退出登录","Sign out")}</button></form>
- <div><div className="tabs8">{['view','download'].map(k=><button key={k} aria-pressed={tab===k} onClick={()=>T(k)}>{k==='view'?l("最近浏览","Recent views"):l("下载与源码","Code & downloads")}</button>)}</div>
+ <div className="memberActivity"><PresetCenter key={c.user.id} shelf={ctx.shelf}/><div className="tabs8">{['view','download'].map(k=><button key={k} aria-pressed={tab===k} onClick={()=>T(k)}>{k==='view'?l("最近浏览","Recent views"):l("下载与源码","Code & downloads")}</button>)}</div>
  {!c.history.some(x=>x.kind===tab)&&<p className="empty8">{l("暂无记录","No recent activity")}</p>}
  {c.history.filter(x=>x.kind===tab).map(x=>{let w=collection.find(r=>r.id===x.work_id);return w?<button className="line8" key={x.work_id} onClick={()=>ctx.view(w)}><span>{w.title}</span><time>{new Date(x.last_at).toLocaleDateString()}</time><ArrowUpRight size={17}/></button>:null})}</div>
  </div>

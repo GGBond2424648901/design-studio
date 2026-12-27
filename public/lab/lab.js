@@ -174,8 +174,9 @@ for(const b of document.querySelectorAll('.copy'))b.onclick=async()=>{
  }
  notify((css?'CSS':'JavaScript')+' 已复制')
 }
-let data=[]
+let account=null,data=[]
 try{data=JSON.parse(localStorage.getItem('mp-v1')||'[]')}catch{}
+if(!Array.isArray(data))data=[]
 function store(next){
  try{localStorage.setItem('mp-v1',JSON.stringify(next));data=next;return true}
  catch{dialog.close();notify('浏览器未允许本地保存');return false}
@@ -189,28 +190,41 @@ $('close').onclick=()=>dialog.close()
 $('save').onclick=()=>{
  const box=openBox('保存预设')
  box.innerHTML='<form><input required maxlength="40" aria-label="预设名称"><button class="primary">保存到我的收藏</button></form>'
+ if(account)box.querySelector('button').textContent=document.documentElement.lang==='en'?'Save to account':'保存到账号'
  const input=box.querySelector('input');input.value=names[i]+' · '+styles[s];input.select()
  box.firstChild.onsubmit=e=>{
   e.preventDefault()
-  if(store([{name:input.value.trim()||names[i],i,s,p:{...p}},...data])){dialog.close();notify('已保存到我的收藏')}
+  const title=input.value.trim()||names[i]
+  if(account){
+   const ok=account.add({kind:'studio',title,payload:window.studioDraft()})
+   if(ok)dialog.close()
+   notify(document.documentElement.lang==='en'?(ok?'Saved · sync queued':'Save failed'):(ok?'已保存，等待同步':'保存失败，请检查本机存储'))
+   return
+  }
+  if(store([{name:title,...window.studioDraft(),p:{...p}},...data])){dialog.close();notify('已保存到我的收藏')}
  }
 }
 $('saved').onclick=()=>{
  const box=openBox('我的收藏')
- if(!data.length)box.innerHTML='<p>暂无收藏。调整参数后，点击「保存预设」。</p>'
- data.forEach((v,n)=>{
+ const list=account?account.items.filter(x=>x.kind==='studio').map(x=>({...x.payload,id:x.id,name:x.title})):data
+ if(!list.length)box.innerHTML='<p>暂无收藏。调整参数后，点击「保存预设」。</p>'
+ list.forEach((v,n)=>{
   const item=document.createElement('div');item.className='item'
   item.innerHTML='<button></button><button title="删除收藏">'+icons.Trash2+'</button>'
   item.firstChild.textContent=v.name
-  item.firstChild.onclick=()=>{choose(v.i,v.s,{...v.p});dialog.close()}
-  item.lastChild.onclick=()=>{if(store(data.filter((_,j)=>j!==n)))$('saved').click()}
+  item.firstChild.onclick=()=>{restoreDraft(v);dialog.close()}
+  item.lastChild.onclick=()=>{if(account){if(confirm(document.documentElement.lang==='en'?'Delete this preset on all devices?':'从所有同步设备删除此预设？')&&!account.remove(v.id))notify('保存失败');return}if(store(data.filter((_,j)=>j!==n)))$('saved').click()}
   box.append(item)
  })
 }
 $('scene').tabIndex=0;$('scene').setAttribute('aria-label','按回车重播');$('scene').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===$('scene')){t=0;play()}});
 window.studioDraft=()=>({i,s,p,css,reduced:reduce.checked})
-function restoreDraft(){
- const draft=window.takeStudioDraft?.()
+window.connectPresets=(bridge,opening)=>{
+ account=bridge
+ if(opening?.kind==='studio')restoreDraft(opening.payload)
+ if(dialog.open&&!$('content').querySelector('form'))$('saved').click()
+}
+function restoreDraft(draft=window.takeStudioDraft?.()){
  if(!draft||!Number.isInteger(draft.i)||!names[draft.i]||!Number.isInteger(draft.s)||!styles[draft.s]||!draft.p)return false
  const params=defaults(draft.i,draft.s)
  for(const name of Object.keys(params)){

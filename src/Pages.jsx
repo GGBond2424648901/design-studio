@@ -1,3 +1,4 @@
+import {usePresets} from "./PresetCenter"
 import Spotlight from "./Spotlight"
 import React,{useState,useEffect,useMemo,useRef} from "react"
 import {LayoutGrid,ArrowUpRight,Bookmark,Search,X,ChevronDown,UserRound,ShieldCheck,SlidersHorizontal,ArrowRight,ArrowUp,Play,Pause} from "lucide-react"
@@ -51,6 +52,7 @@ export default function Pages(){
  const [route,go]=useState(current),[loading,L]=useState(true),[list,set]=useState([]),[rules,R]=useState([]),[guest,signin]=useState(false),[message,tell]=useState(''),timer=useRef()
  function notify(text){tell(text);clearTimeout(timer.current);timer.current=setTimeout(()=>tell(''),3100)}
  const cloud=useCloud(notify,en)
+ const shelf=usePresets(db,cloud.user?.id)
  const handled=useRef(false),[authError,authMessage]=useState("")
  const [keyword,Q]=useState(""),[limit,N]=useState(28),[level,F]=useState(""),[cat,C]=useState(""),[board,B]=useState(""),[extra,E]=useState(false),[paused,P]=useState(()=>stored("ds-stop",false)),[filter,A]=useState(""),[origin,O]=useState("")
  const [spot,spotlight]=useState(false)
@@ -107,7 +109,7 @@ export default function Pages(){
  }
  function close(){if(history.state?.dsViewer)history.back();else{history.replaceState({},'','#'+scope);go(scope)}}
  const shown=index[id]
- const ctx={l,en,message,authError,cloud,notify,all,collection,refresh,results,index,view,close,login:()=>signin(true),likes:cloud.likes,like:w=>cloud.toggle(w.id),paused:spot||paused||hidden||guest||!!id}
+ const ctx={shelf,l,en,message,authError,cloud,notify,all,collection,refresh,results,index,view,close,login:()=>signin(true),likes:cloud.likes,like:w=>cloud.toggle(w.id),paused:spot||paused||hidden||guest||!!id}
  const linkSelect=(event)=>{reset();if(current()===event.currentTarget.hash.slice(1))scrollTo(0,0)}
  return <>
  {home&&<button className="skip92" onClick={()=>{const e=document.querySelector(".pagesMain");e?.focus({preventScroll:true});e?.scrollIntoView()}}>{tx("跳到作品")}</button>}
@@ -118,9 +120,9 @@ export default function Pages(){
  <a href="#saved" className="save8" aria-label={tx("我的收藏")} onClick={linkSelect}><Bookmark size={18} fill={saved?'currentColor':'none'}/></a>
  <Language/><Theme/>
  {cloud.admin&&<a href="#admin" aria-label={l('发布管理','Publishing')}><ShieldCheck size={18}/></a>}
- {cloud.user?<a className="join8" href="#account" aria-label={l('用户中心','Account')}><UserRound size={16}/>{(cloud.profile.display_name||cloud.user.email||'User').split('@')[0].slice(0,10)}</a>:<button className="join8" onClick={ctx.login}><UserRound size={16}/>{l('登录','Sign in')}</button>}</div></header>
+ {cloud.user?<a className="join8" href="#account" aria-label={l('用户中心','Account')}><UserRound size={16}/><span className="accountName">{(cloud.profile.display_name||cloud.user.email||'User').split('@')[0].slice(0,10)}</span></a>:<button className="join8" onClick={ctx.login}><UserRound size={16}/>{l('登录','Sign in')}</button>}</div></header>
  {home&&collection.length>0&&<Hero studioHref="#workshop/proposals" ctx={ctx} paused={ctx.paused}/>}
- {page==='lab'?<Lab onSearch={()=>spotlight(true)} online gate={gate} paused={spot||guest||hidden}/>:<main tabIndex={-1} className="pagesMain">
+ {page==='lab'?cloud.ready&&<Lab shelf={shelf} onSearch={()=>spotlight(true)} online gate={gate} paused={spot||guest||hidden}/>:<main tabIndex={-1} className="pagesMain">
  {page==="workshop"?<><React.Suspense fallback={<p>Design Studio…</p>}><Workshop offline client={db} gate={gate} ctx={ctx} items={collection}/></React.Suspense></>:page==="skills"?<Skills ctx={ctx}/>:page==='account'||page==='reset'?<Member ctx={ctx}/>:page==='admin'?<Admin ctx={ctx}/>:<>
  <div className="pageTitle">{!home&&<h1 className="sr92">{saved?tx("我的收藏"):tx("作品库")}</h1>}<h2>{saved?tx("我的收藏"):home?tx("精选作品"):tx("作品库")} <small key={results.length} className="count93">{results.length.toLocaleString('en-US')}</small></h2>
  <div className="actions8"><label className="query8" data-ds="search"><Search size={16}/><input type="search" autoComplete="off" aria-keyshortcuts="Control+k Meta+k" aria-label={tx("搜索作品")} value={keyword} onChange={e=>Q(e.target.value)} ref={search} placeholder={tx("搜索作品")} title={l("按名称、作者或来源搜索","Search work, creator or site")}/></label>

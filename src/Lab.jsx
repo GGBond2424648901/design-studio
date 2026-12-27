@@ -7,7 +7,9 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Bookmark, Code2 } from "lucide-react";
+import { PresetCenter, usePresets, syncLabel } from "./PresetCenter";
+import { destination } from "./presets.mjs";
+import { Bookmark, Cloud, CloudOff, FolderOpen, Code2 } from "lucide-react";
 import { useEnglish } from "./locale";
 const LiquidGlass = lazy(() => import("./glass/LiquidGlass"));
 const locationHash = () => location.hash;
@@ -22,7 +24,28 @@ export function useRail() {
     dispose.current = node ? window.DSMaterial.rail(node) : null;
   }, []);
 }
-export default function Lab({
+export default function Lab(props) {
+  const device = usePresets(null, null);
+  const shelf = props.shelf || device;
+  const hash = useSyncExternalStore(watch, locationHash);
+  if (hash === "#lab/presets")
+    return (
+      <main>
+        <PresetCenter shelf={shelf} key={shelf.owner || "guest"} standalone />
+      </main>
+    );
+  return (
+    <LabBody
+      {...props}
+      shelf={shelf}
+      hash={hash}
+      key={shelf.owner || "guest"}
+    />
+  );
+}
+function LabBody({
+  shelf,
+  hash,
   online = false,
   preset,
   gate,
@@ -33,7 +56,20 @@ export default function Lab({
     frame = useRef(null),
     [slot, actions] = useState(null);
   const t = (a, b) => (en ? b : a);
-  const hash = useSyncExternalStore(watch, locationHash);
+  const [opening] = useState(() => {
+    const item = shelf.selected.current;
+    return item && destination(item) === hash ? item : null;
+  });
+  const pending = useRef(opening);
+  const [glassOpening, clearGlass] = useState(
+    opening?.kind === "glass" ? opening : null,
+  );
+  useEffect(() => {
+    if (!hash.startsWith("#lab/glass")) clearGlass(null);
+  }, [hash]);
+  useLayoutEffect(() => {
+    shelf.selected.current = null;
+  }, [shelf.selected]);
   const glass = /^#lab\/glass(?:\/(center|color|merge|forest))?$/.exec(hash);
   const fx = /^#lab\/interactions(?:\/([a-z]+))?$/.exec(hash);
   const mode = glass
@@ -52,8 +88,22 @@ export default function Lab({
   function sync() {
     const win = frame.current?.contentWindow;
     win?.showStudioMode?.(mode, fx?.[1] || "nav", en, paused);
+    if (win?.connectPresets) {
+      const { store, items } = shelf;
+      win.connectPresets(
+        store
+          ? {
+              items,
+              add: store.add,
+              remove: (id) => store.change(id, null, true),
+            }
+          : null,
+        pending.current,
+      );
+      pending.current = null;
+    }
   }
-  useLayoutEffect(sync, [hash, en, paused]);
+  useLayoutEffect(sync, [hash, en, paused, shelf.items, shelf.store]);
   useEffect(() => {
     function route(e) {
       if (
@@ -90,6 +140,23 @@ export default function Lab({
         <strong>
           <i aria-hidden />
           Motion Playground <small>4.0</small>
+          <button
+            className="labPresets"
+            aria-label={t("管理预设", "Manage presets")}
+            title={
+              t("管理预设", "Manage presets") + " · " + syncLabel(shelf, en)
+            }
+            onClick={() => (location.hash = online ? "account" : "lab/presets")}
+          >
+            {!shelf.store ? (
+              <FolderOpen size={17} />
+            ) : shelf.failed ? (
+              <CloudOff size={17} />
+            ) : (
+              <Cloud size={17} />
+            )}
+            <span>{shelf.pending || ""}</span>
+          </button>
         </strong>
         <div
           ref={useRail()}
@@ -147,6 +214,8 @@ export default function Lab({
             }
           >
             <LiquidGlass
+              shelf={shelf}
+              opening={glassOpening}
               active={glass[1] || "center"}
               gate={gate}
               paused={paused}

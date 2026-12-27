@@ -13,9 +13,9 @@ export function rememberReturnRoute(){
  const route=location.hash
  sessionStorage.setItem('ds-return',route)
  sessionStorage.removeItem('ds-lab-return')
- if(route!=='#lab'&&!route.startsWith('#lab/interactions'))return
+ if(route!=='#lab'&&!route.startsWith('#lab/interactions')&&!route.startsWith('#lab/glass'))return
  try{
-  const draft=document.querySelector('iframe.lab')?.contentWindow?.studioDraft?.()
+  const draft=route.startsWith('#lab/glass')?JSON.parse(sessionStorage.getItem('ds.glass.draft.1')):document.querySelector('iframe.lab')?.contentWindow?.studioDraft?.()
   if(draft)sessionStorage.setItem('ds-lab-return',JSON.stringify({route,draft,expires:Date.now()+15*60_000}))
  }catch{} // A draft must never prevent sign-in.
 }
