@@ -1,0 +1,1 @@
+const n=()=>typeof window<"u"&&"GestureEvent"in window&&e();function e(){return typeof navigator>"u"?!1:/\b(iPhone|iPad|iPod)\b/.test(navigator.userAgent)?!0:navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1}const t=()=>typeof navigator<"u"&&/; wv\)/.test(navigator.userAgent);export{t as a,e as i,n as s};

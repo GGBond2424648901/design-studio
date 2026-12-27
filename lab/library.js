@@ -187,4 +187,4 @@ $('studio').onclick=()=>location.hash='studio'
 $('library').onclick=()=>location.hash='library'
 window.onhashchange=()=>mode(location.hash==='#library')
 mode(location.hash==='#library')
-
+$('glass').onclick=()=>{if(parent!==window)parent.postMessage({type:'studio-glass'},location.origin);else location.assign('../lab#lab/glass/center')}

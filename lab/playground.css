@@ -118,3 +118,4 @@ dialog{border:1px solid var(--line);box-shadow:0 16px 60px #0004}dialog::backdro
  .graphTitle{margin-block:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:1080px){header .modes button{padding-inline:10px}}@media(max-width:700px){header .modes button{padding-inline:8px;font-size:12px}header strong{display:none}}@media(max-width:410px){header{padding-inline:6px;gap:4px}header .modes button{padding-inline:5px;letter-spacing:-.02em}header #save,header .copy{padding:6px}header .modes{gap:0}}
