@@ -208,7 +208,23 @@ $('saved').onclick=()=>{
  })
 }
 $('scene').tabIndex=0;$('scene').setAttribute('aria-label','按回车重播');$('scene').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===$('scene')){t=0;play()}});
-const requested=Number(new URLSearchParams(location.search).get('preset'));choose(Number.isInteger(requested)&&requested>=0&&requested<12?requested:0,1,null,!media.matches)
+window.studioDraft=()=>({i,s,p,css,reduced:reduce.checked})
+function restoreDraft(){
+ const draft=window.takeStudioDraft?.()
+ if(!draft||!Number.isInteger(draft.i)||!names[draft.i]||!Number.isInteger(draft.s)||!styles[draft.s]||!draft.p)return false
+ const params=defaults(draft.i,draft.s)
+ for(const name of Object.keys(params)){
+   const value=draft.p[name],[,min,max]=fields[name]
+   if(!Number.isFinite(value)||value<min||value>max)return false
+   params[name]=value
+ }
+ css=draft.css===true
+ reduce.checked=media.matches||draft.reduced===true
+ choose(draft.i,draft.s,params,false)
+ return true
+}
+const requested=Number(new URLSearchParams(location.search).get('preset'))
+if(!restoreDraft())choose(Number.isInteger(requested)&&requested>=0&&requested<12?requested:0,1,null,!media.matches)
 new ResizeObserver(scene).observe($('canvas'))
 
 
