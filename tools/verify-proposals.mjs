@@ -80,7 +80,7 @@ assert(
   ),
 );
 assert.equal(generate(pinned, k, pool)[2].refs[0].x.url, x.url);
-console.log("PASS 10.0 proposals, sources, pins, motion and project DESIGN.md");
+console.log("PASS 11.0 proposals, sources, pins, motion and project DESIGN.md");
 
 const glassBrief = { ...d, brief: "液态玻璃取色器" };
 assert.match(

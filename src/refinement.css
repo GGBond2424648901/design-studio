@@ -1,0 +1,400 @@
+.aStudio .rf {
+  --a: #b89aff;
+  --b: #60e8c5;
+  --ink: #12111b;
+  --rule: 1px solid var(--edge-line);
+  margin: 14px 0 32px;
+  border: var(--rule);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--surface7);
+  color: var(--label);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rf [hidden] {
+  display: none !important;
+}
+.rf :is(.rfBar, .rfTabs, .rfTools, h3, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rf h3,
+.rf h4 {
+  margin: 0;
+  font-weight: 610;
+  letter-spacing: -0.02em;
+}
+.rf h3 {
+  font-size: 16px;
+  gap: 9px;
+}
+.rf h4 {
+  font-size: 14px;
+}
+.rfBar {
+  justify-content: space-between;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+}
+.rf h3 svg {
+  color: var(--lavender);
+  width: 19px;
+  height: 19px;
+}
+.rfTabs {
+  overflow: auto;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.rfTools {
+  padding: 10px 14px;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+}
+.rfSpacer {
+  flex: 1;
+}
+#root .rf :is(select, button) {
+  white-space: nowrap;
+  width: auto;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 7px;
+  font-weight: 520;
+  line-height: 1.4;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+}
+#root .rf select {
+  padding: 6px 8px;
+  color: var(--label);
+  background: var(--sink);
+  border: var(--rule);
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#root .rf select option {
+  background: var(--canvas);
+  color: var(--label);
+}
+#root .rf button:hover {
+  background: var(--tile);
+  color: var(--label);
+}
+#root .rf button[aria-pressed="true"],
+#root .rf .rfLog {
+  color: var(--lavender);
+  background: var(--chosen);
+}
+#root .rf .rfRun {
+  background: var(--lavender);
+  color: var(--onlav);
+}
+.rf button svg {
+  width: 15px;
+  height: 15px;
+}
+.rfBody,
+.rfCompare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 24vw, 390px);
+}
+.rfCanvas {
+  background:
+    radial-gradient(#9d9cbb27 0.8px, transparent 1px) 0 0/14px 14px,
+    #0d0e14;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 18px;
+  overflow: hidden;
+  min-width: 0;
+  grid-template: 100% /100%;
+}
+.rfBody .rfCanvas,
+.rfBody aside {
+  height: clamp(465px, 39vw, 710px);
+}
+.rfCanvas [role="status"],
+.rfCanvas > button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #101017;
+  color: #e3dfed;
+}
+.rfStage {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff3b;
+}
+.rfStage iframe {
+  pointer-events: none;
+  transform-origin: top left;
+  border: 0;
+  max-width: none;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.rfStage img,
+.rfLens,
+.rfSplit img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.rfLens {
+  cursor: crosshair;
+}
+.rf0 {
+  --tone: var(--a);
+}
+.rf1 {
+  --tone: var(--b);
+}
+.rfOutline {
+  color: var(--tone);
+  stroke: currentColor;
+  fill: none;
+}
+.rfLens :is(path, rect) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.3;
+}
+.rfOutline > rect {
+  fill: currentColor;
+  fill-opacity: 0.12;
+}
+.rfOutline > g rect {
+  fill: currentColor;
+}
+.rfLens text {
+  fill: #151221;
+  text-anchor: middle;
+  stroke: none;
+  font:
+    650 17px Inter,
+    sans-serif;
+}
+.rfMeasure path {
+  stroke: #ffb882;
+}
+.rfMeasure rect {
+  fill: #ffcb9c;
+}
+.rf aside {
+  display: flex;
+  min-width: 0;
+  overflow: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px;
+  border-left: var(--rule);
+  scrollbar-width: thin;
+}
+#root .rf aside :is(p, small) {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.rfNode {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 3px 8px;
+}
+.rfNode small {
+  grid-column: 2;
+}
+#root .rf .rfNode button {
+  color: var(--ink);
+  background: var(--tone);
+  font-weight: 700;
+}
+#root .rf .rfNode [aria-pressed="true"] {
+  outline: 1px solid var(--lavender);
+  outline-offset: 2px;
+}
+.rfGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rfGrid > * {
+  padding: 7px 0;
+  border-bottom: var(--rule);
+  overflow-wrap: anywhere;
+}
+.rfGrid > :nth-child(3n + 1) {
+  text-align: left;
+}
+.rfGrid b,
+.rfLine b,
+.rfStep b {
+  font-weight: 570;
+}
+#root .rf .rfGood {
+  color: light-dark(#137055, #7bdfbd);
+}
+#root .rf aside :is(.rfWarn, [role="alert"]) {
+  color: light-dark(#944420, #ffb888);
+}
+#root .rf .rfLine {
+  flex: none;
+  justify-content: space-between;
+  text-align: left;
+  margin: -5px 0;
+  color: var(--label);
+}
+.rfLine span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rfLine b {
+  color: var(--sub);
+  font-size: 12px;
+}
+.rfStep {
+  display: grid;
+  gap: 5px;
+  padding: 10px 0;
+  border-bottom: var(--rule);
+}
+.rfFile {
+  display: grid;
+  gap: 4px;
+}
+#root .rfFile button {
+  background: var(--tile);
+  color: var(--label);
+}
+.rfCompare .rfCanvas {
+  min-height: 315px;
+  padding: 18px;
+}
+.rfSplit {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff35;
+}
+.rfSplit img {
+  object-fit: contain;
+  background: var(--ink);
+}
+.rfSplit img + img {
+  clip-path: inset(0 0 0 var(--percent));
+}
+.rfHandle {
+  position: absolute;
+  left: var(--percent);
+  height: 100%;
+  width: 2px;
+  background: white;
+  display: grid;
+  place-content: center;
+}
+.rfHandle svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background: white;
+  color: #201735;
+}
+#root .rfSplit input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.rfSplit:focus-within {
+  outline: 3px solid var(--lavender);
+}
+@media (max-width: 960px) {
+  .rfBody,
+  .rfCompare {
+    grid-template-columns: 100%;
+  }
+  .rfBody .rfCanvas {
+    height: clamp(255px, 58vw, 550px);
+  }
+  .rfBody .rfCanvas:has(.rfNarrow) {
+    height: 480px;
+  }
+  .rfBody aside,
+  .rfCompare aside {
+    height: auto;
+    max-height: 520px;
+    border-left: 0;
+    border-top: var(--rule);
+  }
+  .rfCompare .rfCanvas {
+    min-height: 150px;
+  }
+  .rfBar,
+  .rfTools {
+    padding: 9px;
+  }
+  .rf :is(.rfTabs, .rfTools) {
+    gap: 3px;
+  }
+  .rfTabs {
+    width: 100%;
+  }
+  #root .rf :is(button, select) {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .rfCanvas,
+  .rfCompare .rfCanvas {
+    padding: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .rfSpacer {
+    display: none;
+  }
+  .rf aside {
+    padding: 14px;
+  }
+}
+
+.rfSides {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.rfSides span {
+  font-size: 12px;
+  border-radius: 5px;
+  background: #121119ed;
+  color: #fff;
+  padding: 4px 10px;
+}
+.rf button,
+.rf select {
+  scroll-margin: 110px 0 16px;
+}
+.rfBar {
+  scroll-margin: 110px 0 16px;
+}

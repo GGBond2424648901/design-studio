@@ -1151,7 +1151,7 @@ function SkillHub({ s, ctx }) {
     <>
       <div className="skillHero">
         <div>
-          <b>DESIGN STUDIO　/　SKILL 10.0</b>
+          <b>DESIGN STUDIO　/　SKILL 11.0</b>
           <h2>{tx("全领域设计师")}</h2>
           <p>
             {tx(
@@ -1175,7 +1175,7 @@ function SkillHub({ s, ctx }) {
           ))}
         </div>
       </div>
-      <div className="quick-links7"><a href="/workshop">设计工坊 · 16 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 4.0 ↓</button></div><details className="sixPanel">
+      <div className="quick-links7"><a href="/workshop#workshop/review">{tx("设计评审中心")} ↗</a><a href="/workshop">设计工坊 · 16 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 4.0 ↓</button></div><details className="sixPanel">
         <summary>{tx("安装与使用")}</summary>
         <p>
           {tx(

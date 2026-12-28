@@ -1,0 +1,289 @@
+/* Keep the same reading edge from the masthead to the gallery. */
+:root {
+  --gutter11: clamp(20px, 3.2vw, 64px);
+}
+@media (max-width: 700px) {
+  :root {
+    --gutter11: clamp(14px, 4.8vw, 22px);
+  }
+}
+@media (min-width: 701px) {
+  html #root > header {
+    padding-inline: var(--gutter11);
+  }
+}
+html #root .pagesMain {
+  padding-inline: var(--gutter11);
+}
+#root .hero .intro {
+  left: var(--gutter11);
+}
+#root .hero .runner {
+  left: var(--gutter11);
+  right: var(--gutter11);
+  font-weight: 500;
+  font-size: 13px;
+}
+#root .hero .intro h1 {
+  font-size: clamp(58px, 5.95vw, 138px);
+  line-height: 1.07;
+  font-weight: 630;
+  letter-spacing: -0.059em;
+  word-spacing: 0;
+}
+#root .hero .genre {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 13px;
+  font-size: clamp(13px, 0.94vw, 18px);
+  letter-spacing: 0.012em;
+  font-weight: 530;
+  color: #ebe9f3;
+}
+#root .hero .genre i {
+  width: 6px;
+  height: 6px;
+  background: #c9afff;
+  border-radius: 50%;
+}
+#root .hero .genre span {
+  margin: 0;
+  color: #aaa6ba;
+}
+#root .hero .intro p {
+  font-size: clamp(15px, 1.09vw, 21px);
+  font-weight: 420;
+  letter-spacing: 0;
+  color: #dfdfe9;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+#root .hero .row {
+  margin-top: 26px;
+  gap: 10px;
+}
+html #root .hero .row :is(.icon, .primary, .proposeLink93) {
+  height: 44px;
+  border-radius: 11px;
+  min-height: 44px;
+}
+html #root .hero .row .primary {
+  background: #f4f2ff;
+  color: #171420;
+  font-weight: 610;
+  font-size: 14px;
+  letter-spacing: 0;
+  box-shadow: none;
+  padding-inline: 20px;
+  gap: 12px;
+}
+html #root .hero .row .primary:hover {
+  background: #dbcaff;
+}
+#root .hero .row svg {
+  width: 18px;
+  height: 18px;
+}
+#root .hero .row .icon {
+  width: 44px;
+}
+html #root .hero .row .proposeLink93 {
+  display: inline-flex;
+  font-size: 14px;
+  align-items: center;
+  padding: 0 9px;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  font-weight: 520;
+  color: #f3f1fc;
+  text-decoration: none;
+}
+html #root .hero .row .proposeLink93:hover {
+  background: #ffffff14;
+}
+#root .hero .runner .icon {
+  height: 36px;
+  width: 36px;
+}
+#root .hero .runner .icon {
+  border-radius: 10px;
+}
+@media (min-width: 761px) {
+  #root > header + .hero:before {
+    background:
+      linear-gradient(
+        90deg,
+        #06060bef 0%,
+        #06060bdb 22%,
+        #06060b66 38%,
+        transparent 61%
+      ),
+      linear-gradient(0deg, #05061050, transparent 18%);
+  }
+  #root > header + .hero .intro {
+    transform: translateY(-59%);
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  #root > header + .hero:before {
+    background: linear-gradient(
+      90deg,
+      #06060bf5 0%,
+      #06060bd6 31%,
+      transparent 77%
+    );
+  }
+}
+#root .pagesMain .pageTitle {
+  margin-bottom: 14px;
+}
+#root .pagesMain .pageTitle h2 {
+  font-size: clamp(22px, 1.76vw, 36px);
+  font-weight: 660;
+  letter-spacing: -0.025em;
+}
+#root .pageTitle .count93 {
+  color: var(--sub);
+  font-weight: 460;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#root .pagesMain .actions8 {
+  gap: 8px;
+}
+#root .pagesMain .actions8 :is(.query8, button) {
+  border-radius: 10px;
+  height: 38px;
+  min-height: 38px;
+  box-sizing: border-box;
+}
+#root .pagesMain .actions8 .query8 {
+  background: var(--sink);
+}
+#root .pagesMain .cats8 {
+  gap: 5px;
+  margin: 0 0 19px;
+  padding: 3px 0;
+  --ds-h: 34px;
+}
+#root .pagesMain .cats8 button {
+  background: transparent;
+  border: none;
+  font-weight: 500;
+  height: 34px;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 clamp(11px, 0.95vw, 21px);
+}
+#root .pagesMain .cats8 button:hover {
+  color: var(--label);
+  background: var(--chosen);
+}
+#root .pagesMain .cats8::before {
+  border-radius: 8px;
+  box-shadow: none;
+  background: var(--chosen);
+}
+#root .pagesMain .cats8 button[aria-pressed="true"] {
+  color: var(--lavender);
+  font-weight: 610;
+}
+#root .pagesMain .pageCard .image8 {
+  border-radius: 10px;
+}
+#root .pagesMain .pageCard b {
+  font-size: clamp(15px, 1.11vw, 21px);
+  font-weight: 590;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+}
+#root .pagesMain .pageCard .pill8 {
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+#root .aStudio .aNav {
+  margin-bottom: 20px;
+}
+#root .aStudio .aNav a {
+  font-weight: 540;
+}
+#root .aStudio .aHeading h1 {
+  font-weight: 630;
+  font-size: clamp(23px, 2vw, 32px);
+  letter-spacing: -0.035em;
+}
+#root .aStudio h2 {
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+#root .memberActivity .pcRow {
+  gap: 6px;
+}
+#root .memberActivity .presetCenter {
+  border-radius: 14px;
+}
+#root .memberActivity .pcOpen small {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  #root .hero .intro h1 {
+    font-size: clamp(42px, 11.9vw, 64px);
+  }
+  #root .hero .genre {
+    font-size: 12px;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  #root .hero .intro p {
+    margin-top: 9px;
+    font-size: 13px;
+    max-width: 92vw;
+  }
+  #root .hero .intro .row {
+    margin-top: 17px;
+    gap: 8px;
+  }
+  html #root .hero .intro .row .primary {
+    padding: 0 13px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  html #root .hero .intro .row .proposeLink93 {
+    font-size: 13px;
+    padding: 0 4px;
+    gap: 4px;
+  }
+  #root .pagesMain .cats8 {
+    margin-bottom: 15px;
+  }
+  #root .pageTitle .count93 {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  html #root .hero .intro .row :is(.proposeLink93, .primary) {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  html #root .hero .intro .row .proposeLink93 svg {
+    display: none;
+  }
+  html[lang="en"] #root .hero .intro .row .primary svg {
+    display: none;
+  }
+  #root .hero .runner .progress {
+    min-width: 0;
+    max-width: 19vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .hero .row a {
+    transition: none;
+  }
+}

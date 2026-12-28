@@ -1,4 +1,8 @@
-# Design Studio 10.0
+# Design Studio 11.0
+
+## 界面精修
+
+进入[设计评审中心](https://ggbond2424648901.github.io/design-studio/#workshop/review)选择页面和视口。点选 A、B 测量两轴间距或对齐偏差。层级和同组控件差异仅供复核。可通过分割线对照两张本地截图，或在动效实验室场景运行导航稳定性检测。[Skill 使用说明](skill/design-studio/references/refinement.md)包含其他本地项目的采样命令。精修 JSON 含截图和页面文字，导入仅在浏览器处理。手动记入设计经验的文字随工坊同步。
 
 [官网交互 · Motion Playground 4.0](https://ggbond2424648901.github.io/design-studio/#lab/interactions/nav) 提供导航、筛选、按钮、收藏、悬浮工具、搜索和主题切换示例。调整参数后可保存到本机，登录后复制或下载独立 HTML。离线 Skill 包可打开 assets/playground/interactions.html。官网与实验室共用 public/lab/material.js。用 node skill/design-studio/scripts/surfaces.mjs nav 查看参数与验证方法。
 
@@ -61,7 +65,7 @@ npm start
 
 在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。线上登录后，情绪板、简报、主题、评审及历史按账户同步到 Supabase。打开工坊、切回页面及在线时定期检查更新，点击云朵按钮可以立即同步。离线编辑先留在浏览器，重连后提交。同时修改会把另一份草稿保存在历史中。访客项目仅在主动合并后上传。独立本机服务的账户单独保存。单个工坊的云端上限为 3 MiB，清理站点数据前请先确认已同步或导出。视觉分在本地按封面和动效代表帧计算，不上传图片，缺少预览时仅显示设计要素分。超过阈值只作提醒。
 
-[设计师 Skill 10.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+[设计师 Skill 11.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
 ## 9.2 自动评审与设计经验
 
 - [设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)根据项目、任务和阶段推荐最多四种方法。勾选的 UX 规范会保留。自动评审对问题给出证据与复核建议，不会自动给出人工通过结论。

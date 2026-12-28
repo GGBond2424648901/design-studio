@@ -38,3 +38,7 @@ Lantern Lake is an original procedural canvas scene by Design Studio under MIT. 
 ## Design Studio 10.0 · Motion Playground 4.0
 
 The seven interactive studies in public/lab/interactions.js and the shared material controllers in public/lab/material.js are original Design Studio examples released under MIT. Generated standalone examples include the license. This permission does not change the rights for gallery works, preview media, third-party libraries or external references.
+
+## 11.0 · 精修工具
+
+界面精修模块及其测量脚本由 Design Studio 编写，按 MIT 发布。[Yasir 的改版演示](https://x.com/yasirahmadnoori/status/2137165745285153208) 由 [观默](https://x.com/guanmo_ai/status/2137353085395886301) 分享，源站 X，视频授权未核实，仅作方法参考。未收录其媒体、图标、界面文件或代码。内置对比为 Design Studio 10.0 与 11.0 的本站首屏截图，refine-before.webp 与 refine-after.webp 使用自有 Helix 演示画面，沿用本站演示媒体的权利说明，独立于源码许可。

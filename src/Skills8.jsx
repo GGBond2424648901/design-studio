@@ -11,10 +11,10 @@ export default function Skills({ ctx }) {
           [
             "design-studio",
             l("全领域设计师", "Design Studio"),
-            "10.0",
+            "11.0",
             l(
-              "比较提案与情绪板，生成 DESIGN.md，检查玻璃材质、交互层级和导航稳定性。",
-              "Compare directions, export DESIGN.md and review surface hierarchy and navigation stability.",
+              "比较提案与情绪板，生成 DESIGN.md。实测间距与对齐，复核层级、组件和布局稳定性。",
+              "Compare concepts, export DESIGN.md and review spacing, alignment, hierarchy, components and layout stability.",
             ),
           ],
           [
@@ -45,7 +45,7 @@ export default function Skills({ ctx }) {
                 <Download size={16} />
                 {l("下载 ZIP", "Download ZIP")}
               </a>
-              <a href="#lab/interactions/nav">{l("官网交互","Site UI")} ↗</a>{slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
+              {slug==="design-studio"&&<a href="#workshop/review">{l("界面精修","Refinement")} ↗</a>}<a href="#lab/interactions/nav">{l("官网交互","Site UI")} ↗</a>{slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
               <a href={repo + "/tree/main/skill/" + slug}>
                 <Code2 size={16} />
                 {l("查看源码", "Source")}

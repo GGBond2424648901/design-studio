@@ -52,6 +52,7 @@ import "./six.css";
 import "./day.css";
 import "./seven.css";
 import "./studio10.css";
+import "./studio11.css";
 import { DeskHost, openCode } from "./Workbench";
 const nav = ["发现", "作品库", "设计馆", "原作馆", "动效实验室", "灵感板"],
   tabs = [
@@ -302,7 +303,7 @@ function Header({ page, go, open, search, q }) {
           <path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z" />
           <path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z" />
         </svg>
-        Design Studio <b className="version6">10.0</b>
+        Design Studio <b className="version6">11.0</b>
       </button>
       <nav data-ds="rail" ref={navRef}>
         {nav.map((n, i) =>
@@ -1236,7 +1237,7 @@ export default function Studio() {
             </>
           )}
           <footer>
-            <span>Design Studio　/　{tx("开源设计分享站")}　10.0</span>
+            <span>Design Studio　/　{tx("开源设计分享站")}　11.0</span>
             <a href="/community">{tx("社区")}</a>
             <a href="/skills">{tx("设计师 Skill")}</a>
             <a href="/policy">{tx("隐私与版权")}</a>

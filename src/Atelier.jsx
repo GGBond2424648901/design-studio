@@ -48,6 +48,7 @@ import { Sync, SyncNote, useDeskData } from "./Sync";
 import { validDocument } from "./workspace.mjs";
 const { themes, rules, notices } = k;
 const source = (id) => guides.find((g) => g.key === id);
+const Refinement = React.lazy(() => import("./Refinement"));
 const Proposals = React.lazy(()=>import("./Proposals"));
 const tabs = [
   ["", "设计情绪板", "Moodboard", LayoutDashboard],
@@ -896,6 +897,7 @@ function Review({ a }) {
           </button>
         </div>
       </div>
+      <React.Suspense fallback={<p role="status">{l("正在打开精修工具…","Opening refinement tools…")}</p>}><Refinement a={a} record={record}/></React.Suspense>
       <ReviewLab a={a} />
       <div className="aSplit">
         <div>

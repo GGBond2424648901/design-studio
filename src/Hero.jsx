@@ -82,7 +82,8 @@ export default function Hero({ ctx, paused, studioHref="/workshop#workshop/propo
     w = ctx.index[id];
   const active = ctx.likes.includes(id);
   const change = (n) => slide((i) => (i + n + shown.length) % shown.length);
-  const running = play && !paused && visible && !focused;
+  const inspecting=window.parent!==window&&new URLSearchParams(location.search).has("measure");
+  const running = play && !paused && visible && !focused && !inspecting;
   return (
     <section
       aria-label={tx("精选作品")}
@@ -93,31 +94,24 @@ export default function Hero({ ctx, paused, studioHref="/workshop#workshop/propo
       ref={ref}
       className={"hero hero-" + i}
     >
-      <Backdrop id={id} playing={running} still={reduced && !play} />
+      <Backdrop id={id} playing={running} still={inspecting||reduced && !play} />
       <div className="intro">
         <div className="caption" key={id}>
-          <div className="featureTag">
-            <i /> STUDIO SELECT <em>/</em> 0{i + 1}
-          </div>
+          <div className="genre"><i aria-hidden="true"/>{tx(cat)}<span>/</span>{tx(t)}</div>
           <h1>{title}</h1>
-          <div className="genre">
-            {tx(cat)}
-            <span>/</span>
-            {tx(t)}
-          </div>
           <p>{tx(note)}</p>
         </div>
         <div className="row">
           <button className="primary" data-ds="shine" onClick={() => ctx.view(w)}>
             {tx("沉浸体验")} <ArrowUpRight size={22} />
           </button>
-          <a className="proposeLink93" data-ds="float" href={studioHref}>{en?"Compare concepts":"对比设计方案"} <ArrowRight size={16}/></a>
           <Btn
             icon={Bookmark}
             name={active ? "取消收藏" : "收藏推荐"}
             active={active}
             onClick={() => ctx.like(w)}
           />
+          <a className="proposeLink93" href={studioHref}>{en?"Compare concepts":"对比设计方案"} <ArrowRight size={16}/></a>
         </div>
       </div>
       <div className="runner">

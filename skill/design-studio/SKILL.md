@@ -1,13 +1,15 @@
 ---
 name: design-studio
-description: 全领域设计师。支持三套差异化提案、情绪板对比、七站参考匹配、动效选型、项目 DESIGN.md、设计方法调度、反模式检测、浏览器自动评审、设计经验复用、上游更新检查、情绪板、品牌主题、UX 规范和历史去重。为品牌官网、营销落地页、企业系统、移动应用、电商、AI 产品、数据可视化、创意交互、组件库、三维展示及品牌视觉提供创意策划、设计、实现与评审。需要检索社区投稿、核查分发权限、评审开源设计项目、生成项目 DESIGN.md、设计令牌、分析导航、转化路径或着色器、向 Design Studio 开源设计分享站 收录作品、核对原作者与开源许可、搜索原作、核验官网 HTML 片段和原始仓库、用本地 API 或 MCP 获取源码及 ZIP、MD、读取指定灵感板、组织设计简报、借鉴多个作品或进行完整项目设计时使用。专门的界面动效任务可联用 ui-motion-designer。
+description: 全领域设计师。支持专业界面精修、间距透视、对齐辅助线、视觉层级分析、组件一致性检查、修改前后对比和布局稳定性检测。支持三套差异化提案、情绪板对比、七站参考匹配、动效选型、项目 DESIGN.md、设计方法调度、反模式检测、浏览器自动评审、设计经验复用、上游更新检查、情绪板、品牌主题、UX 规范和历史去重。为品牌官网、营销落地页、企业系统、移动应用、电商、AI 产品、数据可视化、创意交互、组件库、三维展示及品牌视觉提供创意策划、设计、实现与评审。需要检索社区投稿、核查分发权限、评审开源设计项目、生成项目 DESIGN.md、设计令牌、分析导航、转化路径或着色器、向 Design Studio 开源设计分享站 收录作品、核对原作者与开源许可、搜索原作、核验官网 HTML 片段和原始仓库、用本地 API 或 MCP 获取源码及 ZIP、MD、读取指定灵感板、组织设计简报、借鉴多个作品或进行完整项目设计时使用。专门的界面动效任务可联用 ui-motion-designer。
 ---
 
-# Design Studio 全领域设计师 10.0
+# Design Studio 全领域设计师 11.0
+
+改版和去 AI 味先查[专业界面精修](references/refinement.md)。用 scripts/refine.mjs 生成可在设计工坊评审页打开的测量报告。先声明任务、固定视口和基线，再测间距、对齐、层级、同类组件及跨帧偏移，复测同一流程并比较截图。区分实测值与审美判断，保留有业务意义的差异。
 
 遇到沉浸画廊、界面材质、工具栏偏移和网站交互评审时，使用[材质与交互复测](references/surfaces.md)。区分内容、导航与浮层，分别测量切换前后的位置。 运行 `node scripts/surfaces.mjs nav` 获取可调参数和[官网交互](https://ggbond2424648901.github.io/design-studio/#lab/interactions/nav)直达链接。
 
-在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。网页预设保存在当前浏览器，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。
+在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。官网登录后预设随账号同步，旧预设可主动合并，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。
 
 涉及全新页面、改版或方案对比时，先读[三套提案和项目规范](references/proposals93.md)。用 node scripts/propose.mjs 结合真实简报对比三套结构，说明推荐依据与代价，选定后生成项目 DESIGN.md。用户要求先看方案时先展示再等待。已授权直接实施时自行选择，复测并说明选择。
 
