@@ -1,3 +1,4 @@
+import {brandTheme,brandNotes,recipe} from "./brands.mjs";
 import { plan, lessonsFor } from "./advisor.mjs";
 import { types, themeLink } from "./design9.mjs";
 export const channels = {
@@ -458,13 +459,14 @@ export function generate(d, k, pool, en = false) {
     flow = flows[d.type];
   return conceptIds.map((id, i) => {
     const p = direction[id],
-      theme = k.themes.find(
+      mix=d.brands?.[id], brand=mix?recipe(mix):null,
+      theme = brandTheme(mix,k.themes.find(
         (x) =>
           x.slug ===
           (d.concept === id
             ? d.theme
             : p.themes[(hash(contentKey(d)) + i) & 3]),
-      );
+      ));
     const picks = (d.picks?.[id] || [])
       .map((url) => pool.find((x) => x.url === url))
       .filter(Boolean);
@@ -506,9 +508,9 @@ export function generate(d, k, pool, en = false) {
       why: t(p.why),
       risk: t(p.risk),
       grid: t(p.grid),
-      motion: t(p.motion),
-      spacing: p.spacing,
-      size: p.size,
+      motion: brand ? brand.motion+" · "+brand.ms+" ms / "+t(p.motion) : t(p.motion),
+      spacing: brand ? String(brand.gap) : p.spacing,
+      size: brand ? brand.vars["study-size"] : p.size,
       flow: t(flow[i]),
       cta: d.cta?.trim() || t(flow[3]),
       recommended: requested === id,
@@ -715,7 +717,7 @@ export function designFile(
   lines.push(
     "",
     "## " + l("方法与许可", "Methods and notices"),
-    themeLink(
+    t.brand?brandNotes(t.brand):themeLink(
       guides.find((g) => g.key === "hallmark"),
       t,
     ),

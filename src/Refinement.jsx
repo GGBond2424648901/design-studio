@@ -486,8 +486,8 @@ export default function Refinement({ a, record }) {
     } catch {
       fail(
         l(
-          "请选择 Skill 11.0 生成的有效精修 JSON。",
-          "Choose a valid Skill 11.0 refinement JSON.",
+          "请选择 Skill 12.0 生成的有效精修 JSON。",
+          "Choose a valid Skill 12.0 refinement JSON.",
         ),
       );
     }
@@ -632,7 +632,7 @@ export default function Refinement({ a, record }) {
   const note = mode === 5 ? traceNote : evidence;
   const summary = () =>
     [
-      "# Design Studio 11.0 · " + l("界面精修", "Refinement"),
+      "# Design Studio 12.0 · " + l("界面精修", "Refinement"),
       source +
         " / " +
         data.width +

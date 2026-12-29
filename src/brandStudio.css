@@ -1,0 +1,266 @@
+.bsColumn,
+.bs,
+.bsFrames > div {
+  min-width: 0;
+}
+.bsColumn {
+  padding: 18px 0 18px clamp(14px, 2vw, 34px);
+}
+.bsColumn .bdStudy {
+  margin-top: 24px;
+  border-top: var(--hair);
+  padding-left: 0;
+}
+.bs .bsBar,
+.bs .bsActions,
+.bs .bsApply,
+.bs .bsHint,
+.bsSource .aBtns,
+.bsApplied .aBtns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bs .bsBar,
+.bs .bsHint {
+  justify-content: space-between;
+}
+.bs .bsBar {
+  margin-bottom: 12px;
+}
+.bs .bsControls {
+  padding-bottom: 15px;
+  border-bottom: var(--hair);
+  gap: 10px;
+}
+.bs .bsActions {
+  gap: 4px;
+}
+.aStudio .bs button,
+.aStudio .bs select,
+.aStudio .bs input {
+  min-height: 36px;
+  padding: 7px 11px;
+  color: var(--label);
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  max-width: 100%;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+.aStudio .bs button {
+  font-weight: 550;
+}
+.aStudio .bs :is(select, input) {
+  background: var(--sink);
+  border: var(--hair);
+}
+.aStudio .bs button:is([aria-pressed="true"], [aria-expanded="true"], :hover),
+.bsEntry a {
+  background: var(--chosen);
+}
+.aStudio .bs .aPrimary {
+  background: var(--lavender);
+  color: #19132b;
+}
+.bsIdentity {
+  display: flex;
+  align-items: baseline;
+  column-gap: 12px;
+  flex-wrap: wrap;
+}
+.bsIdentity b {
+  font-size: clamp(19px, 1.8vw, 26px);
+  letter-spacing: -0.04em;
+}
+.bsIdentity span,
+.bs .bsHint,
+.bs .bsFoot,
+.bs .bsSource p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--sub);
+}
+.bs .bsFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.bs .bsFields label {
+  font-size: 12px;
+  min-width: 0;
+  color: var(--sub);
+}
+.bs .bsFields :is(input, select) {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+.bs .bsFields .bsHint {
+  grid-column: 1/-1;
+}
+.bsFrames.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bs .bsCanvas {
+  height: clamp(530px, 67vh, 830px);
+  border: var(--hair);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--sink);
+  display: flex;
+  justify-content: center;
+  isolation: isolate;
+}
+.bs .bsCanvas iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.bs .bsCanvas.isPhone iframe {
+  max-width: 390px;
+}
+.bs .bsFoot {
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+}
+.bs .bsFoot a,
+.bs .bsFoot b {
+  color: var(--label);
+  display: inline;
+}
+.bs .bsFoot a:hover {
+  text-decoration: underline;
+}
+.bs .bsSource {
+  margin: 16px 0 0;
+}
+.bs .bsSource pre {
+  background: var(--sink);
+  border: var(--hair);
+  max-height: 354px;
+  overflow: auto;
+  border-radius: 12px;
+  margin: 12px 0;
+  padding: 16px;
+  font:
+    13px/1.6 Consolas,
+    monospace;
+  white-space: pre;
+  user-select: text;
+}
+.bs .bsDialog {
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: var(--surface7);
+  border: var(--hair);
+  border-radius: 20px;
+  padding: 16px;
+  color: var(--label);
+}
+.bsDialog::backdrop {
+  background: #080812ba;
+}
+.bsDialog .bsCanvas {
+  height: calc(96dvh - 106px);
+}
+.bsEntry a {
+  margin: 14px 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.bsApplied {
+  padding: 18px 0;
+  border-block: var(--hair);
+  margin: 18px 0;
+}
+.bsApplied .aRow {
+  margin-bottom: 14px;
+}
+@media (min-width: 901px) {
+  .brandDocs .bdList {
+    max-height: min(86vh, 980px);
+    position: sticky;
+    top: 80px;
+  }
+}
+@media (max-width: 900px) {
+  .bsColumn {
+    padding: 14px 0;
+  }
+  .bs .bsActions {
+    max-width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .bsFrames.dual {
+    display: flex;
+    flex-direction: column;
+  }
+  .bs .bsCanvas {
+    height: 620px;
+  }
+  .bs .bsControls .bsActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1 1 100%;
+  }
+  .bs .bsApply {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .bs .bsControls select {
+    flex: 1;
+    min-width: 0;
+  }
+  .bs .bsFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bs .bsDialog {
+    padding: 8px;
+  }
+  .bsApplied .aRow {
+    flex-wrap: wrap;
+  }
+  .bs .bsActions button {
+    min-height: 40px;
+  }
+}
+
+.aStudio .bs .bsApply select {
+  width: auto;
+  max-width: 145px;
+}
+.bs .bsApply {
+  flex-wrap: nowrap;
+}
+.bsActions button:focus-visible,
+.bs select:focus-visible,
+.bs input:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 2px;
+}
+.bs .bsIdentity span {
+  font-variant-numeric: tabular-nums;
+}
+.bs .bsDialog {
+  color-scheme: inherit;
+}
+.bs .bsDialog iframe {
+  height: 100%;
+}
+@media (max-width: 420px) {
+  .bs .bsApply {
+    flex-wrap: wrap;
+  }
+  .bs .bsIdentity {
+    line-height: 1.5;
+  }
+}

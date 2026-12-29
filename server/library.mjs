@@ -1,3 +1,5 @@
+import {study,recipe,searchStudies,previewLink} from "../src/brands.mjs";
+import {renderStudy,studyFiles} from "../src/stage12.mjs";
 import { account, origin, shared } from "./auth.mjs";
 import { publicData, canExport, canPreview } from "./public-data.mjs";
 import http from "node:http";
@@ -103,7 +105,22 @@ export function library(req, res, internal = false) {
       q = Object.fromEntries(u.searchParams);
     if (v !== "v1" || parts.length > 4) return send({ error: "未知接口" }, 404);
     if (route === "health")
-      return send({ ready: true, version: "11.0", api: base });
+      return send({ ready: true, version: "12.0", api: base });
+    if(route==="brands"){
+      if(!id) return send(searchStudies(q.q||q.query||""));
+      if(!study(id)) return send({error:"Unknown brand"},404);
+      const mix={base:id};
+      for(const key of ["color","typeface","shape","motion"])if(q[key]){
+        if(!study(q[key]))return send({error:"Unknown donor"},400);
+        mix[key]=q[key];
+      }
+      if(!op)return send({...recipe(mix),preview:previewLink(id)});
+      if(!account(req))return send({error:"请登录后获取文件"},401);
+      const key=({html:"index.html",css:"style.css",md:"DESIGN.md",react:"Study.jsx",js:"interaction.js"})[op];
+      if(typeof key!=="string")return send({error:"Unknown format"},404);
+      download(id+"-"+key,"application/octet-stream");
+      return res.end(studyFiles(renderStudy(mix))[key]);
+    }
     if (route === "search") return send(search(q));
     if (route === "references") return send(directory().map(row => canPreview(row.id) ? row :
       {...row, media: null, mobile: null, medium: null, embed: false, previewReady: false}));

@@ -1,0 +1,134 @@
+anthropic|journal|sun|essay|The intelligence question|Field notes on models, agency and our evolving relationship with machines.|Read essay|Frontiers;Interpretability;Society|drift
+character|lounge|faces|talk|Who shall we meet?|Start a conversation with a guide from another world.|Message|Nova · astronomer;Uma · poet;Orin · cartographer|spring
+claude|room|ember|talk|Good morning, Aria|Where should we start today?|Send|Outline a story;Draft a brief;Plan a sprint|bloom
+cohere|diptych|cells|compare|Intelligence in context.|Compare three approaches to understanding your documents.|View results|Embed;Rerank;Generate|unfold
+deepseek|focus|ocean|talk|Explore an idea|Choose a starting point or write your own prompt.|Ask|Reason;Explore;Compose|type
+elevenlabs|console|wave|timeline|A voice for every story|Explore the timing and cadence of a spoken passage.|Play motion|Alba · calm;Ren · bright;Ember · deep|pulse
+gemini|halo|prism|talk|Hello, Mira|What would you like to explore?|Start|Make a plan;Learn a skill;Write a poem|bloom
+huggingface|directory|blocks|find|Open model library|Discover models by capability and size.|View model|Vision / 2B;Audio / 6B;Language / 9B|snap
+jobright|inbox|target|tasks|Opportunities|A shortlist tailored to your next role.|Shortlist|Product designer;Design engineer;Motion artist|slide
+langchain|blueprint|network|flow|From input to insight|Trace the stages of a retrieval pipeline.|Run step|Connect dataset;Retrieve context;Compose answer|trace
+midjourney|mosaic|dunes|gallery|Imagined worlds|A visual notebook of light, terrain and time.|Save work|Tidal basin;After the storm;Nightfall|drift
+minimax|stage|portal|make|Bring an idea to life|Build a visual study with layers of motion.|Compose|Video;Image;Agent|zoom
+mistral.ai|poster|steps|compare|Intelligence for builders|Find a model for your next release.|Compare models|Small;Medium;Large|snap
+ollama|manual|cube|find|Run models locally|Inspect an example manifest. Nothing is installed.|Show command|lark:3b;pine:8b;snow:12b|type
+openai|canvas|mist|talk|What are you working on?|A space for writing, planning and open questions.|Send|Brainstorm;Summarize;Explore|unfold
+opencode.ai|terminal|mesh|code|A terminal for ideas|Follow a patch from plan to review.|Run check|plan.md;index.ts;spec.ts|type
+perplexity|search|orbit|find|What do you want to know?|Explore a small index of research notes.|Open result|Lunar missions;Ocean depths;Polar climate|fade
+replicate|workbench|marble|make|A study in texture|Test the same prompt on three visual processes.|Run model|Mineral;Contour;Diffusion|trace
+runwayml|cinema|film|timeline|A world in motion|Storyboards for the next cut.|Play motion|Shot 01 · Pool;Shot 02 · Wind;Shot 03 · Lake|drift
+together.ai|horizon|rays|compare|Build at any scale.|Plan a compute environment for your next experiment.|Compare|Serverless;Dedicated;Cluster|zoom
+v0|studio|windows|make|What will you build?|Sketch a working concept in the browser.|Generate|Landing page;Dashboard;Portfolio|bloom
+voltagent|blueprint|nodes|flow|Agents, connected.|Observe messages passing between tools and agents.|Trace step|Planner;Tool call;Evaluation|pulse
+x.ai|space|eclipse|talk|Ask the universe|Follow a question to its next frontier.|Ask|Deep space;Physics;Time|zoom
+bitbucket|review|branch|code|Pull requests|A small change is ready for review.|Approve patch|fix/navigation;feat/preview;docs/setup|slide
+cursor|diptych|meadow|code|Build in flow.|Explore a change across files in a working editor.|Apply edit|main.ts;theme.css;index.html|type
+expo|device|phone|build|From code to device|Preview your release across platforms.|Start build|iOS;Android;Web|spring
+github|repo|branch|code|atlas / observatory|Browse files and review a proposed change.|Review changes|README.md;app.ts;tokens.css|snap
+gitlab|horizon|orbit|build|Ship with confidence|Watch a release move from commit to production.|Run pipeline|Test;Package;Release|trace
+jenkins|legacy|gears|build|Build history|Monitor jobs and replay a build.|Build now|Nightly;Integration;Release|snap
+lovable|halo|coral|make|Turn a thought into a product|Start with an idea for your next app.|Create|Travel planner;Home studio;Recipe book|bloom
+nuxt|manual|mountain|code|Start with a route|Read a guide and check your file structure.|Preview route|app.vue;pages;server|trace
+raycast|palette|beams|find|Keep your hands on the keys|Filter commands, then open one.|Run shortcut|New note;Pick a color;Start timer|spring
+replit|workbench|windows|code|Build together|Edit a project and inspect its output.|Run preview|main.py;view.html;theme.css|type
+retool|studio|blocks|edit|Internal tool builder|Arrange a workspace for operations.|Save draft|Inventory;Orders;Returns|slide
+storybook|inspector|shapes|edit|Component library|Tune a component in isolation.|Save example|Button;Badge;Notice|spring
+superhuman|inbox|plume|mail|Inbox zero|Resolve the messages that need a reply.|Archive|Launch notes;Editorial update;Design feedback|fade
+svelte|split|ribbon|code|Write less, see more|Change a value and inspect the output.|Run example|Counter;Greeting;Motion|zoom
+tailwindcss|inspector|tiles|code|Style in place|Compare a few utility combinations.|Apply class|rounded;tracking;shadow|snap
+vercel|launch|summit|build|Ready to deploy|Follow a preview build, step by step.|Deploy preview|Build;Checks;Publish|trace
+vite|poster|prism|build|Fast by design|Check a development build and examine the modules.|Start server|Transform;Bundle;Preview|pulse
+warp|terminal|flame|flow|Session 07|Replay an example workflow in the terminal.|Next command|git status;unit tests;preview|type
+algolia|search|tiles|find|Search the collection|Type to filter products and inspect a result.|View product|Studio stool;Desk light;Oak shelf|snap
+circleci|timeline|track|build|Release train|Follow the workflow and inspect each job.|Run jobs|Install;Test;Deploy|trace
+clickhouse|terminal|bars|query|Query playground|Explore sample event data by selecting an aggregate.|Run query|Sessions;Events;Latency|type
+composio|timeline|icons|flow|Connect your tools|Prepare a simulated integration in three steps.|Connect step|Choose tools;Map data;Verify|spring
+databricks|workbench|layers|query|Lakehouse notebooks|Inspect a small dataset by field.|Run cell|Source;Region;Revenue|snap
+docker|directory|boxes|build|Container registry|Review an image and simulate its lifecycle.|Start container|Fetch;Create;Run|slide
+hashicorp|spread|cube|flow|Infrastructure, defined.|Preview changes to a staging environment.|Plan change|Initialize;Plan;Apply|trace
+mixpanel|ledger|steps|chart|Conversion path|Compare how visitors move through the product.|See breakdown|Visit;Activate;Retain|bloom
+mongodb|device|leaf|query|Find your data|Try a collection query on a sample document.|Find records|Users;Teams;Activity|unfold
+netlify|launch|network|build|Deploy a site|Run through the checks for a new branch.|Start deploy|Queue;Process;Go live|pulse
+oracle|journal|dunes|essay|The connected enterprise|A field guide to cloud migration.|Read report|Planning;Operations;Analytics|drift
+planetscale|repo|rings|query|Branch overview|Compare query results across database branches.|Inspect branch|main;staging;feature|slide
+posthog|legacy|steps|chart|Product insights|Explore a test funnel in a miniature analytics console.|View events|Traffic;Signups;Returning|snap
+prisma|split|crystal|query|From schema to results|Switch a table and inspect a typed result.|Run query|Project;Member;Comment|type
+sanity|inspector|paper|edit|Content studio|Compose the next issue and see it take shape.|Publish draft|Story;Contributor;Collection|fade
+sentry|review|rays|tasks|Issue stream|Triage errors from the new release.|Resolve|Unhandled promise;Image timeout;Invalid route|pulse
+snowflake|stage|snow|chart|Data in motion|See how workloads change across regions.|Open report|Compute;Storage;Sharing|drift
+supabase|console|database|query|Table editor|Filter example records from the project database.|Run selection|Studios;Members;Projects|snap
+arc|device|prism|tabs|Spaces|Switch workspaces without losing your place.|Pin this space|Research;Personal;Studio|spring
+basecamp|paper|meadow|tasks|Summer fieldwork|Check off a milestone for the team.|Complete|Book location;Plan shoot;Edit story|unfold
+cal|calendar|clock|book|Design review|Pick a time for a 30-minute conversation.|Book time|09:30;11:00;15:30|slide
+gamma|deck|coral|edit|Pitch studio|Set the mood for your presentation.|Save slide|Intro;Concept;Next steps|zoom
+gitbook|manual|paper|essay|Getting started|Explore the handbook and follow a guide.|Read guide|Quick start;Structure;Publishing|fade
+intercom|focus|wave|talk|Help center|Choose a topic or start a message.|Send|Getting started;Account;Support|slide
+linear.app|board|track|tasks|Product cycles|Plan a release and move issues to Done.|Complete issue|Polish command menu;Review API;Ship mobile|snap
+loom|cinema|portal|timeline|Team walkthrough|Jump to a chapter on the visual timeline.|Play motion|Welcome;Prototype;Recap|unfold
+mintlify|directory|mountain|find|Documentation|Look up a guide in the workspace.|Read topic|Setup;API reference;Examples|fade
+monday|table|blocks|tasks|Campaign calendar|Move the launch plan forward.|Mark ready|Copy review;Visuals;Schedule|spring
+notion|paper|book|edit|Team handbook|Edit a page and preview the updated document.|Save page|Weekly memo;Projects;Roadmap|fade
+resend|split|beam|mail|Mail delivery|Inspect a message and run a test send.|Send test|Welcome;Receipt;Verification|trace
+sap|table|network|query|Order management|Explore operational records by department.|Show records|Procurement;Sales;Warehouse|slide
+slack|console|tiles|talk|Team channels|Post a local message to a channel.|Post message|# design;# launches;# studio|spring
+todoist|board|leaf|tasks|Today|Finish an item and track your progress.|Complete|Plan the day;Review notes;Call the team|pulse
+zapier|stage|chain|flow|Build a workflow|Run an example automation, one action at a time.|Run next|New form;Add row;Notify team|unfold
+airtable|table|tiles|edit|Creative inventory|Select a record and edit its display title.|Update record|Photography;Illustration;Motion|slide
+clay|poster|cells|flow|A richer list|Connect and enrich contacts in three stages.|Enrich|Source;Match;Review|spring
+dribbble|shelf|coral|gallery|Creative picks|Collect poster designs in a personal shortlist.|Save design|Objects;Lettering;Landscapes|bloom
+figma|studio|shapes|edit|Design playground|Choose an object and adjust its caption.|Save frame|Frame 01;Frame 02;Frame 03|spring
+framer|canvas|orb|make|Publish the unexpected.|Design a visual direction with a few words.|Generate study|Chrome;Light;Noir|zoom
+miro|board|paper|edit|Discovery workshop|Capture an idea on the board.|Add note|Questions;Insights;Actions|spring
+sketch|device|crystal|edit|Build a symbol|Create and test a component variation.|Create symbol|Icon;Control;Panel|unfold
+webflow|workbench|windows|edit|Page designer|Change a section in the visual editor.|Save section|Home;Work;Contact|snap
+binance|ticker|bars|chart|Market overview|Explore synthetic market movements.|Inspect pair|AX / USD;RK / USD;VO / USD|pulse
+chase|ledger|sky|chart|Account activity|Break down spending by period.|View summary|Week;Month;Quarter|slide
+coinbase|diptych|coin|chart|Watchlist|A fictional portfolio with interactive ranges.|Explore range|1D;1W;1M|unfold
+kraken|halo|orb|chart|Market pulse|Compare sample assets on a live canvas.|View trend|Luna;North;Vista|bloom
+mastercard|split|circles|cards|One card, many uses|Preview a card finish and spending tools.|Select card|Travel;Everyday;Studio|drift
+mercury|metrics|rings|chart|Cash flow|Review an example operating account.|Open details|Inflow;Outflow;Balance|fade
+nerdwallet|directory|leaf|compare|Find a better fit|Compare sample card benefits side by side.|View benefits|Travel;Rewards;Cashback|snap
+paypal|device|card|cards|One wallet|Choose a digital card and inspect its controls.|Set preferred|Primary;Reserve;Travel|slide
+ramp|console|rays|tasks|Expense review|Review three receipts in the demo inbox.|Approve expense|Studio rental;Hardware;Rail ticket|type
+revolut|stage|card|cards|Your card, your way|Try a different surface and pick your favorite.|Choose finish|Graphite;Lilac;Pearl|zoom
+squareup|checkout|terminal|shop|Countertop kit|Select a point-of-sale device for your desk.|Add to bag|Reader;Terminal;Stand|snap
+stripe|gradient|ribbon|chart|Payments in motion|Explore a sample payments dashboard by period.|View payments|Today;7 days;30 days|unfold
+wise|exchange|globe|convert|Across borders.|Adjust an example amount and see the conversion.|Review transfer|EUR;GBP;JPY|spring
+airbnb|market|villa|stay|Find a place to stay|Explore a destination and select arrival dates.|View dates|Kyoto;Lisbon;Oslo|spring
+meta|device|visor|product|A new perspective|Explore a spatial display in three finishes.|Configure|Chalk;Slate;Ocean|bloom
+mydealz|shelf|boxes|shop|Deal board|Compare featured products and save an item.|Save deal|Headset;Camera;Speaker|snap
+nike|poster|shoe|shop|Built for distance.|Choose your size and add a running shoe.|Add to bag|EU 40;EU 42;EU 44|snap
+shopify|launch|bag|shop|Open for business|Try a storefront and inspect your basket.|Add to cart|Canvas tote;Carryall;Shopper|zoom
+starbucks|diptych|cup|shop|A little ritual|Choose the size of your seasonal drink.|Add drink|Small;Medium;Large|drift
+ysl|lookbook|bag|shop|Collection 07|A study of structure and leather.|Add to selection|Onyx;Cream;Bordeaux|fade
+1win|ticker|track|tabs|Match center|Follow fictional match results across leagues.|Follow event|Football;Tennis;Basketball|pulse
+aljazeera|news|sky|essay|The changing coast|Stories of the communities who live by the sea.|Read story|World;Climate;Culture|slide
+apple|showroom|phone|product|Designed in light.|Explore a pocket display in three finishes.|Configure|Silver;Midnight;Lagoon|unfold
+dji|panorama|drone|product|Above the horizon|Explore an aerial camera in changing light.|Inspect kit|Summit;Valley;Dusk|drift
+ghost|journal|ocean|mail|Letters from the edge|Preview the next edition of a field journal.|Save edition|Travel;Design;Culture|fade
+hp|split|laptop|product|Made to move|Compare notebook configurations.|Choose model|Air;Studio;Pro|slide
+ibm|grid|layers|essay|Systems for scale|A technical library for enterprise teams.|Read research|Computing;Automation;Security|snap
+nvidia|panorama|chip|compare|Beyond the frame|Examine a graphics workstation across three workloads.|Compare|Rendering;Training;Simulation|trace
+oura|lookbook|ring|product|Find your rhythm|Choose a finish for your daily companion.|Select ring|Gold;Titanium;Black|drift
+pinterest|mosaic|villa|gallery|Ideas for later|Collect a visual direction for your next project.|Save pin|Interiors;Nature;Objects|spring
+playstation|cinema|controller|product|Step into a new world|Explore three controller finishes.|Choose color|Ice;Azure;Ember|zoom
+spacex|space|rocket|timeline|Launch window|Move through a simulated flight timeline.|Play motion|Liftoff;Ascent;Orbit|trace
+spotify|shelf|disc|playlist|Evening rotation|A silent visual playlist. Explore artwork and time.|Start motion|Afterglow;Night bus;Mirage|bloom
+suno|console|disc|playlist|Listening room|An interactive, silent visualization of three sessions.|Start motion|Paper skies;Sea glass;Rosewood|pulse
+theverge|news|prism|essay|The next interface|How creative tools are changing the way we work.|Open feature|Tech;Design;Science|zoom
+threads|feed|faces|talk|Conversations|Post to a local topic and see the thread change.|Post|Following;Design;Photography|slide
+uber|map|street|ride|Where to?|Select a route and preview a pickup.|Plan ride|Station;Museum;Harbor|trace
+vodafone|checkout|phone|compare|Stay connected|Compare sample monthly bundles.|Choose plan|5 GB;20 GB;Unlimited|slide
+wired|journal|mesh|essay|A machine for seeing|An independent issue on the future of creative technology.|Read feature|Ideas;Science;Culture|snap
+deloitte|grid|network|essay|Changing perspectives|Practical insights for growing organizations.|Read insight|Strategy;Operations;People|unfold
+mckinsey|spread|waves|essay|What comes next|Exploring how organizations adapt to change.|Explore insight|Industries;Growth;Leadership|drift
+palantir|blueprint|globe|query|Operations map|Inspect connections between example datasets.|Run analysis|Assets;Sites;Routes|trace
+bmw|panorama|sedan|car|A different drive|Choose a finish and build your touring configuration.|Configure|Alpine;Midnight;Baltic|slide
+bmw-m|poster|coupe|car|The racing line|Explore a performance package.|Build model|Track;Sport;Tour|snap
+bugatti|lookbook|speed|car|Sculpted by air|An atelier for a hand-finished grand tourer.|Discover|Satin;Ocean;Noir|drift
+ferrari|cinema|race|car|Born of speed|Select a racing finish and inspect the build.|Discover|Rosso;Giallo;Nero|zoom
+lamborghini|stage|wedge|car|Form in motion|Choose a finish for a low-slung supercar.|Build yours|Solar;Slate;Ice|pulse
+renault|split|compact|car|Electric city|Explore an electric compact and its options.|Choose finish|Citron;Sky;Cloud|spring
+tesla|showroom|touring|car|Model Aurora|Explore the electric touring edition.|Configure|Pearl;Stealth;Crimson|fade
+dell-1996|legacy|desktop|product|Computer catalog|Browse the office computer range.|Show specs|Home PC;Office;Workstation|snap
+nintendo-2001|legacy|controller|tabs|Weekend arcade|Browse fictional releases and save a favorite.|Save game|Star court;Speed circuit;Pocket park|spring

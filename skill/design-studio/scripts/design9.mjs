@@ -1,3 +1,4 @@
+import {brandTheme,brandNotes} from "./brands.mjs";
 import { plan, draftRisks } from "./advisor.mjs";
 // The web workbench and the offline Skill run these same reproducible checks.
 export const layouts = {
@@ -217,14 +218,14 @@ export function canonical(value) {
   );
 }
 export function compare(a, b, themes) {
-  const x = themes.find((t) => t.slug === a.theme),
-    y = themes.find((t) => t.slug === b.theme);
+  const x = brandTheme(a.brands?.[a.concept],themes.find((t) => t.slug === a.theme)),
+    y = brandTheme(b.brands?.[b.concept],themes.find((t) => t.slug === b.theme));
   const together = [...new Set(a.refs)].filter((id) => b.refs.includes(id));
   const union = new Set([...a.refs, ...b.refs]).size;
   const parts = {
     references: union ? Math.round((40 * together.length) / union) : 0,
     layout: Object.hasOwn(layouts, a.layout) && a.layout === b.layout ? 20 : 0,
-    theme: x && y ? (x.slug === y.slug ? 25 : x.genre === y.genre ? 10 : 0) : 0,
+    theme: x && y ? (canonical(x.brand||x.slug) === canonical(y.brand||y.slug) ? 25 : x.genre === y.genre ? 10 : 0) : 0,
     display: x && y && x.display.face === y.display.face ? 10 : 0,
     tone: x && y && x.dark === y.dark ? 5 : 0,
   };
@@ -257,7 +258,7 @@ export function evaluate(d, rules) {
 }
 export function report(d, k, guides, works, en = false) {
   const f = (a) => a[+en],
-    t = k.themes.find((x) => x.slug === d.theme),
+    t = brandTheme(d.brands?.[d.concept],k.themes.find((x) => x.slug === d.theme)),
     { rows, failed, remaining } = evaluate(d, k.rules);
   const links = (g) =>
     [g.name, g.author, g.reference, g.site, g.license, g.licenseURL, g.notice]
@@ -281,7 +282,7 @@ export function report(d, k, guides, works, en = false) {
   lines.push(
     "",
     "## " + t.name,
-    themeLink(
+    t.brand?brandNotes(t.brand):themeLink(
       guides.find((g) => g.key === "hallmark"),
       t,
     ),

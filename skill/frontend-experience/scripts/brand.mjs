@@ -1,3 +1,5 @@
+import {searchStudies,cleanMix,recipe,previewLink} from "./brands.mjs";
+import {renderStudy,studyFiles} from "./stage12.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -16,7 +18,7 @@ function fail(note) {
 }
 if (args.includes("--help") || !args.length) {
   console.log(
-    "node scripts/brand.mjs [--stats | query | --id linear.app [--read | --section Typography] [--root directory]]",
+    "node scripts/brand.mjs [--stats | query | --id stripe --format html|css|js|json|md|react [--color nike --typeface anthropic --shape apple --motion airbnb --name Demo --type shop --out demo.html] | --id linear.app [--read | --section Typography] [--root directory]]",
   );
 } else if (args.includes("--stats")) {
   console.log(
@@ -31,11 +33,20 @@ if (args.includes("--help") || !args.length) {
       license: "MIT",
     }),
   );
+} else if(args.includes("--format")){
+ const base=opt("--id");
+ const fields=["color","typeface","shape","motion"];
+ const mix=cleanMix({base,...Object.fromEntries(fields.filter(k=>args.includes("--"+k)).map(k=>[k,opt("--"+k)]))});
+ const project=opt("--name")?{name:opt("--name"),type:opt("--type")||"brand",brief:opt("--brief")||"",target:opt("--target")||"",cta:opt("--cta")||"",en:args.includes("--en")}:null;
+ const key=({html:"index.html",react:"Study.jsx",css:"style.css",js:"interaction.js",md:"DESIGN.md",json:"profile.json"})[opt("--format")];
+ if(typeof key!=="string")fail("Unknown format");
+ const file=studyFiles(renderStudy(mix,project))[key];
+ if(opt("--out"))fs.writeFileSync(opt("--out"),file,{flag:"wx"});else process.stdout.write(file);
 } else if (args.includes("--read") || args.includes("--section")) {
   const r = data.items.find((r) => r.id === opt("--id"));
   if (!r || !/^[\w-]+(?:\.[\w-]+)*$/.test(r.id))
     fail("Provide an indexed --id");
-  const config = new URL("../local.json", import.meta.url);
+  const config = new URL(fs.existsSync(new URL("../local.json",import.meta.url))?"../local.json":"../../frontend-experience/local.json", import.meta.url);
   const dir =
     opt("--root") ||
     process.env.DESIGN_MD_ROOT ||
@@ -75,10 +86,11 @@ if (args.includes("--help") || !args.length) {
   );
 } else {
   const query = args.join(" ").toLowerCase();
+  const hits=new Set(searchStudies(query).map(x=>x.id));
   const items = data.items.filter((r) =>
     opt("--id")
       ? r.id === opt("--id")
-      : [
+      : hits.has(r.id)||[
           r.id,
           r.title,
           ...r.palette,
@@ -94,7 +106,7 @@ if (args.includes("--help") || !args.length) {
   console.log(
     JSON.stringify(
       items.map((r) => ({
-        id: r.id,
+        id: r.id, preview: previewLink(r.id), layout:recipe({base:r.id}).layout, motion:recipe({base:r.id}).motion, task:recipe({base:r.id}).task,
         title: r.title,
         group: data.groups[r.group],
         palette: r.palette,

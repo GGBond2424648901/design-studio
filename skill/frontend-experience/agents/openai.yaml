@@ -1,4 +1,4 @@
 interface:
-  display_name: "前端开发经验"
+  display_name: "前端开发经验 2.0"
   short_description: "检索品牌设计研究，落地 Web 控件、交互反馈、无障碍与性能复测"
   default_prompt: "使用 $frontend-experience 优化当前项目的操作层，检查布局位移和触控反馈。"

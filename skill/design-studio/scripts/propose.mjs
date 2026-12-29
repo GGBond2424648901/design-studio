@@ -1,3 +1,4 @@
+import {cleanMix} from "./brands.mjs";
 import fs from "node:fs";
 import { parseArgs } from "node:util";
 import {
@@ -20,6 +21,7 @@ const { values: o } = parseArgs({
   options: Object.fromEntries([
     ...["help", "en", "motion", "json"].map((k) => [k, { type: "boolean" }]),
     ...[
+      "brand","color","shape","typeface","tempo",
       "name",
       "brief",
       "type",
@@ -57,6 +59,12 @@ const data = o.project ? read(o.project) : {},
   };
 for (const key of ["name", "type", "brief", "cta", "target", "direction"])
   if (o[key] !== undefined) d[key] = o[key];
+if(o.brand){
+ const mix=cleanMix(Object.fromEntries(Object.entries({base:o.brand,color:o.color,shape:o.shape,typeface:o.typeface,motion:o.tempo}).filter(([,v])=>v)));
+ const slot=o.select||d.concept||recommend(d);
+ if(!conceptIds.includes(slot))throw Error("Unknown proposal");
+ d.brands={...d.brands,[slot]:mix};
+}
 const en = !!o.en,
   k = ref("knowledge9"),
   pool = catalog(ref("library93")),

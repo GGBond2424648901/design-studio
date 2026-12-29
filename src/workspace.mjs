@@ -1,9 +1,10 @@
+import {validBrands} from "./brands.mjs";
 import { archive, canonical, types, layouts } from "./design9.mjs";
 const object = (x) => x && typeof x === "object" && !Array.isArray(x);
 export function validDocument(value, themes) {
   function valid(d) {
     return (
-      object(d) &&
+      object(d) && validBrands(d.brands) &&
       Object.hasOwn(types, d.type) &&
       Object.hasOwn(layouts, d.layout) &&
       themes.some((t) => t.slug === d.theme) &&

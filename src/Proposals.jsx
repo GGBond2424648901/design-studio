@@ -1,3 +1,4 @@
+import {AppliedStudy} from "./BrandStudio";
 import React, { useState, useMemo, useDeferredValue } from "react";
 import {
   ArrowUpRight,
@@ -569,6 +570,7 @@ export default function Proposals({ a, Preview }) {
           </article>
         ))}
       </div>
+      <AppliedStudy p={selected} a={a}/>
       <div className="rationale93">
         <div className="top93">
           <h3>

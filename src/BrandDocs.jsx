@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { Copy, Download, ArrowUpRight } from "lucide-react";
 import db from "../skill/frontend-experience/references/brand-docs.json";
 import "./brandDocs.css";
+import BrandStudio from "./BrandStudio";
+import {study} from "./brands.mjs";
 
 function detailUrl(item) {
   return db.repo + "/blob/" + db.rev + "/design-md/" + item.id + "/DESIGN.md";
@@ -150,16 +152,19 @@ function Document({ item, l, deliver }) {
     </article>
   );
 }
-export default function BrandDocs({ a: { en, l, deliver } }) {
+export default function BrandDocs({ a }) {
+ const {en,l,deliver}=a;
+ const route=()=>location.hash.split("?")[0].split("/")[3]||"linear.app";
   const [q, query] = useState(""),
     [type, select] = useState(""),
-    [id, pick] = useState("linear.app");
+    [id, pick] = useState(route);
+ useEffect(()=>{const sync=()=>{query("");select("");pick(route())};window.addEventListener("hashchange",sync);return ()=>window.removeEventListener("hashchange",sync)},[]);
   const items = db.items.filter(
     (item) =>
       (type === "" || +type === item.group) &&
       [
         item.id,
-        item.title,
+        item.title,study(item.id)?.layout,study(item.id)?.motion,study(item.id)?.task,study(item.id)?.head,
         ...item.fonts,
         ...item.palette,
         ...item.topics,
@@ -186,7 +191,7 @@ export default function BrandDocs({ a: { en, l, deliver } }) {
     <section className="brandDocs">
       <div className="aRow">
         <h2>
-          {l("品牌设计研究", "Brand studies")}{" "}
+          {l("品牌试衣间", "Brand playground")}{" "}
           <small aria-live="polite">
             {items.length} / {db.items.length}
           </small>
@@ -224,7 +229,7 @@ export default function BrandDocs({ a: { en, l, deliver } }) {
             {items.map((x) => (
               <button
                 key={x.id}
-                onClick={() => pick(x.id)}
+                onClick={() => {pick(x.id);history.replaceState(history.state,"","#workshop/themes/docs/"+x.id)}} data-study={x.id}
                 aria-pressed={x === active}
               >
                 {x.title}
@@ -236,7 +241,7 @@ export default function BrandDocs({ a: { en, l, deliver } }) {
               </button>
             ))}
           </div>
-          <Document key={active.id} item={active} l={l} deliver={deliver} />
+          <div className="bsColumn"><BrandStudio a={a} id={active.id}/><Document key={active.id} item={active} l={l} deliver={deliver} /></div>
         </div>
       ) : (
         <div className="aBtns">

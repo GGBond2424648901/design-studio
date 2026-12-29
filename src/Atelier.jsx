@@ -1,3 +1,4 @@
+import {brandTheme} from "./brands.mjs";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   LayoutDashboard,
@@ -62,7 +63,7 @@ const tabs = [
   ["tools", "来源与工具", "Sources & tools", Library],
 ];
 const path = (id) => "#workshop" + (id ? "/" + id : "");
-const active = () => location.hash === "#workshop/themes/docs" ? "themes" : tabs.find((t) => path(t[0]) === location.hash)?.[0] || "";
+const active = () => location.hash.startsWith("#workshop/themes/docs") ? "themes" : tabs.find((t) => path(t[0]) === location.hash)?.[0] || "";
 const genre = {
   editorial: ["编辑出版", "Editorial"],
   playful: ["活力趣味", "Playful"],
@@ -620,16 +621,16 @@ function Mood({ a }) {
 }
 function Themes({a}) {
  const {l}=a
- const [docs,open]=useState(()=>location.hash===path('themes/docs'))
+ const [docs,open]=useState(()=>location.hash.startsWith(path('themes/docs')))
  useEffect(()=>{
-   const sync=()=>open(location.hash===path('themes/docs'))
+   const sync=()=>open(location.hash.startsWith(path('themes/docs')))
    window.addEventListener("hashchange",sync)
    return ()=>window.removeEventListener("hashchange",sync)
  },[])
  return <>
    <div className="aBtns" style={{marginBlock:"4px 20px"}}>
      <a className={docs?"":"aPrimary"} aria-current={docs?undefined:'page'} href={path("themes")}><Palette size={15}/>{l("可用主题","Themes")}</a>
-     <a className={docs?"aPrimary":""} aria-current={docs?'page':undefined} href={path("themes/docs")}><BookOpen size={15}/>{l("品牌研究","Brand studies")} · DESIGN.md</a>
+     <a className={docs?"aPrimary":""} aria-current={docs?'page':undefined} href={path("themes/docs")}><BookOpen size={15}/>{l("品牌试穿","Brand playground")} · 134</a>
    </div>
    {docs?<React.Suspense fallback={<p role="status">{l("加载品牌研究…","Loading studies…")}</p>}><BrandDocs a={a}/></React.Suspense>:<BrandThemes a={a}/>}
  </>
@@ -686,7 +687,7 @@ function BrandThemes({ a }) {
             <button
               key={x.slug}
               onClick={() => {
-                set({ theme: x.slug });
+                const brands={...d.brands};delete brands[d.concept];set({ theme: x.slug,brands });
                 a.flash(l("已应用至情绪板 · ", "Applied to board · ") + x.name);
               }}
               aria-pressed={x.slug === t.slug}
@@ -1330,7 +1331,7 @@ function Desk({ options, storeKey }) {
         return;
       }
       const url = URL.createObjectURL(
-          new Blob([content], { type: "text/plain;charset=utf-8" }),
+          new Blob([content], { type: file.endsWith('.zip')?'application/zip':'text/plain;charset=utf-8' }),
         ),
         a = document.createElement("a");
       a.href = url;
@@ -1364,7 +1365,7 @@ function Desk({ options, storeKey }) {
     deliver,
     restore,
     history,
-    t: themes.find((x) => x.slug === d.theme),
+    t: brandTheme(tab==="themes"?null:d.brands?.[d.concept],themes.find((x) => x.slug === d.theme)),
     edit: (key) => ({ value: d[key], set: (v) => set({ [key]: v }) }),
     reset: () => restore(Init([], en)),
     remove: (time) => {
@@ -1373,7 +1374,7 @@ function Desk({ options, storeKey }) {
     },
     md: (draft = d) => report(draft, k, guides, refs(draft.refs), en),
     credits:refs,
-    adopt(patch){const latest=store.getSnapshot().doc; const applied={...latest.d,...patch};if(write({...latest,d:applied,history:archive(archive(latest.history,latest.d),applied)}))flash(l("已应用方案并保存到设计历史","Applied and saved to history"))},
+    adopt(patch){const latest=store.getSnapshot().doc; const applied={...latest.d,...patch};if(write({...latest,d:applied,history:archive(archive(latest.history,latest.d),applied)})){flash(l("已应用方案并保存到设计历史","Applied and saved to history"));return true}return false},
     exportData: () =>
       JSON.stringify(
         {
@@ -1398,7 +1399,7 @@ function Desk({ options, storeKey }) {
       <div className="aRow aHeading">
         <h1>{l("设计工坊", "Design workshop")}</h1>
         <div className="aBtns">
-          <Sync
+          <a href="#workshop/themes/docs"><Palette size={15}/>{l("品牌试穿","Try styles")}</a><Sync
             store={store}
             state={state}
             l={l}

@@ -49,3 +49,29 @@ The seven interactive studies in public/lab/interactions.js and the shared mater
 Glass HQ · [Liquid Glass for the web](https://glassapp.dev/liquid-glass), [source](https://github.com/Glass-HQ/liquid-glass/tree/611e138bf58115d6ac7b9d7026aa0685ce7926f8). Two unmodified JS modules from @glass-hq/liquid-glass 0.1.3, copyright 2026 Glass HQ, are used only in the toolbar study. See [MIT license](public/lab/glass-hq/LICENSE.txt). The isolated demo and grouping on the homepage are by Design Studio. [Douasa](https://x.com/double_asa/status/2136793813272162596), [expanded notes](https://x.com/double_asa/status/2137569493551296690) and [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/materials) are linked for reference only. No article or Apple media included.
 
 [VoltAgent / awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475) supplies the independently authored studies. The derived search index includes the MIT license in skill/frontend-experience/references/brand-docs.json. Full studies load on demand from the pinned upstream. Trademarks, fonts, artwork and brand identity are excluded. No endorsement implied.
+
+## 12.0 · 品牌试穿
+
+界面场景、图形与交互由 Design Studio 独立编写，采用项目 MIT 许可。每个示例均为非官方设计演绎。品牌标识、专有字体和第三方媒体未随示例提供。[VoltAgent 的独立研究](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475) 对应 134 份固定版本的设计文档。作者、原文地址、校验值及 [MIT 声明](https://github.com/VoltAgent/awesome-design-md/blob/990a5dcc995de6690a4af28ad65c2cad0b2eb475/LICENSE) 见索引和导出。
+
+MIT License
+
+Copyright (c) 2026 VoltAgent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

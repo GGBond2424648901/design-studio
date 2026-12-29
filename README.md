@@ -1,4 +1,10 @@
-# Design Studio 11.0
+# Design Studio 12.0
+
+[体验品牌试穿](https://ggbond2424648901.github.io/design-studio/#workshop/themes/docs/linear.app) · [三个 Skill 的离线使用方法](skill/design-studio/references/playground.md)
+
+在设计工坊的品牌主题库中体验 134 套独立界面。切换到项目试穿，输入当前项目、任务和主行动。固定一个版本做对比，使用构图、色彩、字体、间距与圆角、动效五个来源组合一个方向。选择 A、B、C 或全部后应用。现有项目的提案、历史和云端同步复用原来的工作区。示例里的提交、支付、发布、AI 和播放均为本地演示。登录后可复制和下载可独立运行的 HTML、React 嵌入、样式、脚本、说明和许可。
+
+本地运行 npm run test:brands 检查研究、许可、导出和三个 Skill 一致性。可选执行 node tools/compile-studies.mjs /path/to/awesome-design-md 重新读取固定版本，逐个核验后按 tools/directions.tsv 的场景编译。完整原文不在构建包中。
 
 - [品牌研究](https://ggbond2424648901.github.io/design-studio/#workshop/themes/docs) 支持按行业、品牌、色值和字体检索。原文从固定版本的 GitHub 按需读取。使用 [前端开发经验 Skill](skill/frontend-experience/SKILL.md) 在本地检索和复用。
 - [液态玻璃](https://ggbond2424648901.github.io/design-studio/#lab/glass/center) 的折射对照提供 Glass HQ 实例。首页共用一个 CSS 材质工具栏，保持布局稳定。
@@ -68,7 +74,7 @@ npm start
 
 在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。线上登录后，情绪板、简报、主题、评审及历史按账户同步到 Supabase。打开工坊、切回页面及在线时定期检查更新，点击云朵按钮可以立即同步。离线编辑先留在浏览器，重连后提交。同时修改会把另一份草稿保存在历史中。访客项目仅在主动合并后上传。独立本机服务的账户单独保存。单个工坊的云端上限为 3 MiB，清理站点数据前请先确认已同步或导出。视觉分在本地按封面和动效代表帧计算，不上传图片，缺少预览时仅显示设计要素分。超过阈值只作提醒。
 
-[设计师 Skill 11.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+[设计师 Skill 12.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
 ## 9.2 自动评审与设计经验
 
 - [设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)根据项目、任务和阶段推荐最多四种方法。勾选的 UX 规范会保留。自动评审对问题给出证据与复核建议，不会自动给出人工通过结论。
