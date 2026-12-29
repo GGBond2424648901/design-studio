@@ -98,7 +98,9 @@ function fields(s) {
   };
   return variants[s.task] || "";
 }
+import {isFlagship,flagship} from "./flagship13.mjs";
 export function renderStudy(m, project = null) {
+  if(isFlagship(m.base))return flagship(m,project);
   const b = recipe(m);
   const s = project ? { ...b, ...trial(project), project: true } : b;
   const angle = project?.angle || m.angle;
@@ -164,5 +166,6 @@ export function studyFiles(view) {
     "README.md":
       "Open index.html offline. CSS and JS are embedded for portability. The separate files are editable copies. Study.jsx embeds the same document in React.\n\n" +
       credit,
+    ...(view.files13?.()||{}),
   };
 }

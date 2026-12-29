@@ -3,7 +3,7 @@ import { Copy, Download, ArrowUpRight } from "lucide-react";
 import db from "../skill/frontend-experience/references/brand-docs.json";
 import "./brandDocs.css";
 import BrandStudio from "./BrandStudio";
-import {study} from "./brands.mjs";
+import { study, experience } from "./brands.mjs";
 
 function detailUrl(item) {
   return db.repo + "/blob/" + db.rev + "/design-md/" + item.id + "/DESIGN.md";
@@ -41,15 +41,8 @@ function Document({ item, l, deliver }) {
       });
       if (!reply.ok) throw Error();
       const text = (await reply.text()).replace(/\r\n/g, "\n");
-      const bytes = await crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(text),
-      );
-      if (
-        Array.from(new Uint8Array(bytes), (n) =>
-          n.toString(16).padStart(2, "0"),
-        ).join("") !== item.hash
-      )
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      if (Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, "0")).join("") !== item.hash)
         throw Error();
       if (controller.signal.aborted) throw Error();
       setBody(text);
@@ -97,16 +90,11 @@ function Document({ item, l, deliver }) {
       </div>
       <div className="bdField">
         <strong>{l("字体线索", "Typefaces")}</strong>
-        <span>
-          {item.fonts.join(" · ") ||
-            l("详见原文排版章节", "See typography in the document")}
-        </span>
+        <span>{item.fonts.join(" · ") || l("详见原文排版章节", "See typography in the document")}</span>
       </div>
       <div className="bdField">
         <strong>{l("章节", "Chapters")}</strong>
-        <span>
-          {item.topics.map((k) => k.replace(/^\d+\.\s*/, "")).join("  /  ")}
-        </span>
+        <span>{item.topics.map((k) => k.replace(/^\d+\.\s*/, "")).join("  /  ")}</span>
       </div>
       <div className="aBtns">
         {status === "ready" ? (
@@ -121,19 +109,12 @@ function Document({ item, l, deliver }) {
             </button>
           </>
         ) : (
-          <button
-            className="aPrimary"
-            onClick={load}
-            disabled={status === "loading"}
-          >
-            {status === "loading"
-              ? l("正在读取…", "Loading…")
-              : l("站内阅读 DESIGN.md", "Read DESIGN.md")}
+          <button className="aPrimary" onClick={load} disabled={status === "loading"}>
+            {status === "loading" ? l("正在读取…", "Loading…") : l("站内阅读 DESIGN.md", "Read DESIGN.md")}
           </button>
         )}
         <small>
-          {l("按需读取 GitHub 固定版本", "Fetched on demand from GitHub")} ·{" "}
-          {db.rev.slice(0, 7)}
+          {l("按需读取 GitHub 固定版本", "Fetched on demand from GitHub")} · {db.rev.slice(0, 7)}
         </small>
       </div>
       {status === "error" && (
@@ -153,27 +134,46 @@ function Document({ item, l, deliver }) {
   );
 }
 export default function BrandDocs({ a }) {
- const {en,l,deliver}=a;
- const route=()=>location.hash.split("?")[0].split("/")[3]||"linear.app";
+  const { en, l, deliver } = a;
+  const route = () => location.hash.split("?")[0].split("/")[3] || "linear.app";
   const [q, query] = useState(""),
     [type, select] = useState(""),
     [id, pick] = useState(route);
- useEffect(()=>{const sync=()=>{query("");select("");pick(route())};window.addEventListener("hashchange",sync);return ()=>window.removeEventListener("hashchange",sync)},[]);
-  const items = db.items.filter(
-    (item) =>
-      (type === "" || +type === item.group) &&
-      [
-        item.id,
-        item.title,study(item.id)?.layout,study(item.id)?.motion,study(item.id)?.task,study(item.id)?.head,
-        ...item.fonts,
-        ...item.palette,
-        ...item.topics,
-        ...db.groups[item.group],
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
-  );
+  useEffect(() => {
+    const sync = () => {
+      query("");
+      select("");
+      pick(route());
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const items = db.items
+    .filter(
+      (item) =>
+        (type === "" ||
+          (type === "featured" ? experience(item.id).tier === "flagship" : +type === item.group)) &&
+        [
+          item.id,
+          experience(item.id).journey?.flow,
+          experience(item.id).tier,
+          item.title,
+          study(item.id)?.layout,
+          study(item.id)?.motion,
+          study(item.id)?.task,
+          study(item.id)?.head,
+          ...item.fonts,
+          ...item.palette,
+          ...item.topics,
+          ...db.groups[item.group],
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(q.trim().toLowerCase()),
+    )
+    .sort(
+      (a, b) => Number(experience(b.id).tier === "flagship") - Number(experience(a.id).tier === "flagship"),
+    );
   const active = items.find((x) => x.id === id) || items[0];
   const list = useRef(null);
   React.useLayoutEffect(() => {
@@ -182,10 +182,8 @@ export default function BrandDocs({ a }) {
     if (!choice) return;
     const a = choice.getBoundingClientRect(),
       b = group.getBoundingClientRect();
-    if (a.left < b.left || a.right > b.right)
-      group.scrollLeft += a.left - b.left - 10;
-    if (a.top < b.top || a.bottom > b.bottom)
-      group.scrollTop += a.top - b.top - 16;
+    if (a.left < b.left || a.right > b.right) group.scrollLeft += a.left - b.left - 10;
+    if (a.top < b.top || a.bottom > b.bottom) group.scrollTop += a.top - b.top - 16;
   }, [active?.id, q, type]);
   return (
     <section className="brandDocs">
@@ -204,12 +202,9 @@ export default function BrandDocs({ a }) {
             aria-label={l("搜索品牌", "Find a brand")}
             placeholder={l("品牌、字体、色值", "Brand, type, hex")}
           />
-          <select
-            value={type}
-            onChange={(e) => select(e.target.value)}
-            aria-label={l("行业", "Industry")}
-          >
+          <select value={type} onChange={(e) => select(e.target.value)} aria-label={l("行业", "Industry")}>
             <option value="">{l("所有行业", "All sectors")}</option>
+            <option value="featured">{l("旗舰项目 · 12", "Flagships · 12")}</option>
             {db.groups.map((g, i) => (
               <option key={g[1]} value={i}>
                 {g[+en]}
@@ -220,19 +215,23 @@ export default function BrandDocs({ a }) {
       </div>
       {active ? (
         <div className="bdGrid">
-          <div
-            className="bdList"
-            ref={list}
-            role="group"
-            aria-label={l("品牌列表", "Brands")}
-          >
+          <div className="bdList" ref={list} role="group" aria-label={l("品牌列表", "Brands")}>
             {items.map((x) => (
               <button
                 key={x.id}
-                onClick={() => {pick(x.id);history.replaceState(history.state,"","#workshop/themes/docs/"+x.id)}} data-study={x.id}
+                onClick={() => {
+                  pick(x.id);
+                  history.replaceState(history.state, "", "#workshop/themes/docs/" + x.id);
+                }}
+                data-study={x.id}
                 aria-pressed={x === active}
               >
-                {x.title}
+                <span className="brandName">
+                  {x.title}
+                  {experience(x.id).tier === "flagship" && (
+                    <small title={l("旗舰项目", "Flagship")}> ◆</small>
+                  )}
+                </span>
                 <span aria-hidden>
                   {x.palette.slice(0, 4).map((c) => (
                     <i key={c} style={{ backgroundColor: c }} />
@@ -241,7 +240,10 @@ export default function BrandDocs({ a }) {
               </button>
             ))}
           </div>
-          <div className="bsColumn"><BrandStudio a={a} id={active.id}/><Document key={active.id} item={active} l={l} deliver={deliver} /></div>
+          <div className="bsColumn">
+            <BrandStudio a={a} id={active.id} />
+            <Document key={active.id} item={active} l={l} deliver={deliver} />
+          </div>
         </div>
       ) : (
         <div className="aBtns">

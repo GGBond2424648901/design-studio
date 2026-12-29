@@ -75,3 +75,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## 13.0 · 旗舰项目
+
+12 个交互研究按上述固定版本的设计文档独立编写。页面、组件逻辑与控制器采用本站 MIT 声明，包含在导出包。产品、建筑和场景图片由 Design Studio 使用生成式工具专为演示制作，随研究项目提供，单独标记来源。未采用品牌官网摄影、账号数据、第三方专有字体或原站源码。品牌名称仅用于识别研究对象。商业流程、AI 回复和部署记录为模拟，未连接真实品牌服务。

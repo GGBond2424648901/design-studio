@@ -1,4 +1,5 @@
-import {searchStudies,cleanMix,recipe,previewLink} from "./brands.mjs";
+import {similarity} from "./visual13.mjs";
+import {experience,searchStudies,cleanMix,recipe,previewLink} from "./brands.mjs";
 import {renderStudy,studyFiles} from "./stage12.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +19,7 @@ function fail(note) {
 }
 if (args.includes("--help") || !args.length) {
   console.log(
-    "node scripts/brand.mjs [--stats | query | --id stripe --format html|css|js|json|md|react [--color nike --typeface anthropic --shape apple --motion airbnb --name Demo --type shop --out demo.html] | --id linear.app [--read | --section Typography] [--root directory]]",
+    "node scripts/brand.mjs [--id apple --compare stripe | --id nike --export new-folder | --stats | query | --id stripe --format html|css|js|json|md|react [--color nike --typeface anthropic --shape apple --motion airbnb --name Demo --type shop --out demo.html] | --id linear.app [--read | --section Typography] [--root directory]]",
   );
 } else if (args.includes("--stats")) {
   console.log(
@@ -26,6 +27,7 @@ if (args.includes("--help") || !args.length) {
       author: data.author,
       revision: data.rev,
       count: data.items.length,
+      flagships:data.items.filter(x=>experience(x.id).tier==="flagship").length,
       groups: data.groups.map(([name], i) => [
         name,
         data.items.filter((r) => r.group === i).length,
@@ -33,15 +35,32 @@ if (args.includes("--help") || !args.length) {
       license: "MIT",
     }),
   );
-} else if(args.includes("--format")){
+} else if (args.includes("--compare")){
+ const pair=similarity(opt("--id"),opt("--compare"))
+ if(!pair)fail("Choose two indexed ids")
+ console.log(JSON.stringify(pair))
+} else if(args.includes("--format")||args.includes("--export")){
  const base=opt("--id");
  const fields=["color","typeface","shape","motion"];
- const mix=cleanMix({base,...Object.fromEntries(fields.filter(k=>args.includes("--"+k)).map(k=>[k,opt("--"+k)]))});
+ const mix=cleanMix({base,...(opt("--angle")?{angle:opt("--angle")}:{ }),...Object.fromEntries(fields.filter(k=>args.includes("--"+k)).map(k=>[k,opt("--"+k)]))});
  const project=opt("--name")?{name:opt("--name"),type:opt("--type")||"brand",brief:opt("--brief")||"",target:opt("--target")||"",cta:opt("--cta")||"",en:args.includes("--en")}:null;
+ if(args.includes("--export")){
+  const dir=opt("--export")
+  if(!dir||fs.existsSync(dir))fail("Use a new output directory")
+  const files=studyFiles(renderStudy(mix,project))
+  fs.mkdirSync(dir)
+  for(const [name,code] of Object.entries(files)){
+   const file=path.join(dir,name)
+   fs.mkdirSync(path.dirname(file),{recursive:true})
+   fs.writeFileSync(file,code,{flag:"wx"})
+  }
+  console.log(Object.keys(files).length+" files exported")
+ }else{
  const key=({html:"index.html",react:"Study.jsx",css:"style.css",js:"interaction.js",md:"DESIGN.md",json:"profile.json"})[opt("--format")];
  if(typeof key!=="string")fail("Unknown format");
  const file=studyFiles(renderStudy(mix,project))[key];
  if(opt("--out"))fs.writeFileSync(opt("--out"),file,{flag:"wx"});else process.stdout.write(file);
+ }
 } else if (args.includes("--read") || args.includes("--section")) {
   const r = data.items.find((r) => r.id === opt("--id"));
   if (!r || !/^[\w-]+(?:\.[\w-]+)*$/.test(r.id))
@@ -106,7 +125,7 @@ if (args.includes("--help") || !args.length) {
   console.log(
     JSON.stringify(
       items.map((r) => ({
-        id: r.id, preview: previewLink(r.id), layout:recipe({base:r.id}).layout, motion:recipe({base:r.id}).motion, task:recipe({base:r.id}).task,
+        id: r.id, ...experience(r.id), preview: previewLink(r.id), layout:recipe({base:r.id}).layout, motion:recipe({base:r.id}).motion, task:recipe({base:r.id}).task,
         title: r.title,
         group: data.groups[r.group],
         palette: r.palette,

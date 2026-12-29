@@ -1,4 +1,4 @@
 interface:
-  display_name: "Design Studio 全领域设计师 12.0"
+  display_name: "Design Studio 全领域设计师 13.0"
   short_description: "实测界面精修与布局稳定性，对比三套提案和情绪板，匹配参考，生成 DESIGN.md，复测并核实许可"
   default_prompt: "使用 $design-studio 为我的官网比较三套提案并推荐一套，生成项目 DESIGN.md，测量实际页面的间距、对齐、层级及组件一致性，优化后复测并整理设计经验。"

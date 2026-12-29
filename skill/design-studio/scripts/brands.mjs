@@ -1,3 +1,5 @@
+import {studios} from "./studios13.mjs"
+export const experience=id=>Object.hasOwn(studios,id)?{tier:"flagship",journey:studios[id][0]}:{tier:"quick"}
 import db from "./studies.json" with { type: "json" };
 export const { specs, groups, rev, repo } = db;
 const index = new Map(specs.map((x) => [x.id, x]));
@@ -119,6 +121,7 @@ export function recipe(m) {
     }));
   return {
     ...base,
+    ...experience(base.id),
     fontMetrics: { ...f.fontMetrics, buttonPadding: s.fontMetrics.buttonPadding },
     bg: c.bg,
     ink: c.ink,
@@ -155,7 +158,8 @@ export function brandTheme(m, original) {
 export function brandNotes(m) {
   const s = recipe(m);
   return [
-    "## " + s.name + " · Design Studio 12",
+    "## " + s.name + " · Design Studio 13",
+    s.tier==="flagship"?s.journey.intent+" / "+s.journey.flow:
     (s.mix.angle || s.layout) + " / " + s.art + " / " + s.task,
     "Typeface reference · " +
       s.face +
@@ -204,7 +208,7 @@ export function searchStudies(q = "") {
           x.art,
           x.task,
           x.motion,
-          x.head,
+          experience(x.id).tier,experience(x.id).journey?.flow,x.head,
           x.note,
           x.bg,
           x.ink,
@@ -224,6 +228,7 @@ export function searchStudies(q = "") {
       layout,
       task,
       motion,
+      ...experience(id),
       preview: previewLink(id),
       reference: reference(id),
       site: repo,

@@ -3,7 +3,11 @@ name: ui-motion-designer
 description: 支持 134 份品牌研究检索、动态试穿与多品牌融合。检索 UI 设计参考库和本地组件源码，设计、实现、调试和审查 Web 与 React 产品的交互动效。用于按钮反馈、布局与路由转场、弹簧手势、流式 AI 状态、数据过渡、滚动叙事、减少动态效果，或打开 Motion Playground 调参。支持液态玻璃实验、动态取色与水滴融合。纯静态布局和视频剪辑交给相应专长。
 ---
 
-# UI 动效设计师 5.0
+# UI 动效设计师 6.0
+
+优先使用 12 个旗舰项目，另有 122 个轻量预览。按任务节点设计动效。分别验证滚动、点击反馈、取消和恢复，减少动态效果时应直接呈现终态。
+
+执行 node scripts/brand.mjs flagship 列出流程与来源。详见[项目手册](references/playground.md)。
 
 需要品牌研究、项目试穿、动效或多品牌融合时，先查[统一调用手册](references/playground.md)，再用 `node scripts/brand.mjs --stats` 和 `node scripts/brand.mjs --id linear.app --format json` 读取固定版本。按交互任务选择动效来源，复测重播、键盘与减少动态。
 

@@ -11,7 +11,7 @@ export default function Skills({ ctx }) {
           [
             "design-studio",
             l("全领域设计师", "Design Studio"),
-            "12.0",
+            "13.0",
             l(
               "比较提案与情绪板，生成 DESIGN.md。实测间距与对齐，复核层级、组件和布局稳定性。",
               "Compare concepts, export DESIGN.md and review spacing, alignment, hierarchy, components and layout stability.",
@@ -20,13 +20,13 @@ export default function Skills({ ctx }) {
           [
             "ui-motion-designer",
             l("UI 动效设计师", "UI Motion Designer"),
-            "5.0",
+            "6.0",
             l(
               "试调官网交互、弹簧曲线和液态玻璃。保存参数，导出可运行的示例。",
               "Tune site interactions, springs and Liquid Glass. Save presets and export working examples.",
             ),
           ],
-          ["frontend-experience",l("前端开发经验","Frontend experience"),"2.0",l("检索品牌研究，落地控制层、交互反馈、无障碍和布局复测。","Search design studies, implement controls and check accessibility and layout stability.")],
+          ["frontend-experience",l("前端开发经验","Frontend experience"),"3.0",l("检索品牌研究，落地控制层、交互反馈、无障碍和布局复测。","Search design studies, implement controls and check accessibility and layout stability.")],
         ].map(([slug, name, v, desc]) => (
           <article key={slug}>
             <small>SKILL　/　{v}</small>

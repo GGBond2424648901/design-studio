@@ -264,3 +264,57 @@
     line-height: 1.5;
   }
 }
+.bs .bsInline[open] {
+  display: block;
+  position: static;
+  background: none;
+  color: inherit;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.bs .bsDialog[open] {
+  margin: auto;
+  position: fixed;
+  color: var(--label);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.bs .bsDialog .bsCanvas {
+  height: calc(96dvh - 98px);
+}
+.bs .bsDialog .bsBar {
+  position: sticky;
+  top: 0;
+  background: var(--surface7);
+  z-index: 2;
+}
+.bs .bsCanvas.isTablet iframe {
+  max-width: 768px;
+}
+.bs .bsSimilarity {
+  padding: 8px 0;
+  border-top: var(--hair);
+}
+.bdList button .brandName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.bdList .brandName small {
+  font-size: 9px;
+  color: var(--accent, #aa8afa);
+}
+@media (max-width: 640px) {
+  .bs .bsDialog .bsCanvas {
+    height: calc(96dvh - 148px);
+  }
+  .bsDialog .bsIdentity {
+    max-height: 50px;
+    overflow: auto;
+  }
+}

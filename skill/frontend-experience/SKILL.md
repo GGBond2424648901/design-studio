@@ -3,7 +3,11 @@ name: frontend-experience
 description: 支持 134 份品牌研究检索、动态试穿与多品牌融合。前端开发经验。用于将品牌 DESIGN.md、界面设计稿或现有网页转成可维护的 HTML、CSS、React 交互，诊断工具栏抖动、液态玻璃可读性、触控反馈、响应式溢出、键盘与降级问题，并复测实现。支持本地检索品牌设计经验。
 ---
 
-# 前端开发经验 2.0
+# 前端开发经验 3.0
+
+优先使用 12 个旗舰项目，另有 122 个轻量预览。用 --export 获取项目源码。验证键盘路径、表单和返回状态，在两个视口实测布局。分别验收离线 HTML 和可编辑项目。
+
+执行 node scripts/brand.mjs flagship 列出流程与来源。详见[项目手册](references/playground.md)。
 
 需要品牌研究、项目试穿、动效或多品牌融合时，先查[统一调用手册](references/playground.md)，再用 `node scripts/brand.mjs --stats` 和 `node scripts/brand.mjs --id linear.app --format json` 读取固定版本。用真实项目内容校验预览和导出结果，复测移动端和嵌入隔离。
 

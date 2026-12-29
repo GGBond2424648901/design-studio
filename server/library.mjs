@@ -105,7 +105,7 @@ export function library(req, res, internal = false) {
       q = Object.fromEntries(u.searchParams);
     if (v !== "v1" || parts.length > 4) return send({ error: "未知接口" }, 404);
     if (route === "health")
-      return send({ ready: true, version: "12.0", api: base });
+      return send({ ready: true, version: "13.0", api: base });
     if(route==="brands"){
       if(!id) return send(searchStudies(q.q||q.query||""));
       if(!study(id)) return send({error:"Unknown brand"},404);

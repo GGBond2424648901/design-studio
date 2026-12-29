@@ -1,8 +1,22 @@
-# Design Studio 12.0
+# Design Studio 13.0
+
+## 12 个旗舰项目与 122 个轻量预览
+
+先运行 node scripts/brand.mjs flagship。根据任务匹配项目，再按原始 DESIGN.md 检查证据。journey.intent 是设计取舍，flow 是本站设计的体验路径。所有操作在页面内模拟。不能将其称作品牌官方源码或真实业务。每次生成前检查来源和许可，保留作者、参考原文、源站和声明。
+
+~~~sh
+node scripts/brand.mjs --id airbnb --compare pinterest
+node scripts/brand.mjs --id stripe --name Orbit --brief "Review your payments" --angle task --color linear.app --motion apple --export orbit-demo
+~~~
+
+导出目录必须尚未创建。旗舰项目可直接打开 index.html，也可以修改 src/site.js、src/project.json 和 style.css 后构建 React 入口 app.html。轻量预览可离线运行及嵌入。story、scene、task 分别选首页、产品场景与任务入口。融合时只让一方控制页面结构。字重、控制形状与动效各自验证。避免让新文案掩盖原有任务与当前项目不相符的情况。
+
+对比数据取自默认首屏的 1024 × 680、375 × 700 两张实测视图。55% 为灰度边缘能量相似度，45% 为标题、正文、交互控件和媒体的轮廓重叠，两个视口取平均。平均 78 分或任意宽度 88 分触发人工复查。分数仅用于筛查，无法衡量创意归属，也不包含更改后的文案及配色。核对实际流程，不要自动删除案例。修改结构后，在装有 Edge 的环境中先用 npm install --no-save playwright 安装可选检测工具，再在项目根目录运行 node tools/check-flagships.mjs 测试桌面和手机的 12 条业务路径。运行 node tools/measure-brands.mjs 更新基准 并同步 3 份 visual13.json。
+
 
 [体验品牌试穿](https://ggbond2424648901.github.io/design-studio/#workshop/themes/docs/linear.app) · [三个 Skill 的离线使用方法](skill/design-studio/references/playground.md)
 
-在设计工坊的品牌主题库中体验 134 套独立界面。切换到项目试穿，输入当前项目、任务和主行动。固定一个版本做对比，使用构图、色彩、字体、间距与圆角、动效五个来源组合一个方向。选择 A、B、C 或全部后应用。现有项目的提案、历史和云端同步复用原来的工作区。示例里的提交、支付、发布、AI 和播放均为本地演示。登录后可复制和下载可独立运行的 HTML、React 嵌入、样式、脚本、说明和许可。
+在设计工坊的品牌主题库中体验 12 个旗舰项目和 122 个轻量预览。切换到项目试穿，输入当前项目、任务和主行动。固定一个版本做对比，使用构图、色彩、字体、间距与圆角、动效五个来源组合一个方向。选择 A、B、C 或全部后应用。现有项目的提案、历史和云端同步复用原来的工作区。示例里的提交、支付、发布、AI 和播放均为本地演示。登录后可复制和下载可独立运行的 HTML、React 嵌入、样式、脚本、说明和许可。
 
 本地运行 npm run test:brands 检查研究、许可、导出和三个 Skill 一致性。可选执行 node tools/compile-studies.mjs /path/to/awesome-design-md 重新读取固定版本，逐个核验后按 tools/directions.tsv 的场景编译。完整原文不在构建包中。
 
@@ -74,7 +88,7 @@ npm start
 
 在[情绪板](https://ggbond2424648901.github.io/design-studio/#workshop)选择真实作品、写下简报和借鉴点。点选品牌主题后，可从 UX 规范把具体问题加入评审。设计历史保存当前草稿，比较构图、参考、主题、字体和明暗。完全相同的版本只存一份。线上登录后，情绪板、简报、主题、评审及历史按账户同步到 Supabase。打开工坊、切回页面及在线时定期检查更新，点击云朵按钮可以立即同步。离线编辑先留在浏览器，重连后提交。同时修改会把另一份草稿保存在历史中。访客项目仅在主动合并后上传。独立本机服务的账户单独保存。单个工坊的云端上限为 3 MiB，清理站点数据前请先确认已同步或导出。视觉分在本地按封面和动效代表帧计算，不上传图片，缺少预览时仅显示设计要素分。超过阈值只作提醒。
 
-[设计师 Skill 12.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
+[设计师 Skill 13.0](skill/design-studio/SKILL.md) 内含同一套离线工具。在 Skill 根目录执行 `node scripts/studio.mjs --help`。
 ## 9.2 自动评审与设计经验
 
 - [设计工坊](https://ggbond2424648901.github.io/design-studio/#workshop)根据项目、任务和阶段推荐最多四种方法。勾选的 UX 规范会保留。自动评审对问题给出证据与复核建议，不会自动给出人工通过结论。

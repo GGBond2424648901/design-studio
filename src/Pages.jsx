@@ -93,7 +93,7 @@ export default function Pages(){
  },[cloud.ready,cloud.user?.id])
  useEffect(()=>{if(route==='reset')signin(true)},[route])
  useEffect(()=>{N(28)},[keyword,cat,level,filter,origin,board,page])
- useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 12.0'},[page,en])
+ useEffect(()=>{document.title=tx(navigation[page]||({admin:'发布管理',saved:'我的收藏',account:'用户中心'}[page])||'Design Studio')+' · Design Studio 13.0'},[page,en])
  const all=useMemo(()=>{const m=new Map(rules.map(x=>[x.work_id,x]));return list.map(w=>({...w,state:m.get(w.id)?.state||'published'}))},[list,rules])
  const collection=useMemo(()=>curate(all.filter(w=>w.state!=='hidden').map(w=>w.state==='reference'?{...w,level:'reference',play:null,clip:null,cover:null,params:null,source:false}:w)),[all])
  const index=useMemo(()=>Object.fromEntries(collection.map(w=>[w.id,{...w,previewReady:w.level==="live"}])),[collection])
@@ -115,7 +115,7 @@ export default function Pages(){
  return <>
  {home&&<button className="skip92" onClick={()=>{const e=document.querySelector(".pagesMain");e?.focus({preventScroll:true});e?.scrollIntoView()}}>{tx("跳到作品")}</button>}
  <header className="pagesHead">
- <a className="wordmark" aria-label={l("Design Studio 首页","Design Studio home")} href="#home" onClick={linkSelect}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">12.0</b></a>
+ <a className="wordmark" aria-label={l("Design Studio 首页","Design Studio home")} href="#home" onClick={linkSelect}><svg viewBox="0 0 42 27" width="36" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M1 0 21 10v7L1 27zm5 8v11l10-5.5z"/><path d="M22 8 33 1h8l-13 9 12 6v4l-10 6H18l13-7-9-5z"/></svg>Design Studio <b className="version6">13.0</b></a>
  <nav data-ds="rail" ref={navRail}>{Object.entries(navigation).map(([key,t])=><a key={key} aria-current={page===key?"page":undefined} className={page===key?"current":""} href={"#"+key} onClick={linkSelect}>{tx(t)}</a>)}</nav>
  <div className="right"><button aria-keyshortcuts="Control+k Meta+k" aria-label={tx('搜索作品')} onClick={()=>{spotlight(true)}}><Search size={18}/><span className="key10">Ctrl K</span></button>
  <a href="#saved" className="save8" aria-label={tx("我的收藏")} onClick={linkSelect}><Bookmark size={18} fill={saved?'currentColor':'none'}/></a>
@@ -139,7 +139,7 @@ export default function Pages(){
  {!loading&&!!results.length&&<div className="pageGrid">{results.slice(0,limit).map((w,i)=><Item key={w.id} {...{w,ctx,i}}/>)}</div>}
  {!results.length&&<div className="empty8" role="status">{loading?l('载入作品…','Loading…'):error||l("没有符合条件的作品","No matching works")} <button onClick={reset}>{l("清空条件","Reset")}</button></div>}
  {limit<results.length&&<button className="more8" onClick={()=>N(limit+32)}>{l("加载更多","Load more")} <ChevronDown size={16}/></button>}</>}
- <footer><span>Design Studio　/　12.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
+ <footer><span>Design Studio　/　13.0</span><a href={repo}>GitHub ↗</a><a href="./privacy.html">{l('隐私与账户','Privacy')}</a><a href={repo+"/blob/main/NOTICE.md"}>{l('署名与许可','Attribution')}</a><a href="./CREDITS.txt">{l('作品声明','Credits')}</a><a href="./third-party.txt">{l("依赖许可","Dependencies")}</a></footer></main>}
  {spot&&<Spotlight online initial={keyword} close={()=>spotlight(false)} items={collection} view={view} title={w=>titleFor(w,en)} all={q=>{reset();Q(q);location.hash="collection"}}/>}
  {shown&&<Viewer key={id+(cloud.user?.id||"")} w={shown} ctx={ctx}/>}
  {id&&!loading&&!shown&&<div className="notice8"><button onClick={close}>{l('此作品暂不可用，返回','Unavailable. Go back')}</button></div>}

@@ -1,5 +1,7 @@
 import React, { useMemo, useState, useRef, useEffect, useDeferredValue } from "react";
 import {
+  Tablet,
+  Minimize,
   Monitor,
   Smartphone,
   Maximize,
@@ -12,10 +14,11 @@ import {
   SlidersHorizontal,
   Columns2,
 } from "lucide-react";
-import { study, specs, roles, cleanMix, directions12, groups } from "./brands.mjs";
+import { experience, study, specs, roles, cleanMix, directions12, groups } from "./brands.mjs";
 import { renderStudy, studyFiles } from "./stage12.mjs";
 import { types } from "./design9.mjs";
 import "./brandStudio.css";
+import { similarity, closest } from "./visual13.mjs";
 
 const labels = {
   base: ["构图", "Composition"],
@@ -56,7 +59,7 @@ function Select({ a, role, value, onChange, base }) {
 }
 export function StudyFrame({ view, phone = false, replay = 0 }) {
   return (
-    <div className={"bsCanvas" + (phone ? " isPhone" : "")}>
+    <div className={"bsCanvas" + (phone === 2 ? " isTablet" : phone ? " isPhone" : "")}>
       <iframe
         key={replay}
         title={view.profile.name + " · " + view.profile.head}
@@ -93,7 +96,7 @@ function SourceView({ view, a }) {
           <Copy size={14} />
           {l("复制源码", "Copy source")}
         </button>
-        <button onClick={() => deliver(files[file], stem + "-" + file)}>
+        <button onClick={() => deliver(files[file], stem + "-" + file.replaceAll("/", "-"))}>
           <Download size={14} />
           {l("下载文件", "Download")}
         </button>
@@ -102,7 +105,15 @@ function SourceView({ view, a }) {
           {l("下载整包", "Download")} ZIP
         </button>
       </div>
-      <pre tabIndex={0}>{files[file]}</pre>
+      <pre tabIndex={0}>
+        {files[file].replace(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g, "data:image/webp;base64,…")}
+      </pre>
+      <small>
+        {l(
+          "仅折叠预览中的图片编码。复制与下载保留完整内容。",
+          "Image data folded in preview only. Copy or download for full content.",
+        )}
+      </small>
       <p>
         {l(
           "index.html 双击可运行。源码包包含当前项目文案、样式、交互、React 嵌入组件和许可。",
@@ -120,7 +131,15 @@ function Stage({ a, view, second }) {
     [big, expand] = useState(false),
     dialog = useRef();
   useEffect(() => {
-    if (big) dialog.current?.showModal();
+    if (!big) return;
+    const el = dialog.current,
+      prior = document.body.style.overflow;
+    el.removeAttribute("open");
+    el.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prior;
+    };
   }, [big]);
   const render = () => (
     <div className={"bsFrames" + (second ? " dual" : "")}>
@@ -139,37 +158,49 @@ function Stage({ a, view, second }) {
   );
   return (
     <>
-      <div className="bsBar">
-        <div className="bsIdentity">
-          <b>{view.profile.name}</b>
-          <span>
-            {view.profile.layout}　/　{view.profile.motion} · {view.profile.ms} ms
-          </span>
-        </div>
-        <div className="bsActions">
-          {tool(Monitor, l("自适应", "Responsive"), () => mobile(false), !phone)}
-          {tool(Smartphone, l("手机预览", "Phone"), () => mobile(true), phone)}
-          {tool(RotateCcw, l("重新体验", "Restart"), () => reset(replay + 1))}
-          {tool(Maximize, l("放大预览", "Expand"), () => expand(true))}
-          <button aria-expanded={show} onClick={() => toggle(!show)}>
-            <Code2 size={16} />
-            {l("源码", "Source")}
-          </button>
-        </div>
-      </div>
-      {!big && render()}
-      {big && (
-        <dialog ref={dialog} onClose={() => expand(false)} className="bsDialog">
-          <div className="bsBar">
+      <dialog
+        open
+        ref={dialog}
+        className={big ? "bsDialog" : "bsInline"}
+        aria-label={view.profile.name}
+        onClose={(e) => {
+          e.currentTarget.open = true;
+          expand(false);
+        }}
+      >
+        <div className="bsBar">
+          <div className="bsIdentity">
             <b>{view.profile.name}</b>
-            <button autoFocus onClick={() => dialog.current.close()}>
-              {l("关闭预览", "Close preview")} ×
+            <span>
+              {view.profile.tier === "flagship"
+                ? l("旗舰项目", "Flagship")
+                : l("轻量预览", "Quick preview")}
+              　/　{view.profile.motion} · {view.profile.ms} ms
+            </span>
+          </div>
+          <div className="bsActions">
+            {tool(Monitor, l("自适应", "Responsive"), () => mobile(false), !phone)}
+            {tool(Tablet, l("平板预览", "Tablet"), () => mobile(2), phone === 2)}
+            {tool(Smartphone, l("手机预览", "Phone"), () => mobile(true), phone === true)}
+            {tool(RotateCcw, l("重新体验", "Restart"), () => reset(replay + 1))}
+            {big
+              ? tool(Minimize, l("关闭预览", "Close preview"), () => dialog.current.close())
+              : tool(Maximize, l("放大预览", "Expand"), () => expand(true))}
+            <button
+              aria-expanded={show}
+              onClick={() => {
+                if (big) dialog.current.close();
+                toggle(big || !show);
+              }}
+            >
+              <Code2 size={16} />
+              {l("源码", "Source")}
             </button>
           </div>
-          {render()}
-        </dialog>
-      )}
-      {show && <SourceView a={a} view={view} />}
+        </div>
+        {render()}
+      </dialog>
+      {show && <SourceView key={view.profile.id} a={a} view={view} />}
     </>
   );
 }
@@ -178,6 +209,16 @@ function Foot({ a, view }) {
     s = view.profile;
   return (
     <div className="bsFoot">
+      {s.flow && (
+        <div>
+          <b>{l("体验路径", "Journey")}</b>　{s.flow}
+        </div>
+      )}
+      {s.intent && (
+        <div>
+          <b>{l("设计依据", "Design cues")}</b>　{s.intent}
+        </div>
+      )}
       <div>
         {l(
           "本站独立演绎，交互和数据均为模拟。参考字体仅在本机可用时启用。",
@@ -251,6 +292,7 @@ export default function BrandStudio({ a, id }) {
   const [trial, setTrial] = useState(!!saved),
     [mixing, setMixing] = useState(!!saved),
     [donors, setDonors] = useState(() => (saved ? { ...saved } : {}));
+  const [entry, setEntry] = useState(saved?.angle || "story");
   const [side, compare] = useState(null);
   const setDonor = (role, value) =>
     setDonors((old) => {
@@ -259,11 +301,23 @@ export default function BrandStudio({ a, id }) {
       else delete next[role];
       return next;
     });
-  const mix = useMemo(() => cleanMix({ ...donors, base: id }), [id, donors]);
+  const mix = useMemo(() => {
+    const { angle, ...fields } = donors;
+    return cleanMix({
+      ...fields,
+      base: id,
+      ...(experience(id).tier === "flagship"
+        ? { angle: entry }
+        : id === saved?.base && angle
+          ? { angle }
+          : {}),
+    });
+  }, [id, donors, entry, saved]);
   const project = useMemo(() => (trial ? content(d, en) : null), [trial, d, en]);
   const deferred = useDeferredValue(project);
   const view = useMemo(() => renderStudy(mix, deferred), [mix, deferred]);
   const second = useMemo(() => side && renderStudy(side, deferred), [side, deferred]);
+  const scan = useMemo(() => (side ? similarity(id, side.base) : closest(id)), [id, side]);
   function apply() {
     const concept = slot === "all" ? d.concept || "story" : slot;
     const brands = { ...d.brands };
@@ -310,6 +364,22 @@ export default function BrandStudio({ a, id }) {
           </button>
         </div>
         <div className="bsApply">
+          {view.profile.tier === "flagship" && (
+            <select
+              data-entry
+              aria-label={l("体验入口", "Start screen")}
+              value={entry}
+              onChange={(e) => setEntry(e.target.value)}
+            >
+              <option value="story">{l("首页", "Home")}</option>
+              <option value="scene">
+                {l("场景", "Scene")} · {view.profile.journey.scene}
+              </option>
+              <option value="task">
+                {l("任务", "Task")} · {view.profile.journey.task}
+              </option>
+            </select>
+          )}
           <select
             aria-label={l("应用范围", "Apply to")}
             data-slot
@@ -332,8 +402,8 @@ export default function BrandStudio({ a, id }) {
       {slot === "all" && (
         <div className="bsHint">
           {l(
-            "保留这组品牌，分别生成叙事、场景和任务三种布局。",
-            "Keep this blend and compose editorial, immersive and task layouts.",
+            "旗舰项目分别从首页、场景和任务开始。轻量预览切换三种布局。",
+            "Flagships open at home, scene and task. Quick previews change layout.",
           )}
         </div>
       )}
@@ -374,6 +444,21 @@ export default function BrandStudio({ a, id }) {
             "已固定右侧版本，切换左侧品牌即可对比。应用与导出使用第一套。",
             "Right version pinned. Select a new base to compare. Apply and export use the first version.",
           )}
+        </div>
+      )}
+      {scan && (side || scan.review) && (
+        <div className="bsHint bsSimilarity" data-score={scan.score}>
+          <span>
+            {l("原始首屏构图相似度", "Baseline layout similarity")} · {study(scan.other).title}　
+            {scan.score}/100　{l("桌面", "Desktop")} {scan.wide}　{l("手机", "Phone")} {scan.phone}
+          </span>
+          <b>
+            {id === scan.other
+              ? l("同一构图，建议对比其他品牌", "Same composition. Try another base.")
+              : scan.review
+                ? l("构图接近，复查层级与任务", "Review hierarchy and task flow")
+                : l("基于灰度边缘和元素位置", "Edges and element positions")}
+          </b>
         </div>
       )}
       <Stage a={a} view={view} second={second} />

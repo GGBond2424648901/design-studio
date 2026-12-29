@@ -15,6 +15,10 @@ import {
 import { renderStudy, studyFiles } from "../src/stage12.mjs";
 import { layouts12 } from "../src/brandStyle.mjs";
 import { generate, designFile } from "../src/concepts.mjs";
+import { flagshipIds } from "../src/flagship13.mjs";
+import { similarity, closest } from "../src/visual13.mjs";
+assert.equal(flagshipIds.length, 12);
+assert.equal(new Set(flagshipIds.map((base) => renderStudy({ base }).profile.flow)).size, 12);
 const read = (f) => fs.readFileSync(f, "utf8").replaceAll("\r\n", "\n");
 const docs = JSON.parse(read("skill/frontend-experience/references/brand-docs.json"));
 assert.equal(rev, docs.rev);
@@ -30,7 +34,30 @@ for (const s of specs) {
   assert.equal(new Set(layouts12[s.layout][0].replaceAll("/", "")).size, 4);
   assert.equal(new Set(s.items).size, 3);
   assert(html.includes(profile.sources[0].reference));
-  assert(!body.includes("undefined") && body.includes("data-go") && body.includes("data-pick"));
+  assert.equal(similarity(s.id, s.id).score, 100);
+  if (profile.tier === "flagship") {
+    const files = studyFiles(renderStudy({ base: s.id }));
+    for (const f of [
+      "src/site.js",
+      "src/runtime.js",
+      "src/main.jsx",
+      "src/project.json",
+      "app.html",
+      "README.md",
+      "NOTICE.txt",
+      "index.html",
+      "Study.jsx",
+      "interaction.js",
+      "package.json",
+      "style.css",
+      "vite.config.js",
+    ])
+      assert(files[f]?.length > 0, f);
+    assert(files["DESIGN.md"].includes(profile.flow));
+    assert.equal(JSON.parse(files["src/project.json"]).meta.id, s.id);
+    assert(closest(s.id).other !== s.id);
+    assert(body.includes("experience"));
+  } else assert(!body.includes("undefined") && body.includes("data-go") && body.includes("data-pick"));
   assert(!/<(?:script|img|iframe)\b[^>]*src=/i.test(body));
   for (const c of [s.bg, s.ink, s.accent]) assert.match(c, /^#[0-9a-f]{6}$/i);
   const [a, b] = [luminance(s.bg), luminance(s.ink)].sort((x, y) => x - y);
@@ -54,8 +81,8 @@ const trial = {
 };
 const v = renderStudy(mix, trial),
   files = studyFiles(v);
-assert(!v.html.includes(trial.name) && v.html.includes("&lt;iframe"));
-assert.equal(v.profile.task, "tasks");
+assert(!v.html.includes(trial.name) && v.html.includes("\\u003ciframe"));
+assert.equal(v.profile.journey.task, "dashboard");
 assert.equal(v.profile.sources.length, 5);
 for (const x of v.profile.sources) assert(files["DESIGN.md"].includes(x.reference));
 assert(validBrands({ scene: mix }));
@@ -80,6 +107,11 @@ let cli;
 for (const name of ["design-studio", "ui-motion-designer", "frontend-experience"]) {
   const dir = "skill/" + name + "/scripts/";
   for (const f of [
+    "studios13.mjs",
+    "flagship13.mjs",
+    "photos13.json",
+    "visual13.json",
+    "visual13.mjs",
     "art12.mjs",
     "brands.mjs",
     "brandStyle.mjs",
@@ -92,6 +124,7 @@ for (const name of ["design-studio", "ui-motion-designer", "frontend-experience"
     execFileSync(process.execPath, [dir + "brand.mjs", ...args], { encoding: "utf8" });
   const html = run("--id", "stripe", "--color", "linear.app", "--format", "html");
   assert.equal(html, renderStudy({ base: "stripe", color: "linear.app" }).html);
+  assert.deepEqual(JSON.parse(run("--id", "apple", "--compare", "stripe")), similarity("apple", "stripe"));
   const query = run("airbnb");
   if (cli) assert.equal(query, cli);
   else cli = query;

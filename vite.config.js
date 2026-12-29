@@ -1,8 +1,15 @@
 import { defineConfig } from 'vite'
+import {pathToFileURL} from "node:url"
 import path from 'node:path'
 import fs from 'node:fs'
 export default defineConfig(({mode})=>({
   plugins: [{
+    name:'readable-study-downloads',
+    async config(){
+      const runtime = await import(pathToFileURL(path.resolve("src/flagship13.mjs")).href)
+      return {define:{__DS13_SOURCE__:JSON.stringify(runtime.readableSources())}}
+    }
+  },{
     name:'browser-notices',
     generateBundle(){
       const names=['react','react-dom','scheduler','lucide-react','three','@fontsource-variable/inter']
