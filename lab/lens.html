@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design Studio · Glass HQ</title>
+    <link rel="stylesheet" href="./lens.css" />
+  </head>
+  <body>
+    <main>
+      <div class="stage">
+        <img id="art" src="../art/helix.webp" alt="" />
+        <div class="grid" aria-hidden="true"></div>
+        <div class="caption">
+          <span id="title">Helix</span><span id="page">01 / 03</span>
+        </div>
+        <div class="rail">
+          <div id="lens" role="group">
+            <button id="prev" aria-label="上一张">
+              <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button id="lines" aria-label="切换网格" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 3v18m6-18v18M3 9h18M3 15h18" />
+              </svg>
+            </button>
+            <button id="next" aria-label="下一张">
+              <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modes" role="group" aria-label="材质">
+        <button data-kind="regular" aria-pressed="true">标准</button>
+        <button data-kind="clear" aria-pressed="false">清透</button>
+        <button data-kind="solid" aria-pressed="false">实色</button>
+      </div>
+      <label
+        ><span id="label">镜片位置</span
+        ><input id="pos" type="range" min="0" max="100" value="50" /><output
+          for="pos"
+          >50%</output
+        ></label
+      >
+      <div class="meta">
+        <span>Glass HQ · 0.1.3</span><span id="engine" role="status"></span>
+      </div>
+    </main>
+    <script type="module" src="./lens.js"></script>
+  </body>
+</html>
