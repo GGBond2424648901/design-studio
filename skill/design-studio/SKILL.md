@@ -5,6 +5,8 @@ description: 全领域设计师。支持专业界面精修、间距透视、对�
 
 # Design Studio 全领域设计师 11.0
 
+交接 Web 开发、检索品牌 DESIGN.md 和落地操作层时查[前端开发经验](references/frontend.md)。可与 $frontend-experience 联动。
+
 改版和去 AI 味先查[专业界面精修](references/refinement.md)。用 scripts/refine.mjs 生成可在设计工坊评审页打开的测量报告。先声明任务、固定视口和基线，再测间距、对齐、层级、同类组件及跨帧偏移，复测同一流程并比较截图。区分实测值与审美判断，保留有业务意义的差异。
 
 遇到沉浸画廊、界面材质、工具栏偏移和网站交互评审时，使用[材质与交互复测](references/surfaces.md)。区分内容、导航与浮层，分别测量切换前后的位置。 运行 `node scripts/surfaces.mjs nav` 获取可调参数和[官网交互](https://ggbond2424648901.github.io/design-studio/#lab/interactions/nav)直达链接。

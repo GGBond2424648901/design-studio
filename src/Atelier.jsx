@@ -48,6 +48,7 @@ import { Sync, SyncNote, useDeskData } from "./Sync";
 import { validDocument } from "./workspace.mjs";
 const { themes, rules, notices } = k;
 const source = (id) => guides.find((g) => g.key === id);
+const BrandDocs = React.lazy(() => import("./BrandDocs"));
 const Refinement = React.lazy(() => import("./Refinement"));
 const Proposals = React.lazy(()=>import("./Proposals"));
 const tabs = [
@@ -61,7 +62,7 @@ const tabs = [
   ["tools", "来源与工具", "Sources & tools", Library],
 ];
 const path = (id) => "#workshop" + (id ? "/" + id : "");
-const active = () => tabs.find((t) => path(t[0]) === location.hash)?.[0] || "";
+const active = () => location.hash === "#workshop/themes/docs" ? "themes" : tabs.find((t) => path(t[0]) === location.hash)?.[0] || "";
 const genre = {
   editorial: ["编辑出版", "Editorial"],
   playful: ["活力趣味", "Playful"],
@@ -617,7 +618,24 @@ function Mood({ a }) {
     </>
   );
 }
-function Themes({ a }) {
+function Themes({a}) {
+ const {l}=a
+ const [docs,open]=useState(()=>location.hash===path('themes/docs'))
+ useEffect(()=>{
+   const sync=()=>open(location.hash===path('themes/docs'))
+   window.addEventListener("hashchange",sync)
+   return ()=>window.removeEventListener("hashchange",sync)
+ },[])
+ return <>
+   <div className="aBtns" style={{marginBlock:"4px 20px"}}>
+     <a className={docs?"":"aPrimary"} aria-current={docs?undefined:'page'} href={path("themes")}><Palette size={15}/>{l("可用主题","Themes")}</a>
+     <a className={docs?"aPrimary":""} aria-current={docs?'page':undefined} href={path("themes/docs")}><BookOpen size={15}/>{l("品牌研究","Brand studies")} · DESIGN.md</a>
+   </div>
+   {docs?<React.Suspense fallback={<p role="status">{l("加载品牌研究…","Loading studies…")}</p>}><BrandDocs a={a}/></React.Suspense>:<BrandThemes a={a}/>}
+ </>
+}
+
+function BrandThemes({ a }) {
   const { d, l, en, t, set, deliver } = a,
     [q, Q] = useState(""),
     [group, G] = useState(""),

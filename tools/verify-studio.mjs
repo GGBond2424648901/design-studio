@@ -1,4 +1,5 @@
 import "./verify-refinement.mjs";
+import "./verify-materials.mjs";
 import "./verify-presets.mjs";
 import "./verify-proposals.mjs";
 import "./verify-advisor.mjs";

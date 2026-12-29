@@ -1050,7 +1050,13 @@ export default function LiquidGlass({
       <div className="glassWorkspace" role="main">
         <section className="preview">
           <div className="glassTabs">
-            <h1 className="sceneHeading">{t("液态玻璃", "Liquid Glass")}</h1>
+            <div className="lensEntry">
+              <h1 className="sceneHeading">{t("液态玻璃", "Liquid Glass")}</h1>
+              <button onClick={() => show("lens")} aria-haspopup="dialog">
+                <Blend size={15} />
+                {t("折射对照", "Lens study")}
+              </button>
+            </div>
             <div
               className="sceneLinks"
               role="navigation"
@@ -1133,7 +1139,7 @@ export default function LiquidGlass({
                     }}
                   />
                 ) : isMerge ? (
-                  <Merge p={p} quiet={quiet || paused} />
+                  <Merge p={p} quiet={quiet || paused || !!dialog} />
                 ) : (
                   <ForestMenu
                     p={p}
@@ -1358,17 +1364,91 @@ export default function LiquidGlass({
       >
         <div className="title">
           <h2>
-            {dialog === "help"
-              ? t("操作说明", "How to use")
-              : dialog === "license"
-                ? t("来源与许可", "Credits")
-                : dialog === "save"
-                  ? t("我的预设", "My presets")
-                  : t("导出当前配置", "Export settings")}
+            {dialog === "lens"
+              ? t("工具栏折射对照", "Toolbar refraction")
+              : dialog === "help"
+                ? t("操作说明", "How to use")
+                : dialog === "license"
+                  ? t("来源与许可", "Credits")
+                  : dialog === "save"
+                    ? t("我的预设", "My presets")
+                    : t("导出当前配置", "Export settings")}
           </h2>
           <IconBtn label={t("关闭", "Close")} as={X} onClick={close} />
         </div>
-        {dialog === "help" ? (
+        {dialog === "lens" ? (
+          <section className="lensStudy">
+            <iframe
+              title={t("交互式工具栏", "Interactive toolbar")}
+              src={
+                import.meta.env.BASE_URL +
+                "lab/lens.html?lang=" +
+                (en ? "en" : "zh") +
+                "&theme=" +
+                (document.documentElement.dataset.theme === "light"
+                  ? "light"
+                  : "dark") +
+                "&quiet=" +
+                Number(quiet) +
+                "&solid=" +
+                Number(sysSolid)
+              }
+            />
+            <p>
+              {t(
+                "拖动滑杆，看线条穿过镜片边缘时怎样弯曲。按住工具栏，留意三个操作怎样共用一块表面。",
+                "Drag the slider and follow the grid at the edge. Press the toolbar to see how the three actions share a single surface.",
+              )}
+            </p>
+            <details>
+              <summary>{t("设计笔记与来源", "Design notes & sources")}</summary>
+              <p>
+                {t(
+                  "先移除同级卡片底色，用间距和字阶分组。把折射留给可操作的前景，拖动时先更新数值，仅让材质回弹。",
+                  "Group content with space and type. Reserve refraction for controls. Track input immediately and let only the surface settle.",
+                )}
+              </p>
+              <p>
+                {t(
+                  "Douasa 的两篇文章与 Apple HIG 仅作设计参考。演示使用 Glass HQ 的 Web 库，非原生系统控件。",
+                  "The articles and Apple HIG inform the study. It uses Glass HQ’s web library, not native controls.",
+                )}
+              </p>
+              {[
+                [
+                  "Douasa · 中文原文",
+                  "https://x.com/double_asa/status/2136793813272162596",
+                ],
+                [
+                  "Douasa · Expanded article",
+                  "https://x.com/double_asa/status/2137569493551296690",
+                ],
+                [
+                  "Apple · HIG",
+                  "https://developer.apple.com/design/human-interface-guidelines/materials",
+                ],
+                ["Glass HQ · Web", "https://glassapp.dev/liquid-glass"],
+                [
+                  "GitHub · 0.1.3",
+                  "https://github.com/Glass-HQ/liquid-glass/tree/611e138bf58115d6ac7b9d7026aa0685ce7926f8",
+                ],
+                [
+                  "Glass HQ · MIT",
+                  import.meta.env.BASE_URL + "lab/glass-hq/LICENSE.txt",
+                ],
+              ].map(([label, url]) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {label} ↗
+                </a>
+              ))}
+            </details>
+          </section>
+        ) : dialog === "help" ? (
           <div className="manual">
             {scenes.map(([k, z, e], i) => (
               <div key={k}>

@@ -1,0 +1,120 @@
+/* One backdrop per group, with a stationary reading and interaction plane. */
+#root .hero .runner .playGlass {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  margin-inline-start: auto;
+  border-radius: 26px;
+  isolation: isolate;
+  background: #171722;
+  color: white;
+  box-shadow:
+    inset 0 1px 1px #ffffff68,
+    inset 0 -1px 1px #ffffff23,
+    0 4px 16px #06061730;
+}
+@supports (
+  (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))
+) {
+  #root .hero .runner .playGlass {
+    background:
+      linear-gradient(148deg, #ffffff22, transparent 36%, #b6c9ff0d), #0b0c19ae;
+    -webkit-backdrop-filter: blur(14px) saturate(138%);
+    backdrop-filter: blur(14px) saturate(138%);
+  }
+}
+html #root .hero .runner .playGlass .icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: none;
+  color: white;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  scale: none;
+  translate: none;
+  transform: none;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+html #root .hero .runner .playGlass .icon svg {
+  transform: none;
+  translate: none;
+}
+html #root .hero .runner .playGlass .icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+.playGlass .icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  z-index: -1;
+  transform: translateX(0) scale(1);
+  background: transparent;
+  transition:
+    transform 0.34s cubic-bezier(0.18, 1.48, 0.37, 1),
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+.playGlass .icon:nth-child(2)::before {
+  background-color: #ffffff16;
+}
+.playGlass .icon:is(:focus-visible, :hover)::before {
+  background-color: #fff2;
+  box-shadow: inset 0 1px #ffffff50;
+}
+.playGlass .icon:is(:active, [data-pressed])::before {
+  transition-duration: 68ms;
+  background-color: #ffffff35;
+  transform: translateX(var(--lean, 0px)) scale(1.085, 1.04);
+  box-shadow:
+    inset 0 1px #ffffff9e,
+    inset 0 -1px #ffffff2d;
+}
+@media (max-width: 440px) {
+  html #root .hero .runner {
+    gap: 7px;
+  }
+  html #root .hero .runner .progress {
+    width: clamp(25px, calc(100vw - 258px), 86px);
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playGlass .icon::before {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  #root .hero .runner .playGlass {
+    background: #11111c;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    outline: 1px solid currentColor;
+  }
+}
+@media (forced-colors: active) {
+  html #root .hero .runner .playGlass .icon {
+    color: ButtonText;
+  }
+}
+
+@media (max-width: 760px) {
+  html #root .hero .intro {
+    bottom: 86px;
+  }
+}

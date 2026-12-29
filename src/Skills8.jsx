@@ -26,6 +26,7 @@ export default function Skills({ ctx }) {
               "Tune site interactions, springs and Liquid Glass. Save presets and export working examples.",
             ),
           ],
+          ["frontend-experience",l("前端开发经验","Frontend experience"),"1.0",l("检索品牌研究，落地控制层、交互反馈、无障碍和布局复测。","Search design studies, implement controls and check accessibility and layout stability.")],
         ].map(([slug, name, v, desc]) => (
           <article key={slug}>
             <small>SKILL　/　{v}</small>
@@ -45,7 +46,7 @@ export default function Skills({ ctx }) {
                 <Download size={16} />
                 {l("下载 ZIP", "Download ZIP")}
               </a>
-              {slug==="design-studio"&&<a href="#workshop/review">{l("界面精修","Refinement")} ↗</a>}<a href="#lab/interactions/nav">{l("官网交互","Site UI")} ↗</a>{slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
+              {slug==="frontend-experience"&&<a href="#workshop/themes/docs">{l("品牌研究","Brand studies")} ↗</a>}{slug==="design-studio"&&<a href="#workshop/review">{l("界面精修","Refinement")} ↗</a>}<a href="#lab/interactions/nav">{l("官网交互","Site UI")} ↗</a>{slug==="ui-motion-designer"&&<a href="#lab/glass/center">{l("体验液态玻璃","Liquid Glass")} ↗</a>}
               <a href={repo + "/tree/main/skill/" + slug}>
                 <Code2 size={16} />
                 {l("查看源码", "Source")}

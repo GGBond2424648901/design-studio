@@ -1,7 +1,7 @@
 import {BookOpen} from "lucide-react";
 import {openCode} from "./Workbench";
 
-import { tx } from "./locale";
+import { tx, useEnglish } from "./locale";
 import React, { useEffect, useState, useRef } from "react";
 import { useAccount } from "./Account";
 import {
@@ -1125,6 +1125,7 @@ function Policy() {
   );
 }
 function SkillHub({ s, ctx }) {
+  const en=useEnglish()
   const [query, type] = useState(""),
     [results, set] = useState(null),
     [filter, change] = useState("");
@@ -1175,7 +1176,7 @@ function SkillHub({ s, ctx }) {
           ))}
         </div>
       </div>
-      <div className="quick-links7"><a href="/workshop#workshop/review">{tx("设计评审中心")} ↗</a><a href="/workshop">设计工坊 · 16 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 4.0 ↓</button></div><details className="sixPanel">
+      <div className="quick-links7"><a href="/workshop#workshop/themes/docs">{en?"Brand studies":"品牌研究"} ↗</a><button onClick={async()=>{if(await s.requireLogin(en?"Sign in to download":"登录后下载前端开发经验"))location.assign("/api/frontend.zip")}}>{en?"Frontend experience":"前端开发经验"} 1.0 ↓</button><a href="/workshop#workshop/review">{tx("设计评审中心")} ↗</a><a href="/workshop">设计工坊 · 16 个来源 ↗</a><button onClick={async()=>{if(await s.requireLogin("登录后下载动效设计师"))location.assign("/api/motion.zip")}}>下载 UI Motion Designer 4.0 ↓</button></div><details className="sixPanel">
         <summary>{tx("安装与使用")}</summary>
         <p>
           {tx(

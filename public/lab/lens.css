@@ -1,0 +1,207 @@
+:root {
+  color-scheme: dark;
+  --ink: #efeff7;
+  --muted: #b4b3c2;
+  --tone: #c8b2ff;
+  --wash: #ffffff11;
+  --set: #42365b;
+  --label: #ebe2ff;
+}
+:root[data-light] {
+  color-scheme: light;
+  --ink: #14131b;
+  --muted: #504f58;
+  --tone: #6044b6;
+  --wash: #1422490c;
+  --set: white;
+  --label: #462b96;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+.stage {
+  height: 222px;
+  overflow: hidden;
+  border-radius: 16px;
+  position: relative;
+  background: #0b0c16;
+  color: white;
+}
+#art,
+.grid,
+.stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.grid {
+  background:
+    linear-gradient(#fff7 1px, transparent 1px),
+    linear-gradient(90deg, #fff7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.stage::after {
+  content: "";
+  background: linear-gradient(#0a0b1bbd, transparent 36%);
+  pointer-events: none;
+}
+.caption,
+.meta,
+.modes,
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.caption {
+  position: absolute;
+  inset: 12px 16px auto;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #000;
+}
+.rail {
+  position: absolute;
+  left: 20px;
+  right: 174px;
+  top: 95px;
+  height: 56px;
+}
+#lens {
+  width: 154px;
+  height: 56px;
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  isolation: isolate;
+  border-radius: 28px;
+  color: white;
+  background: #171828;
+  box-shadow: 0 4px 16px #06061040;
+}
+#lens[data-live] {
+  background: transparent;
+  box-shadow: none;
+}
+#lens[data-lg-tone="light"][data-live] {
+  color: #101018;
+}
+#lens[data-fallback] {
+  background: #151329c7;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px #ffffff80,
+    0 4px 14px #08051630;
+}
+#lens[data-fallback="clear"] {
+  backdrop-filter: blur(2px);
+  background: #121225a8;
+}
+button {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+#lens button {
+  width: 44px;
+  height: 44px;
+}
+#lens button[aria-pressed="true"],
+#lens button:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+#lens svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  width: 20px;
+  height: 20px;
+}
+.modes {
+  margin: 14px 0;
+  background: var(--wash);
+  border-radius: 14px;
+  gap: 4px;
+  padding: 4px;
+}
+.modes button {
+  flex: 1;
+  font-weight: 570;
+  min-height: 34px;
+  border-radius: 10px;
+}
+.modes [aria-pressed="true"] {
+  background: var(--set);
+  color: var(--label);
+  box-shadow: 0 2px 5px #06061014;
+}
+.modes button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+label {
+  font-size: 13px;
+}
+input {
+  flex: auto;
+  width: 0;
+  min-width: 0;
+  accent-color: var(--tone);
+  margin: 0 4px;
+  cursor: pointer;
+  height: 26px;
+}
+output {
+  text-align: right;
+  width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+@media (max-width: 548px) {
+  .stage {
+    height: 204px;
+  }
+  .rail {
+    top: 84px;
+    left: 11px;
+    right: 165px;
+  }
+}
+@media (forced-colors: active) {
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  #lens {
+    border: 1px solid ButtonText;
+  }
+}

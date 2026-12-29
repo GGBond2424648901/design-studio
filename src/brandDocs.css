@@ -1,0 +1,170 @@
+.brandDocs .bdGrid {
+  display: grid;
+  grid-template-columns: minmax(212px, 23%) minmax(0, 1fr);
+  border-top: var(--hair);
+  margin: 20px 0 32px;
+}
+.bdSearch,
+.bdLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.aStudio .bdSearch input {
+  width: min(32vw, 300px);
+}
+.aStudio .bdSearch select {
+  width: min(31vw, 220px);
+}
+.bdList {
+  overflow: auto;
+  max-height: 560px;
+  padding: 14px 14px 14px 0;
+  border-right: var(--hair);
+  scrollbar-width: thin;
+}
+.aStudio .bdList button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 42px;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 530;
+  text-align: left;
+}
+.aStudio .bdList button:is(:hover, [aria-pressed="true"]) {
+  background: var(--chosen);
+  color: var(--label);
+}
+.bdList span {
+  display: flex;
+}
+.bdList i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-left: -2px;
+  box-shadow: inset 0 0 0 1px #8080803a;
+}
+.bdStudy {
+  min-width: 0;
+  padding: 24px 0 12px clamp(18px, 3vw, 56px);
+}
+.bdStudy h2 {
+  margin-top: 5px;
+  font-size: clamp(26px, 2.2vw, 42px);
+  overflow-wrap: anywhere;
+}
+.bdStudy .bdLinks {
+  flex-wrap: wrap;
+  color: var(--lavender);
+  font-size: 13px;
+}
+.aStudio .bdLinks a {
+  gap: 3px;
+  min-height: 34px;
+}
+.bdStudy .aBtns {
+  margin-top: 21px;
+}
+.bdPalette {
+  display: flex;
+  gap: 4px;
+  margin: 22px 0;
+}
+.bdPalette > div {
+  flex: 1;
+  min-width: 0;
+}
+.bdPalette i {
+  height: clamp(78px, 8vw, 132px);
+  display: block;
+  box-shadow: inset 0 0 0 1px #81819347;
+}
+.bdPalette > div:first-child i {
+  border-radius: 10px 0 0 10px;
+}
+.bdPalette > div:last-child i {
+  border-radius: 0 10px 10px 0;
+}
+.bdPalette code {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.bdField {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.7;
+  gap: 6px;
+  border-bottom: var(--hair);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.bdField strong {
+  color: var(--sub);
+  font-weight: 540;
+}
+.aStudio .bdStudy pre {
+  background: var(--sink);
+  padding: 18px;
+  white-space: pre-wrap;
+  max-height: 430px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+  font:
+    13px/1.7 ui-monospace,
+    monospace;
+}
+@media (max-width: 900px) {
+  .brandDocs .bdGrid {
+    display: block;
+    margin-top: 14px;
+  }
+  .bdStudy {
+    padding: 14px 0;
+  }
+  .bdList {
+    display: flex;
+    max-height: none;
+    gap: 5px;
+    border: none;
+    border-bottom: var(--hair);
+  }
+  .aStudio .bdList button {
+    flex: none;
+    width: auto;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .bdSearch {
+    width: 100%;
+  }
+  .aStudio .bdSearch :is(input, select) {
+    flex: 1;
+    width: 0;
+  }
+}
+@media (max-width: 560px) {
+  .bdPalette {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 5px;
+  }
+  .bdPalette > div i {
+    border-radius: 6px !important;
+    height: 50px;
+  }
+  .bdField {
+    grid-template-columns: 1fr;
+  }
+  .bdStudy .aBtns {
+    flex-wrap: wrap;
+  }
+}

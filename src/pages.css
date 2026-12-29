@@ -45,3 +45,7 @@ html:has(.pageViewer[open]){overflow:hidden}
 
 #root .pagesHead .wordmark{display:inline-flex;align-items:center;gap:9px}.sevenSkills h2{margin:20px 0 10px}.sevenSkills p{margin-bottom:16px}.sevenSkills+.pageGrid,.pagesMain>p{margin-top:20px}
 @media(min-width:1210px){.pageGrid:not(.sevenSkills){grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:600px){#root .pagesHead .wordmark{gap:6px}.pagesHead .wordmark svg{width:28px}}
+
+#root .sevenSkills article>div{flex-wrap:wrap;gap:10px 16px;margin-top:22px}
+#root .sevenSkills article{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1024px){#root .pageGrid.sevenSkills{grid-template-columns:repeat(3,minmax(0,1fr))}}

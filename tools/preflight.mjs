@@ -66,7 +66,7 @@ function visit(dir) {
     if (/\.(?:mp4|webp|jpg|zip|png)$/.test(f)) {
       assert(
         /^public\/(art|reels|gallery)\/[\w.-]+$/.test(f) ||
-          ["public/favicon-32.png","public/apple-touch-icon.png","skill/design-studio.zip","skill/ui-motion-designer.zip"].includes(f),
+          ["public/favicon-32.png","public/apple-touch-icon.png","skill/design-studio.zip","skill/ui-motion-designer.zip","skill/frontend-experience.zip"].includes(f),
         f,
       );
     } else {
@@ -82,6 +82,9 @@ function visit(dir) {
   }
 }
 visit(".");
+assert.equal(read("LICENSE"),read("skill/frontend-experience/LICENSE"));
+assert(read("public/lab/glass-hq/LICENSE.txt").includes("2026 Glass HQ"));
+assert(!files.includes("skill/frontend-experience/local.json"));
 const glass = JSON.parse(read("src/glass/files.json"));
 assert(glass.length === new Set(glass).size && glass.includes("render/worker.ts"));
 for (const file of glass) assert(files.includes("src/glass/liquidui/"+file),file);

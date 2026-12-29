@@ -42,3 +42,10 @@ The seven interactive studies in public/lab/interactions.js and the shared mater
 ## 11.0 · 精修工具
 
 界面精修模块及其测量脚本由 Design Studio 编写，按 MIT 发布。[Yasir 的改版演示](https://x.com/yasirahmadnoori/status/2137165745285153208) 由 [观默](https://x.com/guanmo_ai/status/2137353085395886301) 分享，源站 X，视频授权未核实，仅作方法参考。未收录其媒体、图标、界面文件或代码。内置对比为 Design Studio 10.0 与 11.0 的本站首屏截图，refine-before.webp 与 refine-after.webp 使用自有 Helix 演示画面，沿用本站演示媒体的权利说明，独立于源码许可。
+
+
+## Web materials and brand studies
+
+Glass HQ · [Liquid Glass for the web](https://glassapp.dev/liquid-glass), [source](https://github.com/Glass-HQ/liquid-glass/tree/611e138bf58115d6ac7b9d7026aa0685ce7926f8). Two unmodified JS modules from @glass-hq/liquid-glass 0.1.3, copyright 2026 Glass HQ, are used only in the toolbar study. See [MIT license](public/lab/glass-hq/LICENSE.txt). The isolated demo and grouping on the homepage are by Design Studio. [Douasa](https://x.com/double_asa/status/2136793813272162596), [expanded notes](https://x.com/double_asa/status/2137569493551296690) and [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/materials) are linked for reference only. No article or Apple media included.
+
+[VoltAgent / awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/990a5dcc995de6690a4af28ad65c2cad0b2eb475) supplies the independently authored studies. The derived search index includes the MIT license in skill/frontend-experience/references/brand-docs.json. Full studies load on demand from the pinned upstream. Trademarks, fonts, artwork and brand identity are excluded. No endorsement implied.

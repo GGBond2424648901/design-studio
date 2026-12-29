@@ -5,6 +5,8 @@ description: 检索 UI 设计参考库和本地组件源码，设计、实现、
 
 # UI 动效设计师 4.0
 
+处理触控、折射与材料回弹时查[前端开发经验](references/material-feedback.md)。可与 $frontend-experience 联动。
+
 实现官网微交互、导航切换或主题扩散时，先按[调参与验收](references/surfaces.md)选择案例。在[离线实验室](assets/playground/interactions.html)试调，验证键盘、触控、低动态模式与导出的独立 HTML。 运行 `node scripts/surfaces.mjs nav` 获取可调参数和[官网交互](https://ggbond2424648901.github.io/design-studio/#lab/interactions/nav)直达链接。
 
 在 Design Studio 官网测试玻璃控件时，从「动效实验室 → 液态玻璃」进入。可直接打开[控制中心](https://ggbond2424648901.github.io/design-studio/#lab/glass/center)、[取色器](https://ggbond2424648901.github.io/design-studio/#lab/glass/color)、[液态融合](https://ggbond2424648901.github.io/design-studio/#lab/glass/merge)或[森林菜单](https://ggbond2424648901.github.io/design-studio/#lab/glass/forest)。本地网站入口为 /lab#lab/glass/center。只用在可操作的前景层，分别检查明暗背景、实色回退、低动态、触控和键盘。网页预设保存在当前浏览器，上传图片只在当前页面使用。分享链接只包含场景。导出 JSON 或 React 示例时保留作者、来源及许可，遵循站内登录流程。

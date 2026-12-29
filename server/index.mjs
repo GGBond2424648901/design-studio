@@ -88,16 +88,16 @@ http
         return res.writeHead(404).end();
       if (url.startsWith("/api/community/"))
         return await community(req, res, u);
-      if (url === "/api/skill.zip" || url === "/api/motion.zip") {
- const motion=url==="/api/motion.zip";
+      if (url === "/api/skill.zip" || url === "/api/motion.zip" || url === "/api/frontend.zip") {
+ const name=url==="/api/motion.zip"?"ui-motion-designer":url==="/api/frontend.zip"?"frontend-experience":"design-studio";
         if (req.method !== "GET") return res.writeHead(405).end();
         if (!account(req)) return res.writeHead(401).end();
         res.setHeader(
           "Content-Disposition",
-          motion?'attachment; filename="ui-motion-designer-3.zip"':'attachment; filename="design-studio-7.zip"',
+          'attachment; filename="'+name+'.zip"',
         );
         res.setHeader("Content-Type", "application/zip");
-        return res.end(fs.readFileSync(motion?"skill/ui-motion-designer.zip":"skill/design-studio.zip"));
+        return res.end(fs.readFileSync("skill/"+name+".zip"));
       }
       if (url.startsWith("/v1/")) return library(req, res, true);
       if (url.startsWith("/api/auth/")) return await auth(req, res, u);

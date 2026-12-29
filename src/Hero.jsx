@@ -8,6 +8,7 @@ import {
   Play,
 } from "lucide-react";
 import { tx,useEnglish } from "./locale";
+import "./glassBar.css";
 import Backdrop from "./Backdrop";
 import { useVisible, useReduced } from "./Motion";
 export function Btn({ name, icon: Icon, active, onClick, children, ...props }) {
@@ -65,6 +66,33 @@ const slides = [
     "改变纹理尺度，感受光线在流动中的变化。",
   ],
 ];
+// The moving surface is a pseudo-element. Button hit boxes and focus stay still.
+function Playback({label,children}) {
+  const contact=useRef(null)
+  const move=e=>{
+    const hit=contact.current
+    if(!hit||hit.id!==e.pointerId) return
+    const dx=Math.min(4,Math.max(-4,(e.clientX-hit.start)*.08))
+    hit.button.style.setProperty('--lean',dx+'px')
+  }
+  function end(e){
+    const hit=contact.current
+    if(!hit||hit.id!==e.pointerId) return
+    hit.button.removeAttribute('data-pressed')
+    hit.button.style.removeProperty('--lean')
+    contact.current=null
+  }
+  function press(e){
+    const button=e.target.closest('button')
+    if(!button || !e.isPrimary || e.button!==0) return
+    contact.current={button,start:e.clientX,id:e.pointerId}
+    button.setAttribute('data-pressed','')
+  }
+  return <div role="group" className="playGlass" aria-label={label}
+    onPointerDown={press} onPointerMove={move} onPointerCancel={end}
+    onPointerUp={end} onPointerLeave={end} onLostPointerCapture={end}>{children}</div>
+}
+
 export default function Hero({ ctx, paused, studioHref="/workshop#workshop/proposals" }) {
   const en=useEnglish();
   const reduced = useReduced(),
@@ -126,8 +154,8 @@ export default function Hero({ ctx, paused, studioHref="/workshop#workshop/propo
           />
         </div>
         0{shown.length}
+        <Playback label={en ? "Featured playback" : "精选轮播控制"}>
         <Btn icon={ArrowLeft} name="上一件" onClick={() => change(-1)} />
-        <Btn icon={ArrowRight} name="下一件" onClick={() => change(1)} />
         <Btn
           icon={play ? Pause : Play}
           name={play ? "暂停轮播" : "继续轮播"}
@@ -136,6 +164,8 @@ export default function Hero({ ctx, paused, studioHref="/workshop#workshop/propo
             setFocused(false);
           }}
         />
+        <Btn icon={ArrowRight} name="下一件" onClick={() => change(1)} />
+        </Playback>
       </div>
     </section>
   );

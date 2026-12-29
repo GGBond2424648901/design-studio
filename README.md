@@ -1,5 +1,8 @@
 # Design Studio 11.0
 
+- [品牌研究](https://ggbond2424648901.github.io/design-studio/#workshop/themes/docs) 支持按行业、品牌、色值和字体检索。原文从固定版本的 GitHub 按需读取。使用 [前端开发经验 Skill](skill/frontend-experience/SKILL.md) 在本地检索和复用。
+- [液态玻璃](https://ggbond2424648901.github.io/design-studio/#lab/glass/center) 的折射对照提供 Glass HQ 实例。首页共用一个 CSS 材质工具栏，保持布局稳定。
+
 ## 界面精修
 
 进入[设计评审中心](https://ggbond2424648901.github.io/design-studio/#workshop/review)选择页面和视口。点选 A、B 测量两轴间距或对齐偏差。层级和同组控件差异仅供复核。可通过分割线对照两张本地截图，或在动效实验室场景运行导航稳定性检测。[Skill 使用说明](skill/design-studio/references/refinement.md)包含其他本地项目的采样命令。精修 JSON 含截图和页面文字，导入仅在浏览器处理。手动记入设计经验的文字随工坊同步。
